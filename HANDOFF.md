@@ -10,6 +10,8 @@
 - 기술: 앱 Kotlin+Compose / 웹 React+Tailwind+shadcn / 서버 Cloudflare Workers+D1+R2 / 사이트 Astro. 사이트는 코드 바로 제작(이미지 시안 없음).
 - 디자인: `PRODUCT.md`, `DESIGN.md`(표지판 초록·차선 노랑, 주행거리계·계기판 연속선 시그니처), API 계약 `docs/API.md`.
 - 2026-11-28 저녁: server+admin / android / site 3갈래 동시 제작 시작(하위 에이전트). 스크린샷은 `docs/screens/`.
+- 2026-11-28 22시: **R1 완료·GitHub push**(KimJW82/chagok, 비공개). 테스트 서버 21·앱 22·사이트 30 통과. 앱은 에뮬레이터에서만 확인(실폰·실주행 미시험).
+- 남은 일: 실폰 설치·실주행 비교, 다른 기기 로그인 시 앱 안내, 지도 타일 제공처(OSM 공식 서버 상업 대량 사용 금지), 약관·처리방침 빈칸, 릴리스 서명, /api/waitlist, 도메인, 정식 이름.
 - 순수 개인 사업, 회사에 제공하지 않음. 셔틀·DRT는 하지 않음(경업).
 - Android 먼저. 서버는 Cloudflare 무료(Vercel Hobby는 상업용 금지). 미니PC는 백업·시험용.
 - 도메인은 계산기 사이트 공개 전(12월 중순)까지 정하기.
