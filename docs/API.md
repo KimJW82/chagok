@@ -76,3 +76,12 @@ Trip = {
 - 로컬: `npx wrangler dev --ip 0.0.0.0 --port 8787` (D1·R2 로컬). 폰 시험은 `cloudflared tunnel --url http://localhost:8787` 임시 주소 사용.
 - CORS: 관리 웹 개발 서버(http://localhost:5173)와 배포 도메인 허용.
 - 시드: `npm run seed` → 회사 "차곡 데모", 관리자 demo@chagok.local / chagok1234, 차량 2대, 운전자 2명, 11월 운행 30건(일부 flags 포함). **실제 개인정보·회사 데이터 사용 금지.**
+
+## 구현 중 추가된 것 (R1, 기존 항목과 호환)
+- `PATCH /api/company` (admin) `{name?, bizNo?, fiscalStartMonth?: 1~12}` → Company. Company에 `fiscalStartMonth`(사업연도 시작 월, 기본 1) 추가
+- `GET /api/invites` (admin) → `[{code, url, expiresAt, uses, createdAt}]` (기간이 남은 것만) · `DELETE /api/invites/:code` (admin) → 그만 쓰기
+- `GET /api/trips?flag=any` → 목적 미선택을 뺀 검증 flag가 있는 운행
+- `POST /api/trips/sync` 응답에 `rejected: [{id, code, message}]` 추가(code: `FORBIDDEN` 다른 회사·다른 운전자 운행, `VEHICLE_NOT_FOUND`, `VALIDATION`). `saved`에 없는 id는 다시 보내도 저장되지 않음
+- Trip에 `hasRoute: boolean` 추가
+- 관리자가 PATCH·일괄 변경으로 고친 칸은 이후 sync에서 덮어쓰지 않음(관리자 수정 우선)
+- 로그인 잠금 응답: HTTP 423 `ACCOUNT_LOCKED` · 기기 토큰 무효: 401 `TOKEN_REVOKED`

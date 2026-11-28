@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#F6F7F5</color>
+    <color name="sign_green">#0B6B4F</color>
+    <color name="lane_yellow">#F5B700</color>
+</resources>

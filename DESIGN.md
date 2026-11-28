@@ -4,6 +4,8 @@
 
 ## 색 (Light 기준, Dark는 아래)
 
+> 코드의 단일 원본은 **`design/tokens.css`** 입니다. 관리 웹·사이트는 이 파일을 import 하고, 앱은 `Theme.kt`의 `Palette`에 같은 값을 둡니다. 바꿀 때는 이 문서 → tokens.css → Theme.kt 순서로 바꾸고 `python design/check_tokens.py`로 일치를 확인합니다.
+
 | 이름 | Hex | 역할 |
 |---|---|---|
 | 표지판 초록 Sign Green | `#0B6B4F` | primary — 주요 버튼, 선택, 링크, 관리 웹 사이드 레일 배경 |

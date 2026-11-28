@@ -1,0 +1,23 @@
+---
+interface Props {
+  dir: 'up' | 'upRight' | 'right' | 'download';
+  class?: string;
+}
+const { dir, class: cls = '' } = Astro.props;
+const rot = { up: 0, upRight: 45, right: 90, download: 0 }[dir];
+---
+
+{
+  dir === 'download' ? (
+    <svg viewBox="0 0 48 48" class={cls} aria-hidden="true" fill="#fff">
+      <path d="M20 5h8v18h8L24 37 12 23h8z" />
+      <rect x="8" y="40" width="32" height="5" rx="1.5" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 48 48" class={cls} aria-hidden="true" fill="#fff">
+      <g transform={`rotate(${rot} 24 24)`}>
+        <path d="M24 3 38 19h-9v26h-10V19h-9z" />
+      </g>
+    </svg>
+  )
+}

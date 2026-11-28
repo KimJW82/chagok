@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "../../design/tokens.css"; /* 단일 원본 토큰 */
+@import "tw-animate-css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 색·글꼴·모양 토큰: DESIGN.md 기준 (한국 도로 표지판과 계기판) */
+:root {
+  --radius: 12px;
+
+  --paper: var(--cg-paper);
+  --surface: var(--cg-surface);
+  --sign-green: var(--cg-green);
+  --sign-green-hover: #095a42;
+  --green-tint: var(--cg-green-tint);
+  --lane: var(--cg-yellow);
+  --on-lane: var(--cg-on-yellow);
+  --lane-tint: #fdf3d3;
+  --asphalt: var(--cg-ink);
+  --road-gray: var(--cg-ink-2);
+  --line: var(--cg-line);
+  --stop-red: var(--cg-red);
+  --commute: var(--cg-purpose-commute);
+  --slate: var(--cg-slate);
+
+  --background: var(--paper);
+  --foreground: var(--asphalt);
+  --card: var(--surface);
+  --card-foreground: var(--asphalt);
+  --popover: var(--surface);
+  --popover-foreground: var(--asphalt);
+  --primary: var(--sign-green);
+  --primary-foreground: #ffffff;
+  --secondary: var(--green-tint);
+  --secondary-foreground: #08543e;
+  --muted: #eceeeb;
+  --muted-foreground: var(--road-gray);
+  --accent: #edf4f0;
+  --accent-foreground: var(--asphalt);
+  --destructive: var(--stop-red);
+  --border: var(--line);
+  --input: #c5ccc8;
+  --ring: var(--sign-green);
+}
+
+@theme inline {
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+
+  /* 굵기는 400 / 600 / 800 세 가지만 */
+  --font-weight-medium: 600;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800;
+  --font-weight-extrabold: 800;
+
+  /* 크기 단계 12 · 14 · 16 · 20 · 24 · 32 · 48 */
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.25;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: 16px;
+
+  /* 떠 있는 것(시트·메뉴·토스트)만 그림자 */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(30, 35, 40, 0.12);
+  --shadow-lg: 0 8px 24px rgba(30, 35, 40, 0.12);
+  --shadow-xl: 0 8px 24px rgba(30, 35, 40, 0.12);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sign: var(--sign-green);
+  --color-sign-hover: var(--sign-green-hover);
+  --color-tint: var(--green-tint);
+  --color-lane: var(--lane);
+  --color-on-lane: var(--on-lane);
+  --color-lane-tint: var(--lane-tint);
+  --color-asphalt: var(--asphalt);
+  --color-road: var(--road-gray);
+  --color-line: var(--line);
+  --color-stop: var(--stop-red);
+  --color-commute: var(--commute);
+  --color-slate: var(--slate);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  ::selection {
+    background: var(--green-tint);
+    color: var(--asphalt);
+  }
+  input,
+  textarea {
+    caret-color: var(--sign-green);
+  }
+  :focus-visible {
+    outline: 2px solid var(--sign-green);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  /* 스크롤바도 팔레트로 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #b9c2bd transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  /* 계기판 공백: 차선 노랑 빗금 */
+  .hatch-lane {
+    background-color: var(--lane-tint);
+    background-image: repeating-linear-gradient(-45deg, var(--lane) 0 4px, transparent 4px 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet 기본 글꼴·색 맞추기 */
+.leaflet-container {
+  font-family: inherit;
+  background: #e9ece9;
+}
+.leaflet-control-attribution {
+  font-size: 11px;
+}

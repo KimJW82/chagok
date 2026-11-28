@@ -1,0 +1,13 @@
+{
+  "name": "차곡",
+  "nameIsTemporary": true,
+  "tagline": "업무용 차량 운행일지 자동기록",
+  "siteUrl": "https://chagok.example",
+  "siteUrlIsPlaceholder": true,
+  "operator": "JW스튜디오",
+  "contactEmail": "",
+  "basisDate": "2026-11-28",
+  "basisDateLabel": "2026년 11월 28일",
+  "waitlistEndpoint": "/api/waitlist",
+  "opinetUrl": "https://www.opinet.co.kr/"
+}

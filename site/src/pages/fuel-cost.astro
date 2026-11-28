@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import FuelCalculator from '../components/FuelCalculator.tsx';
+import Disclaimer from '../components/Disclaimer.astro';
+import Faq from '../components/Faq.astro';
+import WaitlistSection from '../components/WaitlistSection.astro';
+import TemplateDownloads from '../components/TemplateDownloads.astro';
+import { SITE, nameWith } from '../lib/site';
+import { faqJsonLd, type FaqItem } from '../lib/jsonld';
+
+const faq: FaqItem[] = [
+  {
+    q: '유류비는 어떻게 계산하나요?',
+    a: '두 가지 방법이 있습니다. 회사가 1km당 금액을 정해 두었다면 주행거리 × km당 단가입니다. 단가가 없으면 주행거리 ÷ 연비로 쓴 연료량을 구하고, 여기에 유가를 곱합니다. 예를 들어 350km를 연비 12.5km/L 차로 달렸고 유가가 1,689원이면 350 ÷ 12.5 = 28L, 28 × 1,689 = 47,292원입니다.',
+  },
+  {
+    q: 'km당 단가는 얼마로 정해야 하나요?',
+    a: '유류비 정산 단가를 정한 법정 기준은 없습니다. 회사 여비 규정에서 정한 금액을 쓰세요. 이 계산기는 단가를 추천하지 않습니다.',
+  },
+  {
+    q: '오늘 유가는 어디서 보나요?',
+    a: '한국석유공사가 운영하는 오피넷에서 지역별·주유소별 가격을 볼 수 있습니다. 이 계산기는 유가를 자동으로 가져오지 않으니 확인한 값을 직접 넣으세요.',
+  },
+  {
+    q: '전기차 충전비도 계산되나요?',
+    a: '연료를 전기로 바꾸면 km/kWh 전비와 원/kWh 충전 단가로 같은 방식으로 계산합니다.',
+  },
+  {
+    q: '여러 직원을 한 번에 정산할 수 있나요?',
+    a: '정산 대상 추가를 눌러 사람마다 주행거리를 넣으면 사람별 금액과 합계가 나오고, 정산표를 CSV로 받아 엑셀에서 열 수 있습니다. 사람별로 원 단위를 맞춘 뒤 더하므로 정산서와 합계가 같습니다.',
+  },
+];
+---
+
+<Base path="/fuel-cost" jsonLd={[faqJsonLd(faq)]}>
+  <div class="mx-auto max-w-[1120px] px-5 md:px-8">
+    <PageIntro
+      title="유류비 정산 계산기"
+      lede="주행거리에 km당 단가를 곱하거나, 거리를 연비로 나눠 유가를 곱합니다. 직원 여러 명을 한 번에 정산하고 합계를 확인하세요."
+    />
+    <FuelCalculator client:load opinetUrl={SITE.opinetUrl} />
+
+    <div class="mt-6"><Disclaimer /></div>
+
+    <section class="prose-road mt-12" aria-labelledby="how">
+      <h2 id="how">계산 방법</h2>
+      <p><strong>km당 단가 방식</strong>은 회사가 1km당 정산 금액을 정해 둔 경우에 씁니다. 주행거리 × 단가가 그대로 정산액입니다.</p>
+      <p>
+        <strong>연비와 유가 방식</strong>은 실제 연료비에 가깝게 맞출 때 씁니다. 주행거리 ÷ 연비 = 쓴 연료량, 연료량 × 유가 = 정산액입니다. 유가는 주유 영수증이나
+        <a href={SITE.opinetUrl} target="_blank" rel="noopener">오피넷</a> 평균가 중 회사 규정에 맞는 값을 넣으세요.
+      </p>
+      <p>정산액의 원 미만 처리(반올림·버림)도 회사 규정을 따르세요. 여러 명을 정산할 때는 사람별 금액을 먼저 원 단위로 맞추고 더합니다.</p>
+      <h2>주행거리는 어디서 가져오나요</h2>
+      <p>
+        정산의 근거가 되는 거리는 운행기록부의 주행거리(⑦)입니다. 계기판의 주행 전·후 거리를 적어 두면 거리 다툼이 줄어듭니다. 국세청 서식 항목을 담은 엑셀 양식을 무료로
+        받을 수 있습니다.
+      </p>
+    </section>
+    <div class="mt-4 max-w-[760px]"><TemplateDownloads compact /></div>
+
+    <Faq items={faq} />
+    <WaitlistSection source="/fuel-cost" lead={`${nameWith('은/는')} 운행 거리 기록부터 유류비 정산까지 매달 자동으로 하도록 만들고 있습니다.`} />
+  </div>
+</Base>

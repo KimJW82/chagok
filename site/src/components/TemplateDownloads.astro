@@ -1,0 +1,33 @@
+---
+import { IconFileSpreadsheet } from '@tabler/icons-react';
+import { DOWNLOADS } from '../lib/site';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const items = [
+  { ...DOWNLOADS.corp, who: '법인', head: '사업연도 · 법인명' },
+  { ...DOWNLOADS.individual, who: '개인사업자', head: '과세기간 · 상호명' },
+];
+---
+
+<div class:list={['grid gap-3', compact ? 'sm:grid-cols-2' : 'md:grid-cols-2']}>
+  {
+    items.map((d) => (
+      <a
+        href={d.href}
+        download={d.filename}
+        class="group flex min-h-[72px] items-center gap-4 rounded-[12px] border border-line bg-surface px-4 py-3 no-underline transition-colors duration-150 hover:border-sign hover:bg-tint"
+      >
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-sign text-white">
+          <IconFileSpreadsheet size={24} stroke={1.75} aria-hidden="true" />
+        </span>
+        <span class="flex flex-col">
+          <span class="font-semibold text-asphalt group-hover:text-sign-deep">{d.label}</span>
+          <span class="text-sm text-road">{d.basis} (.xlsx)</span>
+        </span>
+      </a>
+    ))
+  }
+</div>

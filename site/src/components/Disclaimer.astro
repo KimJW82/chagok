@@ -1,0 +1,16 @@
+---
+import { SITE } from '../lib/site';
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+---
+
+<div class={`flex items-start gap-2.5 rounded-[10px] border border-line bg-surface p-4 text-sm leading-relaxed text-road ${cls}`}>
+  <svg class="mt-0.5 h-5 w-5 shrink-0 text-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path><path d="M12 9h.01"></path><path d="M11 12h1v4h1"></path>
+  </svg>
+  <span>
+    <strong class="font-semibold text-asphalt">계산 예시이며 세무 자문이 아닙니다.</strong>{' '}입력한 값으로 법령 계산식을 그대로 따라 한 결과입니다. 실제 신고 금액은 담당 세무사와 확인하세요. 기준일 {SITE.basisDateLabel}.
+  </span>
+</div>

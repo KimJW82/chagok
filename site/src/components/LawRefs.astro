@@ -1,0 +1,32 @@
+---
+import type { LawRef } from '../data/laws';
+import { SITE } from '../lib/site';
+
+interface Props {
+  refs: LawRef[];
+  title?: string;
+}
+const { refs, title = '근거 법령' } = Astro.props;
+---
+
+<section aria-labelledby="law-refs" class="mt-12">
+  <h2 id="law-refs" class="text-xl font-extrabold">{title}</h2>
+  <p class="mt-1 text-sm text-road">
+    {SITE.basisDateLabel}에 국가법령정보센터 원문으로 확인했습니다. 요약보다 원문이 우선합니다.
+  </p>
+  <dl class="mt-4 divide-y divide-line border-y border-line">
+    {
+      refs.map((r) => (
+        <div class="grid gap-1 py-4 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-6">
+          <dt>
+            <a href={r.url} target="_blank" rel="noopener" class="font-semibold text-sign underline">
+              {r.cite}
+            </a>
+            <span class="mt-0.5 block text-xs text-road">{r.version}</span>
+          </dt>
+          <dd class="max-w-[68ch] text-[0.9375rem] leading-relaxed">{r.summary}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

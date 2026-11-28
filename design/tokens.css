@@ -1,0 +1,74 @@
+/* 차곡 디자인 토큰 — 단일 원본. DESIGN.md의 표를 코드로 옮긴 것.
+   admin/, site/ 는 이 파일을 import 하고, android/ 는 ui/theme/Color.kt 에 같은 값을 둡니다.
+   값을 바꿀 때는 DESIGN.md → 이 파일 → Color.kt 순서로 함께 바꿉니다. */
+
+:root {
+  /* 색 — Light */
+  --cg-green: #0b6b4f;          /* 표지판 초록: primary */
+  --cg-green-tint: #e3f1ec;     /* primary container, 선택 행 */
+  --cg-yellow: #f5b700;         /* 차선 노랑: 기록 중·확인 필요에만 */
+  --cg-on-yellow: #3a2e00;
+  --cg-ink: #1e2328;            /* 아스팔트: 본문 */
+  --cg-ink-2: #5f6873;          /* 노면 회색: 보조 (흰 바탕 5.6:1) */
+  --cg-line: #d9dedb;
+  --cg-paper: #f6f7f5;          /* 바탕 */
+  --cg-surface: #ffffff;
+  --cg-red: #c8372d;            /* 오류·비정상 */
+  --cg-slate: #7a8794;          /* 비업무 */
+
+  /* 운행목적 계열 */
+  --cg-purpose-business: var(--cg-green);
+  --cg-purpose-commute: #3f8fb5;
+  --cg-purpose-personal: var(--cg-slate);
+  --cg-purpose-unset: var(--cg-yellow);
+
+  /* 글꼴 */
+  --cg-font: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --cg-text-xs: 0.75rem;   /* 12 */
+  --cg-text-sm: 0.875rem;  /* 14 */
+  --cg-text-md: 1rem;      /* 16 본문 */
+  --cg-text-lg: 1.25rem;   /* 20 */
+  --cg-text-xl: 1.5rem;    /* 24 */
+  --cg-text-2xl: 2rem;     /* 32 */
+  --cg-text-odo: 3rem;     /* 48 주행거리계 */
+  --cg-weight-regular: 400;
+  --cg-weight-semibold: 600;
+  --cg-weight-heavy: 800;
+
+  /* 모양·간격·깊이 */
+  --cg-radius-control: 10px;
+  --cg-radius-panel: 16px;
+  --cg-radius-pill: 999px;
+  --cg-space-1: 4px;
+  --cg-space-2: 8px;
+  --cg-space-group: 24px;
+  --cg-space-section: 40px;
+  --cg-shadow-float: 0 8px 24px rgba(30, 35, 40, 0.12);
+  --cg-row-height: 44px;
+
+  /* 모션 */
+  --cg-dur-fast: 150ms;
+  --cg-dur: 220ms;
+  --cg-dur-slow: 300ms;
+  --cg-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 다크 — 운전자 앱 야간 기준. 웹은 [data-theme="dark"]로만 켭니다. */
+[data-theme="dark"] {
+  --cg-green: #4fc08f;
+  --cg-green-tint: #1d3a2f;
+  --cg-yellow: #ffc72c;
+  --cg-on-yellow: #2a2100;
+  --cg-ink: #e8ece9;
+  --cg-ink-2: #a3ada7;
+  --cg-line: #2c322f;
+  --cg-paper: #121513;
+  --cg-surface: #1b1f1d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --cg-dur-fast: 0ms; --cg-dur: 0ms; --cg-dur-slow: 0ms; }
+}
+
+/* 숫자는 항상 같은 폭 */
+.cg-num { font-variant-numeric: tabular-nums; }

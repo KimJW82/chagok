@@ -1,0 +1,15 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 28, class: cls = '' } = Astro.props;
+---
+
+<!-- 차곡 표지: 표지판 모양 안에 차곡차곡 쌓이는 세 줄 -->
+<svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true" class={cls}>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="currentColor" stroke-width="2.2"></rect>
+  <rect x="8" y="19.5" width="16" height="4" rx="1.4" fill="currentColor"></rect>
+  <rect x="8" y="13.5" width="12" height="4" rx="1.4" fill="currentColor"></rect>
+  <rect x="8" y="7.5" width="8" height="4" rx="1.4" fill="#F5B700"></rect>
+</svg>

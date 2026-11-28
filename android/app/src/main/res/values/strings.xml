@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 서비스 이름은 여기 한 곳에서만 정한다 (임시 이름) -->
+    <string name="app_name">차곡</string>
+</resources>

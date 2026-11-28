@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Faq from '../components/Faq.astro';
+import LawRefs from '../components/LawRefs.astro';
+import WaitlistSection from '../components/WaitlistSection.astro';
+import TemplateDownloads from '../components/TemplateDownloads.astro';
+import { lawsOf } from '../data/laws';
+import { faqJsonLd, type FaqItem } from '../lib/jsonld';
+import { nameWith } from '../lib/site';
+
+const items = [
+  { no: '①', name: '차종', how: '업무용승용차의 차종을 적습니다.' },
+  { no: '②', name: '자동차등록번호', how: '차량 번호를 적습니다.' },
+  { no: '③', name: '사용일자(요일)', how: '사용한 날짜를 적습니다. 양식은 날짜를 넣으면 요일이 함께 보입니다.' },
+  { no: '④', name: '사용자(부서·성명)', how: '운전자가 아니라 차량을 이용한 사람의 부서와 이름을 적습니다.' },
+  { no: '⑤', name: '주행 전 계기판의 거리(km)', how: '출발할 때 계기판 누적거리. 같은 사람이 하루 2번 이상 쓰면 비우고 ⑦에 합계만 적어도 됩니다.' },
+  { no: '⑥', name: '주행 후 계기판의 거리(km)', how: '도착했을 때 계기판 누적거리. ⑤와 같은 경우 비워도 됩니다.' },
+  { no: '⑦', name: '주행거리(km)', how: '사용할 때마다 ⑥ − ⑤를 적거나, 사용자별 주행거리 합을 적습니다. 양식은 ⑤⑥이 있으면 자동으로 뺍니다.' },
+  { no: '⑧', name: '업무용 사용거리 중 출·퇴근용(km)', how: '출·퇴근 거리입니다. 원격지 출·퇴근도 포함합니다.' },
+  { no: '⑨', name: '업무용 사용거리 중 일반 업무용(km)', how: '사업장 방문, 거래처·대리점 방문, 회의 참석, 판촉 활동, 업무 관련 교육·훈련 등입니다.' },
+  { no: '⑩', name: '비고', how: '방문처나 목적 등 메모를 적습니다.' },
+  { no: '⑪', name: '사업연도(과세기간) 총주행 거리(km)', how: '⑦의 합계입니다. 양식에서 자동 합계.' },
+  { no: '⑫', name: '사업연도(과세기간) 업무용 사용거리(km)', how: '⑧과 ⑨의 합계입니다. 양식에서 자동 합계.' },
+  { no: '⑬', name: '업무사용비율(⑫/⑪)', how: '⑫ ÷ ⑪. 양식에서 자동 계산.' },
+];
+
+const faq: FaqItem[] = [
+  {
+    q: '국세청 양식을 꼭 그대로 써야 하나요?',
+    a: '아닙니다. 국세청 고시는 별지 서식을 쓰되, 차종, 자동차등록번호, 사용일자, 사용자, 운행내역이 들어 있으면 별도 서식으로 작성할 수 있다고 정합니다. 이 엑셀은 별지 서식의 항목 ①~⑬을 그대로 담아 직접 만든 양식입니다.',
+  },
+  {
+    q: '법인용과 개인사업자용은 무엇이 다른가요?',
+    a: '칸 구성은 같습니다. 법인용은 머리에 사업연도·법인명, 개인사업자용은 과세기간·상호명을 적습니다. 법인은 국세청고시 제2025-8호, 개인사업자는 제2025-5호가 근거입니다.',
+  },
+  {
+    q: '출퇴근 거리도 업무용으로 적나요?',
+    a: '네. 서식에 ⑧출·퇴근용 칸이 따로 있고, 법인세법 시행규칙 제27조의2 제7항과 소득세법 시행규칙 제42조 제3항도 업무용 사용거리에 출·퇴근을 넣습니다.',
+  },
+  {
+    q: '운행기록부는 어디에 내나요?',
+    a: '운행기록부는 작성해서 보관(비치)하는 서류입니다. 납세지 관할 세무서장이 요구하면 바로 제출해야 합니다(법인세법 시행령 제50조의2 제6항). 과세관청이 요청하면 차량관리 규정, 출장명령서 등으로 업무목적을 소명해야 합니다(국세청 고시 제3조).',
+  },
+  {
+    q: '하루에 여러 번 쓰면 매번 적어야 하나요?',
+    a: '같은 사람이 하루 2번 이상 쓰면 ⑤⑥ 계기판 거리를 적지 않고 ⑦에 그날 주행거리 합만 적을 수 있습니다(서식 작성방법).',
+  },
+];
+
+const headCells = [
+  ['③', '사용일자(요일)'],
+  ['④', '부서'],
+  ['④', '성명'],
+  ['⑤', '주행 전 계기판'],
+  ['⑥', '주행 후 계기판'],
+  ['⑦', '주행거리'],
+  ['⑧', '출·퇴근용'],
+  ['⑨', '일반 업무용'],
+  ['⑩', '비고'],
+];
+---
+
+<Base path="/logbook-template" jsonLd={[faqJsonLd(faq)]}>
+  <div class="mx-auto max-w-[1120px] px-5 md:px-8">
+    <PageIntro
+      title="차량운행일지 양식 (국세청 업무용승용차 운행기록부 엑셀)"
+      lede="국세청 고시 별지 서식의 항목 ①~⑬을 담아 직접 만든 엑셀 양식입니다. 주행거리, 합계, 업무사용비율이 자동으로 계산됩니다. 회원가입 없이 받으세요."
+    />
+
+    <TemplateDownloads />
+
+    <section class="mt-12" aria-labelledby="preview">
+      <h2 id="preview" class="text-xl font-extrabold">양식 구성</h2>
+      <p class="mt-1 max-w-[68ch] text-road">머리에 사업연도(과세기간), 법인명(상호명), 사업자등록번호를 적고, 차량마다 시트 하나를 씁니다. 운행 기록 칸은 아래와 같습니다.</p>
+      <div class="mt-4 overflow-x-auto" tabindex="0" role="region" aria-label="운행기록부 칸 미리보기 (가로로 스크롤)">
+        <table class="w-full min-w-[760px] border-collapse border border-line bg-surface text-sm">
+          <caption class="sr-only">업무용승용차 운행기록부의 운행 내역 칸</caption>
+          <thead>
+            <tr class="bg-tint text-sign-deep">
+              {
+                headCells.map(([no, label]) => (
+                  <th scope="col" class="border-r border-line px-2.5 py-2.5 text-left align-bottom font-semibold last:border-r-0">
+                    <span class="block text-base leading-none">{no}</span>
+                    <span class="mt-1 block leading-snug">{label}</span>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody class="tnum">
+            <tr class="border-t border-line">
+              <td class="px-2.5 py-2">2027-01-04 (월)</td><td class="px-2.5 py-2">영업팀</td><td class="px-2.5 py-2">홍길동</td>
+              <td class="px-2.5 py-2 text-right">12,400</td><td class="px-2.5 py-2 text-right">12,438</td><td class="px-2.5 py-2 text-right">38</td>
+              <td class="px-2.5 py-2 text-right">0</td><td class="px-2.5 py-2 text-right">38</td><td class="px-2.5 py-2">거래처 방문</td>
+            </tr>
+            <tr class="border-t border-line">
+              <td class="px-2.5 py-2">2027-01-05 (화)</td><td class="px-2.5 py-2">영업팀</td><td class="px-2.5 py-2">홍길동</td>
+              <td class="px-2.5 py-2 text-right">12,438</td><td class="px-2.5 py-2 text-right">12,462</td><td class="px-2.5 py-2 text-right">24</td>
+              <td class="px-2.5 py-2 text-right">24</td><td class="px-2.5 py-2 text-right">0</td><td class="px-2.5 py-2"></td>
+            </tr>
+            <tr class="border-t border-line">
+              <td class="px-2.5 py-2">2027-01-09 (토)</td><td class="px-2.5 py-2">영업팀</td><td class="px-2.5 py-2">홍길동</td>
+              <td class="px-2.5 py-2 text-right">12,462</td><td class="px-2.5 py-2 text-right">12,477</td><td class="px-2.5 py-2 text-right">15</td>
+              <td class="px-2.5 py-2 text-right">0</td><td class="px-2.5 py-2 text-right">0</td><td class="px-2.5 py-2">개인 용무</td>
+            </tr>
+            <tr class="border-t-2 border-asphalt/70 bg-paper font-semibold">
+              <td class="px-2.5 py-2" colspan="5">합계: ⑪ 총주행 거리, ⑫ 업무용 사용거리(⑧+⑨), ⑬ 업무사용비율</td>
+              <td class="px-2.5 py-2 text-right">77</td>
+              <td class="px-2.5 py-2 text-right" colspan="2">62</td>
+              <td class="px-2.5 py-2">80.52%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-sm text-road">예시 행은 설명용 가상 기록입니다.</p>
+    </section>
+
+    <section class="mt-12" aria-labelledby="items">
+      <h2 id="items" class="text-xl font-extrabold">항목별 작성 방법</h2>
+      <dl class="mt-4 max-w-[860px] divide-y divide-line border-y border-line">
+        {
+          items.map((it) => (
+            <div class="grid gap-1 py-3.5 sm:grid-cols-[3rem_minmax(0,15rem)_1fr] sm:gap-4">
+              <dt class="contents">
+                <span class="text-xl leading-none font-extrabold text-sign" aria-hidden="true">{it.no}</span>
+                <span class="font-semibold">
+                  <span class="sr-only">{it.no} </span>
+                  {it.name}
+                </span>
+              </dt>
+              <dd class="text-[0.9375rem] leading-relaxed text-asphalt">{it.how}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="prose-road mt-12" aria-labelledby="tips">
+      <h2 id="tips">엑셀 양식에서 자동으로 되는 것</h2>
+      <ul>
+        <li>⑤ 주행 전과 ⑥ 주행 후 계기판 거리를 넣으면 ⑦ 주행거리를 뺄셈으로 채웁니다. 직접 덮어써도 됩니다.</li>
+        <li>⑪ 총주행 거리, ⑫ 업무용 사용거리, ⑬ 업무사용비율이 맨 아래에서 자동 합계됩니다.</li>
+        <li>⑧ + ⑨가 ⑦보다 크면 그 줄이 노란색으로 표시됩니다. 거리 입력을 다시 확인하세요.</li>
+        <li>작성방법 시트에 서식 뒤쪽의 작성방법을 옮겨 두었습니다.</li>
+      </ul>
+      <p>이 양식은 국세청이나 세무사가 인증한 것이 아닙니다. 고시 서식의 항목을 그대로 담아 {nameWith('이/가')} 직접 만든 무료 양식입니다.</p>
+    </section>
+
+    <LawRefs refs={lawsOf('ntsCorp', 'ntsIndividual', 'citRule27_2', 'iitRule42', 'citDecree50_2_5')} />
+    <Faq items={faq} />
+    <WaitlistSection source="/logbook-template" lead={`${nameWith('은/는')} 이 운행기록부를 휴대폰 기록으로 매일 자동으로 채우도록 만들고 있습니다.`} />
+  </div>
+</Base>

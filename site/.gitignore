@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+# 빌드 때 scripts/ 가 만드는 파일
+public/downloads/
+public/og/

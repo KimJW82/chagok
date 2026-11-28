@@ -1,0 +1,20 @@
+name = "chagok-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 로컬 개발 전용 설정입니다. 배포 전에 database_id를 실제 값으로 바꿔야 합니다.
+[[d1_databases]]
+binding = "DB"
+database_name = "chagok"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "ROUTES"
+bucket_name = "chagok-routes"
+
+[vars]
+APP_NAME = "차곡"
+INVITE_URL_BASE = "http://localhost:5173/join"
+CORS_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"

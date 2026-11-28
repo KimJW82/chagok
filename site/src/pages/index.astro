@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import SignArrow from '../components/SignArrow.astro';
+import TemplateDownloads from '../components/TemplateDownloads.astro';
+import WaitlistSection from '../components/WaitlistSection.astro';
+import { SITE, nameWith } from '../lib/site';
+
+const routes = [
+  { href: '/fuel-cost', dir: 'up', title: '유류비 정산 계산기', sub: 'km당 단가 또는 연비 × 유가' },
+  { href: '/business-use-ratio', dir: 'upRight', title: '업무사용비율 계산기', sub: '운행기록 있을 때와 없을 때 비교' },
+  { href: '/self-driving-allowance', dir: 'right', title: '자가운전보조금 계산기', sub: '월 20만 원 비과세 요건 확인' },
+  { href: '/logbook-template', dir: 'download', title: '운행기록부 엑셀 양식', sub: '국세청 서식 항목 ①~⑬, 법인·개인' },
+] as const;
+---
+
+<Base path="/">
+  <section class="mx-auto grid max-w-[1120px] gap-10 px-5 pt-10 pb-4 md:px-8 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14">
+    <div>
+      <h1 class="text-[2rem] leading-[1.2] font-extrabold md:text-[3rem] md:leading-[1.15]">
+        운행일지는<br />달린 만큼<br />저절로 쌓여야 합니다
+      </h1>
+      <p class="mt-6 max-w-[52ch] text-base leading-relaxed text-road md:text-lg">
+        {nameWith('은/는')} 업무용 차량 운행을 휴대폰으로 기록해 국세청 업무용승용차 운행기록부를 만들고, 업무사용비율과 유류비 정산까지 계산하는 서비스입니다. 지금은 출시를 준비하고 있습니다.
+        그동안 월말과 신고 철에 바로 쓸 수 있는 계산기 세 가지와 운행기록부 엑셀 양식을 무료로 공개합니다. 회원가입은 필요 없습니다.
+      </p>
+      <p class="mt-6">
+        <a href="#waitlist-title" class="font-semibold text-sign underline">출시 알림 받기</a>
+      </p>
+    </div>
+
+    <nav aria-label="무료 계산기와 양식" class="road-sign on-sign shadow-[var(--shadow-float)]">
+      <ul class="road-sign-inner divide-y divide-white/35 p-1.5">
+        {
+          routes.map((r) => (
+            <li>
+              <a
+                href={r.href}
+                class="group flex min-h-[88px] items-center gap-4 rounded-[10px] px-4 py-4 text-white no-underline transition-colors duration-150 hover:bg-white/10 md:gap-5 md:px-6"
+              >
+                <SignArrow dir={r.dir} class="h-10 w-10 shrink-0 transition-transform duration-200 ease-out group-hover:scale-110 md:h-12 md:w-12" />
+                <span class="flex min-w-0 flex-col">
+                  <span class="text-lg leading-snug font-extrabold md:text-xl">{r.title}</span>
+                  <span class="mt-0.5 text-sm text-sign-sub md:text-[0.9375rem]">{r.sub}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+
+  <div class="mx-auto max-w-[1120px] px-5 md:px-8">
+    <section class="mt-16" aria-labelledby="tpl">
+      <div class="grid gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
+        <div>
+          <h2 id="tpl" class="text-xl font-extrabold md:text-2xl">국세청 운행기록부 엑셀 양식</h2>
+          <p class="mt-3 max-w-[48ch] leading-relaxed text-road">
+            국세청 고시 별지 서식의 항목 ①~⑬을 담아 직접 만들었습니다. 계기판 거리를 넣으면 주행거리, 합계, 업무사용비율이 자동으로 계산됩니다.
+            <a href="/logbook-template" class="font-semibold text-sign underline">항목별 작성 방법 보기</a>
+          </p>
+        </div>
+        <TemplateDownloads compact />
+      </div>
+    </section>
+
+    <WaitlistSection source="/" lead={`${nameWith('이/가')} 나오면 알려 드릴까요?`} />
+
+    <p class="mt-8 max-w-[68ch] text-sm leading-relaxed text-road">
+      {SITE.nameIsTemporary ? `${nameWith('은/는')} 임시 이름입니다. ` : ''}계산기의 세법 숫자는 {SITE.basisDateLabel} 기준 법령 원문으로 확인했고, 각 계산기 페이지에 근거 조항을 적었습니다.
+    </p>
+  </div>
+</Base>

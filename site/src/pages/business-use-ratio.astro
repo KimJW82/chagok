@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import BusinessUseCalculator from '../components/BusinessUseCalculator.tsx';
+import Disclaimer from '../components/Disclaimer.astro';
+import Faq from '../components/Faq.astro';
+import LawRefs from '../components/LawRefs.astro';
+import WaitlistSection from '../components/WaitlistSection.astro';
+import TemplateDownloads from '../components/TemplateDownloads.astro';
+import { LAWS, lawsOf } from '../data/laws';
+import { faqJsonLd, type FaqItem } from '../lib/jsonld';
+
+const links = {
+  citNoLog: LAWS.citDecree50_2_7.url,
+  iitNoLog: LAWS.iitDecree78_3_7.url,
+  citDep: LAWS.citAct27_2_3.url,
+  citInsurance: LAWS.citDecree50_2_4.url,
+  iitInsurance: LAWS.iitDecree78_3_4.url,
+  citSpecial: LAWS.citDecree50_2_15.url,
+  citRule: LAWS.citRule27_2.url,
+};
+
+const faq: FaqItem[] = [
+  {
+    q: '업무사용비율은 어떻게 계산하나요?',
+    a: '운행기록부로 확인되는 총주행거리 중 업무용 사용거리의 비율입니다. 1년에 20,000km를 달렸고 그중 업무용이 18,000km라면 90%입니다(법인세법 시행령 제50조의2 제5항, 소득세법 시행령 제78조의3 제4항).',
+  },
+  {
+    q: '운행기록부를 안 쓰면 어떻게 되나요?',
+    a: '운행기록을 작성·비치하지 않으면 업무사용비율은 관련비용이 1,500만 원 이하일 때 100%, 1,500만 원을 넘으면 1,500만 원 ÷ 관련비용으로 봅니다. 예를 들어 관련비용이 3,000만 원이면 50%, 즉 1,500만 원만 업무사용금액이 됩니다(법인세법 시행령 제50조의2 제7항, 소득세법 시행령 제78조의3 제7항).',
+  },
+  {
+    q: '출퇴근 거리도 업무용인가요?',
+    a: '네. 업무용 사용거리에는 사업장·거래처 방문, 회의 참석, 판촉 활동과 함께 출·퇴근 등 직무와 관련된 주행이 들어갑니다. 국세청 운행기록부 서식에도 ⑧출·퇴근용 칸이 따로 있습니다(법인세법 시행규칙 제27조의2 제7항, 소득세법 시행규칙 제42조 제3항).',
+  },
+  {
+    q: '감가상각비 800만 원 한도는 무엇인가요?',
+    a: '업무사용금액 중 감가상각비(리스·렌트는 감가상각비 상당액)가 차량 1대당 연 800만 원을 넘으면, 넘는 금액은 그해 비용에 넣지 않고 다음 해로 넘깁니다. 다음 해부터는 그해 감가상각비가 800만 원에 못 미치는 만큼 비용으로 넣습니다(법인세법 제27조의2 제3항, 시행령 제50조의2 제11항).',
+  },
+  {
+    q: '한도가 500만 원, 400만 원으로 줄어드는 법인은 어디인가요?',
+    a: '지배주주 등 지분 합계가 50%를 넘고, 부동산임대업이 주업이거나 임대·이자·배당 수입이 매출의 50% 이상이고, 상시근로자가 5명 미만인 법인입니다. 세 가지를 모두 갖춰야 합니다(법인세법 시행령 제50조의2 제15항, 제42조 제2항).',
+  },
+  {
+    q: '개인사업자도 같은 규칙인가요?',
+    a: '복식부기의무자인 개인사업자에게 같은 1,500만 원 규칙과 800만 원 한도가 있습니다(소득세법 제33조의2, 시행령 제78조의3). 업무전용자동차보험 요건은 다릅니다. 가입하지 않아도 1대는 업무사용비율 금액이 인정되고, 1대를 넘는 차량은 0%입니다.',
+  },
+];
+---
+
+<Base path="/business-use-ratio" jsonLd={[faqJsonLd(faq)]}>
+  <div class="mx-auto max-w-[1120px] px-5 md:px-8">
+    <PageIntro
+      title="업무사용비율 계산기"
+      lede="업무용승용차 관련비용 중 비용으로 인정되는 금액을 운행기록이 있을 때와 없을 때로 나란히 계산합니다. 1,500만 원 규칙과 감가상각비 800만 원 한도를 반영합니다."
+    />
+    <BusinessUseCalculator client:load links={links} />
+
+    <div class="mt-6"><Disclaimer /></div>
+
+    <section class="prose-road mt-12" aria-labelledby="how">
+      <h2 id="how">계산 순서</h2>
+      <ol>
+        <li>
+          <strong>업무사용비율</strong>을 정합니다. 운행기록이 있으면 업무용 사용거리 ÷ 총주행거리, 없으면 관련비용이 1,500만 원 이하일 때 100%, 넘으면 1,500만 원 ÷ 관련비용입니다. 1년 내내 보유하지 않았으면 1,500만 원 × 보유 개월 수 ÷ 12로 줄여서 비교합니다.
+        </li>
+        <li><strong>업무사용금액</strong> = 관련비용 × 업무사용비율. 나머지는 그해 비용으로 인정되지 않습니다.</li>
+        <li>
+          업무사용금액 중 <strong>감가상각비</strong>(감가상각비 × 업무사용비율)가 연 800만 원(보유 개월 수로 월할)을 넘으면, 넘는 금액은 다음 해로 넘깁니다. 올해 비용으로 넣는 금액은 업무사용금액에서 이 금액을 뺀 것입니다.
+        </li>
+      </ol>
+      <h2>먼저 확인할 요건</h2>
+      <ul>
+        <li>법인은 사업연도 전체 기간 업무전용자동차보험에 가입해야 합니다. 가입하지 않으면 업무사용금액이 0원이고, 일부 기간만 가입했으면 가입 일수 비율로 줄어듭니다.</li>
+        <li>법인 업무용 전용번호판을 달아야 하는 차량인데 달지 않았으면 업무사용금액이 0원입니다.</li>
+        <li>운행기록으로 업무사용비율을 적용받으려면 차량별로 운행기록을 작성·비치하고, 세무서장이 요구하면 바로 내야 합니다.</li>
+      </ul>
+      <p>
+        운행기록이 있으면 언제나 유리한 것은 아닙니다. 업무용 거리 비율이 낮으면 기록이 없을 때보다 인정 금액이 적게 나올 수 있습니다. 계산기는 두 경우를 그대로 보여 줄 뿐입니다.
+      </p>
+    </section>
+
+    <section class="mt-10 max-w-[760px]" aria-labelledby="tpl">
+      <h2 id="tpl" class="text-xl font-extrabold">운행기록부 양식</h2>
+      <p class="mt-1 mb-4 text-road">⑪ 총주행거리와 ⑫ 업무용 사용거리 합계, ⑬ 업무사용비율이 자동으로 계산되는 엑셀입니다.</p>
+      <TemplateDownloads compact />
+    </section>
+
+    <LawRefs
+      refs={lawsOf(
+        'citDecree50_2_5',
+        'citDecree50_2_7',
+        'citDecree50_2_4',
+        'citAct27_2_3',
+        'citDecree50_2_10',
+        'citDecree50_2_15',
+        'citRule27_2',
+        'iitAct33_2',
+        'iitDecree78_3_4',
+        'iitDecree78_3_7',
+        'iitRule42',
+      )}
+    />
+    <Faq items={faq} />
+    <WaitlistSection source="/business-use-ratio" />
+  </div>
+</Base>
