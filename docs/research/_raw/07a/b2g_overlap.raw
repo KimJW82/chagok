@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>법인 주업종이 개인사업자와 같은 코드일 때, 창업기업확인 업종 판정과 정정 기준 | 인사이트 행정사사무소</title>
+<meta name="description" content="창업기업 확인은 개인사업과 새 법인의 업종을 다섯 자리 세세분류로 비교합니다. 확인기관이 보는 자료와 업종 상태별 정정의 의미를 표로 나눕니다. 세금 감면의 네 자리 기준과도 대조합니다.">
+<link rel="canonical" href="https://insight-b2g.com/columns/startup-confirmation-business-type-overlap-with-sole-proprietorship">
+<meta property="og:title" content="법인 주업종이 개인사업자와 같은 코드일 때, 창업기업확인 업종 판정과 정정 기준 | 인사이트 행정사사무소">
+<meta property="og:description" content="창업기업 확인은 개인사업과 새 법인의 업종을 다섯 자리 세세분류로 비교합니다. 확인기관이 보는 자료와 업종 상태별 정정의 의미를 표로 나눕니다. 세금 감면의 네 자리 기준과도 대조합니다.">
+<meta property="og:url" content="https://insight-b2g.com/columns/startup-confirmation-business-type-overlap-with-sole-proprietorship">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-01.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="author" content="윤소망 행정사">
+<meta property="article:published_time" content="2026-11-25">
+<meta property="article:author" content="윤소망 행정사">
+<meta property="article:section" content="정부지원사업">
+<link rel="alternate" type="application/rss+xml" title="insight 행정사사무소 칼럼" href="https://insight-b2g.com/rss.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://insight-b2g.com/columns/startup-confirmation-business-type-overlap-with-sole-proprietorship"},"headline":"법인 주업종이 개인사업자와 같은 코드일 때, 창업기업확인 업종 판정과 정정 기준","description":"창업기업 확인은 개인사업과 새 법인의 업종을 다섯 자리 세세분류로 비교합니다. 확인기관이 보는 자료와 업종 상태별 정정의 의미를 표로 나눕니다. 세금 감면의 네 자리 기준과도 대조합니다.","image":["https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-01.png"],"inLanguage":"ko","articleSection":"정부지원사업","author":{"@type":"Person","@id":"https://insight-b2g.com/#somang-yoon","name":"윤소망","jobTitle":"행정사","url":"https://insight-b2g.com/#about","image":"https://insight-b2g.com/assets/somang_profile.jpg","worksFor":{"@id":"https://insight-b2g.com/#organization"}},"publisher":{"@type":"Organization","@id":"https://insight-b2g.com/#organization","name":"insight 행정사사무소","url":"https://insight-b2g.com","logo":{"@type":"ImageObject","url":"https://insight-b2g.com/assets/logo_horizontal_web.png","width":1400,"height":939}},"datePublished":"2026-11-25","dateModified":"2026-11-28","url":"https://insight-b2g.com/columns/startup-confirmation-business-type-overlap-with-sole-proprietorship"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://insight-b2g.com/"},{"@type":"ListItem","position":2,"name":"칼럼","item":"https://insight-b2g.com/columns"},{"@type":"ListItem","position":3,"name":"법인 주업종이 개인사업자와 같은 코드일 때, 창업기업확인 업종 판정과 정정 기준","item":"https://insight-b2g.com/columns/startup-confirmation-business-type-overlap-with-sole-proprietorship"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"같은 종류의 사업은 몇 자리 코드로 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"확인기관은 두 업종을 다섯 자리 세세분류 코드끼리 맞춰 봅니다. 앞 네 자리가 같아도 끝자리가 다르면 다른 종류의 사업입니다. 업종 이름이 비슷한지는 기준이 아닙니다."}},{"@type":"Question","name":"업종을 하나 더 넣은 법인은 매출 비중으로 보나요?","acceptedAnswer":{"@type":"Answer","text":"현행 창업 범위 조문에는 추가 업종의 매출 비중 기준이 없습니다. 조문은 기존 사업과 새 기업의 사업이 같은 세세분류인지만 묻습니다."}},{"@type":"Question","name":"확인기관은 업종을 어떤 자료로 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"확인기관 담당자는 신청인이 올린 서류를 근거로 업종을 판정합니다. 업종이 처음 보이는 자료는 국세청의 총사업자등록내역 사실증명입니다. 대표 명의로 등록했던 사업자 내역이 이 서류에 나옵니다."}},{"@type":"Question","name":"업종 정정은 언제 의미가 있나요?","acceptedAnswer":{"@type":"Answer","text":"등록 코드가 실제 사업과 다를 때만 정정이 의미가 있습니다. 사업 종류가 바뀌면 사업자는 세무서에 사업자등록 정정신고를 냅니다. 세무서는 신고일부터 2일 안에 고친 등록증을 다시 발급합니다."}},{"@type":"Question","name":"확인서와 세금 감면은 같은 업종 단위로 보나요?","acceptedAnswer":{"@type":"Answer","text":"다릅니다. 창업 세금 감면은 같은 종류를 네 자리 세분류로 판단합니다. 다섯 자리를 쓰는 확인서보다 범위가 넓습니다."}},{"@type":"Question","name":"개인사업자 폐업 없이 신청해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"판정 결과가 나오기 전에 폐업부터 할 필요는 없습니다. 개인사업자를 닫는 일은 현재 상태로 어렵다고 확인된 뒤의 선택지입니다. 폐업 이력별 인정 기준은 재창업 기업의 확인서 글에 있습니다."}}]}</script>
+<link rel="icon" type="image/svg+xml" href="/assets/arc_mark_single.svg">
+<link rel="icon" type="image/png" href="/assets/logo_insight_only.png">
+<link rel="stylesheet" href="/colors_and_type.css">
+<link rel="stylesheet" href="/site.css?v=20261117">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap">
+<style>
+.col-page{padding:72px 0 120px}
+.col-outer{max-width:1400px;margin:0 auto;padding:0 60px;display:flex;gap:40px;align-items:flex-start}
+.col-main{flex:1;min-width:0}
+.col-sidebar{width:340px;flex-shrink:0;align-self:stretch}
+.sidebar-sticky{position:sticky;top:32px}
+.sidebar-heading{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F8A5E;margin:0 0 16px}
+.sidebar-group{margin-bottom:20px}
+.sidebar-cat-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.sidebar-cat-same{color:#1F8A5E}
+.sidebar-cat-other{color:#9ca3af}
+.sidebar-list{list-style:none;padding:0;margin:0}
+.sidebar-item{padding:8px 0;border-bottom:1px solid #f3f4f6}
+.sidebar-item:last-child{border-bottom:none}
+.sidebar-link{font-size:.9rem;font-weight:400;color:#6b7280;text-decoration:none;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:3px;transition:color 140ms}
+.sidebar-link:hover{color:#111}
+.sidebar-date{font-size:.76rem;color:#d1d5db;display:block}
+.sidebar-divider{border:none;border-top:1px solid #f3f4f6;margin:2px 0 18px}
+.breadcrumb{font-size:13px;color:var(--fg-muted);margin-bottom:28px}
+.breadcrumb a{color:var(--fg-muted)}.breadcrumb a:hover{color:var(--insight-green-ink)}
+.cat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1F8A5E;background:#F0FDF4;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.col-title{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;line-height:1.32;letter-spacing:-.02em;color:var(--fg-primary);margin:0 0 16px;word-break:keep-all}
+.col-lead{font-size:1.1rem;line-height:1.75;color:var(--fg-secondary);margin:0 0 20px;word-break:keep-all}
+.col-meta{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--fg-muted);margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid var(--border-subtle)}
+.col-body{user-select:none;-webkit-user-select:none}
+.col-signoff{margin-top:64px;border-top:1px solid #e5e7eb;padding-top:28px}
+.signoff-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.signoff-author{display:flex;gap:14px;align-items:center}
+.signoff-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid #e5e7eb;flex-shrink:0}
+.signoff-name{font-size:.94rem;font-weight:700;color:var(--fg-primary);margin:0 0 4px}
+.signoff-tag{font-size:.78rem;color:var(--fg-muted);margin:0;line-height:1.5}
+.signoff-btns{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.share-btn{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500;padding:9px 15px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;color:#6b7280;text-decoration:none;transition:border-color 120ms,color 120ms}
+.share-btn:hover{border-color:#d1d5db;color:#374151}
+.kakao-btn{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;padding:9px 15px;border-radius:8px;background:#FEE500;border:1px solid #FEE500;color:#3C1E1E;text-decoration:none;white-space:nowrap}
+.kakao-btn:hover{background:#fdd835;color:#3C1E1E}
+.signoff-copy{font-size:11px;color:#d1d5db;margin:18px 0 0;text-align:right}
+@media(max-width:640px){.signoff-row{flex-direction:column;align-items:flex-start}.signoff-btns{width:100%}.kakao-btn{flex:1;justify-content:center}}
+.col-body h2{font-size:1.45rem;font-weight:700;color:var(--fg-primary);margin:44px 0 14px}
+.col-body h3{font-size:1.15rem;font-weight:600;color:var(--fg-primary);margin:32px 0 10px}
+.col-body p{font-size:1.05rem;line-height:1.82;color:var(--fg-body);margin:0 0 16px;word-break:keep-all}
+.col-body ul,.col-body ol{margin:0 0 16px 22px}
+.col-body li{font-size:1.05rem;line-height:1.8;margin-bottom:6px;word-break:keep-all}
+.col-body blockquote{margin:24px 0;padding:10px 20px;border-left:3px solid #A8DCC5}
+.col-body blockquote p{color:var(--fg-secondary,#353D38);font-style:normal;font-weight:700;margin:0;font-size:1rem;line-height:1.78}
+.col-body hr{border:none;border-top:1px solid var(--border-subtle);margin:40px 0}
+.col-body strong{font-weight:700;color:var(--fg-primary)}
+.col-body .hl{background:linear-gradient(transparent 50%,#B2EDD4 50%);font-weight:700;padding:0 2px}
+.col-body code{background:var(--ink-50,#f5f5f5);padding:2px 5px;border-radius:3px;font-size:.88em}
+.col-body img{display:block;width:100%;border-radius:12px;margin:26px 0 6px;border:1px solid var(--border-subtle)}
+.data-table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:.92rem}
+.data-table tr:first-child td{background:#F0FDF4;font-weight:700;color:#1F8A5E}
+.data-table td{border:1px solid var(--border-subtle);padding:10px 14px;vertical-align:top;line-height:1.6}
+.back-link{display:block;text-align:left;margin-top:32px;font-size:13px;color:var(--fg-muted);text-decoration:none}
+.back-link:hover{color:var(--insight-green)}
+@media(max-width:1000px){.col-outer{padding:0 24px}.col-sidebar{display:none}}
+@media(max-width:640px){.col-page{padding:48px 0 80px}.col-outer{padding:0 20px}.col-signoff{padding-top:22px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header-inner">
+    <a href="/" class="site-logo">
+      <img src="/assets/logo_horizontal_clean.png" alt="insight 행정사사무소" style="width:230px;height:65px;object-fit:contain">
+    </a>
+    <nav class="site-nav">
+      <a href="/">홈</a>
+      <a href="/#about">소개</a>
+      <a href="/#services">업무 분야</a>
+      <a href="/columns">칼럼</a>
+      <a href="/#consultation-routes">상담</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="col-page">
+    <div class="col-outer">
+      <div class="col-main">
+        <nav class="breadcrumb">
+          <a href="/">홈</a> &rsaquo; <a href="/columns">칼럼</a> &rsaquo; <span>정부지원사업</span>
+        </nav>
+        <span class="cat-tag">정부지원사업</span>
+        <h1 class="col-title">법인 주업종이 개인사업자와 같은 코드일 때, 창업기업확인 업종 판정과 정정 기준</h1>
+        <p class="col-lead">창업기업 확인은 두 사업의 업종을 다섯 자리 세세분류로 비교합니다. 업종 정정은 등록 코드가 실제 사업과 다를 때만 의미가 있습니다.</p>
+        <div class="col-meta">
+          <img src="/assets/somang_profile.jpg" alt="윤소망 행정사" style="width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:center top;border:1.5px solid #e5e7eb;flex-shrink:0">
+          <a href="/#about" rel="author" style="font-weight:600;color:var(--fg-primary)">윤소망 행정사</a>
+          <span>·</span>
+          <time datetime="2026-11-25">2026-11-25</time>
+          <span>·</span>
+          <span>4분</span>
+        </div>
+        <article class="col-body">
+          <p><style>.col-body{max-width:760px;margin:0 auto}.col-body>p{font-size:18px;line-height:1.95;margin-bottom:22px;word-break:keep-all}.col-body h2{font-size:26px;line-height:1.45;margin:42px 0 18px}.col-body strong{background:linear-gradient(transparent 60%,#BFE6C8 60%)}.col-body img{max-width:100%;height:auto}.col-body table{width:100%;font-size:16px}@media(max-width:640px){.col-body>p{font-size:17px}.col-body h2{font-size:22px}}</style></p><p><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-01.png" alt="창업기업확인 업종 판정과 주업종 정정 — 윤소망 행정사" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto;margin:24px auto;"></p><p>창업기업 확인 신청서를 절반쯤 작성했습니다.<br>첨부할 총사업자등록내역을 열자 새 법인과 대표 개인사업자가 나란히 보입니다.<br>두 사업자의 주업종이 똑같이 적혀 있습니다.</p><p>법인 설립 때 세무서에 낸 업종이 그대로 올라간 경우입니다.<br>실제로 법인이 하려는 일은 개인사업과 다를 수도 있습니다.<br>이 상태로 신청하면 같은 종류의 사업으로 판정될까요?</p><p>판정은 확인기관이 업종을 비교하는 분류 단위와 근거 자료에 따라 정해집니다.<br>업종 정정이 의미 있는 경우와 그렇지 않은 경우도 표로 나눕니다.</p><p>기업 인증과 지원사업 서류는 윤소망 행정사가 신청 단계부터 직접 써 온 분야입니다.<br>창업기업 확인 신청에서는 두 사업자의 업종 코드와 거래 자료를 먼저 나란히 놓습니다.</p><h2>같은 종류의 사업은 몇 자리 코드로 비교하나요?</h2><p>확인기관은 두 업종을 다섯 자리 세세분류 코드끼리 맞춰 봅니다.<br>앞 네 자리가 같아도 끝자리가 다르면 다른 종류의 사업입니다.<br>업종 이름이 비슷한지는 기준이 아닙니다.</p><p>업종 비교가 필요한 제외 사유는 네 가지뿐입니다.</p><ul><li>사업을 <span class="hl">상속·증여</span>받은 사람이 같은 업종을 개인으로 시작한 경우</li><li><span class="hl">개인사업을 유지한 대표</span>가 지분을 많이 가진 법인을 같은 업종으로 세운 경우</li><li>개인사업을 <span class="hl">폐업하고 같은 업종</span>의 기업을 새로 세운 경우</li><li><span class="hl">조직 변경</span> 후에도 변경 전과 같은 사업을 하는 법인</li></ul><p>개인사업을 유지한 채 개인사업자를 하나 더 내면 업종을 따지지 않습니다.<br>업종이 전혀 달라도 새 개인사업자는 창업기업이 되지 못합니다.</p><p><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-02.gif" alt="등록 업종과 실제 사업, 사업 이력을 따로 보는 업종 판정" loading="lazy" style="display:block;width:100%;max-width:560px;height:auto;margin:24px auto;"></p><p>새 법인이면 업종과 함께 지분도 봅니다.<br>대표가 친족과 합해 절반을 넘게 갖거나 최대 지분을 가지면 업종 비교로 넘어갑니다.<br>지분 비율 계산 방법은 <a href="/columns/sole-proprietor-corporation-startup-venture" target="_blank" rel="noopener">개인사업자를 유지한 법인 글</a>을 참고하기 바랍니다.</p><h2>업종을 하나 더 넣은 법인은 매출 비중으로 보나요?</h2><p>현행 창업 범위 조문에는 추가 업종의 매출 비중 기준이 없습니다.<br>조문은 기존 사업과 새 기업의 사업이 같은 세세분류인지만 묻습니다.</p><p>새 법인이 업종을 여러 개 올린 경우가 문제입니다.<br>어느 업종을 비교 대상으로 삼을지 조문에 적혀 있지 않습니다.<br>중소벤처기업부의 세부기준은 법인전환 요건에서 주업종이라는 말을 씁니다.</p><p><strong>법령만으로 판단이 어려우면 확인기관은 중소벤처기업부의 유사 해석 사례를 따릅니다.</strong><br>법령해석기관의 해석도 기준이 됩니다.<br>그래서 부업종에 개인사업과 같은 코드가 있으면 신청 전에 확인기관에 문의하기를 권합니다.</p><h2>확인기관은 업종을 어떤 자료로 확인하나요?</h2><p>확인기관 담당자는 신청인이 올린 서류를 근거로 업종을 판정합니다.<br>업종이 처음 보이는 자료는 국세청의 총사업자등록내역 사실증명입니다.<br>대표 명의로 등록했던 사업자 내역이 이 서류에 나옵니다.</p><p>행정정보 공동이용에 동의하면 법인등기와 사업자등록증명은 따로 내지 않습니다.<br>법인은 주주명부를 내서 대표와 친족의 지분을 보여 줍니다.<br>실제 사업이 등록 코드와 다르면 그 사실을 보여 줄 자료가 따로 있어야 합니다.</p><p><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-03.gif" alt="기존 사업과 새 법인의 사업내용·등록 업종·이력을 같은 줄에 놓고 대조" loading="lazy" style="display:block;width:100%;max-width:560px;height:auto;margin:24px auto;"></p><p>업종 검토를 맡은 인사이트 행정사사무소는 개인사업자와 새 법인의 품목표를 각각 만듭니다.<br>목록의 품목마다 해당 세세분류 코드를 찾아 적습니다.<br>등록 코드와 대조 결과가 다르면 정정 여부를 검토합니다.</p><h2>업종 정정은 언제 의미가 있나요?</h2><p><strong>등록 코드가 실제 사업과 다를 때만 정정이 의미가 있습니다.</strong><br>사업 종류가 바뀌면 사업자는 세무서에 사업자등록 정정신고를 냅니다.<br>세무서는 신고일부터 2일 안에 고친 등록증을 다시 발급합니다.</p><table class="data-table"><tr><td>업종 상태</td><td>확인기관이 볼 자료</td><td>정정의 의미</td></tr><tr><td>코드도 실제 사업도 같음</td><td>총사업자등록내역, 주주명부</td><td>없음. 지분·폐업 요건을 따로 검토</td></tr><tr><td>코드만 같고 실제 사업은 다름</td><td>등록 내역과 실제 거래 자료</td><td>있음. 정정 후 사업내용 소명</td></tr><tr><td>코드는 다르지만 실제 사업이 같음</td><td>등록 내역, 소명 요청 시 거래 자료</td><td>없음. 실제 사업 기준으로 판단된다고 봄</td></tr><tr><td>기존 업종에 새 업종을 추가</td><td>등록된 모든 업종과 주업종</td><td>비교 대상 업종을 확인기관에 사전 문의</td></tr></table><p>세 번째 줄은 해석이 필요합니다.<br>등록 코드를 바꿨거나 법인을 새로 세웠어도 같은 사업은 같은 사업으로 판정된다고 봅니다.</p><p><strong>허위 자료로 받은 확인서는 반드시 취소 대상입니다.</strong></p><p><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-05.gif" alt="개인사업자를 유지한 채 업종 정정과 사업 소명으로 확인서를 받은 흐름" loading="lazy" style="display:block;width:100%;max-width:560px;height:auto;margin:24px auto;"></p><p>인사이트 행정사사무소가 맡았던 사례 하나가 두 번째 줄에 해당합니다.</p><p>그 대표의 개인사업자는 신청 당시에도 영업 중이었습니다.<br>그보다 앞서 폐업 신고를 한 사업자 이력도 있었습니다.<br>새 법인의 첫 주업종 코드는 개인사업 코드와 같았습니다.</p><p>먼저 비교한 것은 두 사업자가 실제로 한 일과 사업 이력입니다.<br>대조 결과에 맞춰 주업종을 고치고 사업내용 소명서를 준비했습니다.<br>확인서는 개인사업자를 유지한 상태에서 나왔습니다.</p><p>코드 수정만으로 확인서가 나온 사례는 아닙니다.<br>두 사업이 실제로 다르다는 소명 자료가 정정을 뒷받침했습니다.<br>확인서를 받은 뒤 창업기업 기준에 변동이 생기면 확인을 다시 신청해야 합니다.</p><h2>확인서와 세금 감면은 같은 업종 단위로 보나요?</h2><p>다릅니다.<br>창업 세금 감면은 같은 종류를 네 자리 세분류로 판단합니다.<br>다섯 자리를 쓰는 확인서보다 범위가 넓습니다.</p><table class="data-table"><tr><td>구분</td><td>창업기업 확인</td><td>취득세 감면</td><td>소득세·법인세 감면</td></tr><tr><td>같은 종류 판단 단위</td><td>세세분류 5자리</td><td>세분류 4자리</td><td>세분류 4자리</td></tr><tr><td>업종 추가</td><td>별도 제외 사유 없음</td><td>사업 확장·업종 추가는 창업 아님</td><td>업종 추가 등은 창업 아님</td></tr><tr><td>판단하는 곳</td><td>지방중소벤처기업청</td><td>관할 지방자치단체</td><td>과세관청</td></tr></table><p>앞 네 자리가 같고 끝자리만 다른 두 사업을 가정해 봅니다.<br>확인서에서는 다른 종류이지만 세금 감면에서는 같은 종류가 됩니다.</p><p>확인서를 받았다고 세금 감면의 창업 요건까지 갖춘 것은 아닙니다.<br>감면 적용 판단은 세무사 등 세무 전문가의 검토 사항입니다.<br>취득세 쪽 판단 순서는 <a href="/columns/startup-venture-acquisition-tax-existing-business-owner" target="_blank" rel="noopener">기존 사업자의 새 법인 취득세 글</a>에 있습니다.</p><h2>개인사업자 폐업 없이 신청해도 되나요?</h2><p>판정 결과가 나오기 전에 폐업부터 할 필요는 없습니다.<br>개인사업자를 닫는 일은 현재 상태로 어렵다고 확인된 뒤의 선택지입니다.<br>폐업 이력별 인정 기준은 <a href="/columns/startup-confirmation-after-closure-and-restart" target="_blank" rel="noopener">재창업 기업의 확인서 글</a>에 있습니다.</p><p>신청 전 점검 항목은 네 가지입니다.</p><ul><li>두 사업자의 <span class="hl">다섯 자리 코드</span>가 같은지</li><li><span class="hl">실제 판매 품목과 용역</span>이 그 코드와 맞는지</li><li>새 법인의 <span class="hl">대표·친족 지분</span>이 절반을 넘거나 가장 많은지</li><li><span class="hl">부업종</span>에 개인사업과 같은 코드가 있는지</li></ul><p><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-06.gif" alt="팁스 사업계획 준비와 창업기업 자격 검토를 함께 진행하는 순서" loading="lazy" style="display:block;width:100%;max-width:560px;height:auto;margin:24px auto;"></p><p>팁스는 기술 창업기업을 선발해 키우는 정부 프로그램입니다.<br>2027년 팁스 지원을 계획 중이라면 사업계획서 작성과 업종 점검을 같은 시기에 하기를 권합니다.<br>자격 요건은 2027년 공고문 본문으로 확정합니다.</p><p><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/startup-biztype-07.gif" alt="기업의 사업 정보를 검토해 신청자료와 소명자료로 나누어 준비" loading="lazy" style="display:block;width:100%;max-width:560px;height:auto;margin:24px auto;"></p><p>인사이트 행정사사무소는 업종 대조표를 만들어 정정이 필요한지 먼저 판단합니다.<br>정정이 필요하면 세무서 신고 뒤 확인 신청 자료와 소명 자료를 함께 준비합니다.<br>보완 통지를 받았다면 <a href="/columns/startup-confirmation-supplement-request-closure-and-shareholder-documents" target="_blank" rel="noopener">보완 서류 글</a>의 기한부터 확인하기 바랍니다.</p><p><a href="tel:01024767110"><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/std-phone.png" alt="전화 상담 010-2476-7110" loading="lazy" style="display:block;width:100%;max-width:620px;height:auto;margin:24px auto;"></a></p><p><a href="https://open.kakao.com/o/sYGM2pJi" target="_blank" rel="noopener"><img src="https://insight-column-media.pages.dev/naver-adapted-20261125/startup-biztype-fix/std-kakao.png" alt="카카오톡 인사이트 행정사사무소 문의" loading="lazy" style="display:block;width:100%;max-width:620px;height:auto;margin:24px auto;"></a></p><p>함께 읽기: <a href="/columns/sole-proprietor-corporation-startup-venture" target="_blank" rel="noopener">개인사업자를 접지 않고 법인을 세웠더니, 창업기업이 아니라고 합니다</a> · <a href="/columns/startup-confirmation-existing-company-new-corp" target="_blank" rel="noopener">이미 다른 회사가 있는데, 새 법인도 창업기업이 될까</a> · <a href="/columns/startup-confirmation-after-closure-and-restart" target="_blank" rel="noopener">폐업 후 재창업한 기업의 창업기업확인서, 이력 유형별 인정 기준</a> · <a href="/columns/startup-venture-acquisition-tax-existing-business-owner" target="_blank" rel="noopener">기존 사업이 있는 대표의 새 법인, 창업벤처 취득세 감면은 어떤 순서로 판단할까</a></p>
+        </article>
+        <div class="col-signoff">
+          <div class="signoff-row">
+            <div class="signoff-author">
+              <img src="/assets/somang_profile.jpg" alt="윤소망 행정사" class="signoff-avatar">
+              <div>
+                <p class="signoff-name">윤소망 행정사</p>
+                <p class="signoff-tag">insight 행정사사무소<br>B2G 공공조달 · 정부지원사업 · 외국인 비자</p>
+              </div>
+            </div>
+            <div class="signoff-btns">
+              <button class="share-btn" onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard.writeText(location.href)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>공유하기</button>
+              <a href="http://pf.kakao.com/_TpsyG/chat" target="_blank" rel="noopener" class="kakao-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="#3C1E1E" style="flex-shrink:0"><path d="M12 3C7.03 3 3 6.36 3 10.5c0 2.64 1.61 4.97 4.04 6.36L6 20l3.77-2.02c.72.1 1.47.15 2.23.15 4.97 0 9-3.36 9-7.5S16.97 3 12 3z"/></svg>카카오톡 상담</a>
+            </div>
+          </div>
+          <p class="signoff-copy">© 2026 insight 행정사사무소 · 대표 행정사 윤소망 · 무단 복제·배포·전재 금지</p>
+        </div>
+        <a href="/columns" class="back-link">← 칼럼 목록으로</a>
+      </div>
+      <aside class="col-sidebar">
+        <div class="sidebar-sticky">
+          <p class="sidebar-heading">함께 읽기</p>
+          <div class="sidebar-group">
+            <p class="sidebar-cat-label sidebar-cat-same">정부지원사업</p>
+            <ul class="sidebar-list">
+              <li class="sidebar-item"><a href="/columns/foreign-patient-recruitment-performance-report-items-and-input-rules" class="sidebar-link" title="외국인환자 유치실적 보고 입력 기준, 환자등록번호부터 주상병 코드까지 항목별로 정하는 값">외국인환자 유치실적 보고 입력 기준, 환자등록번호부터 주상병 코드까지 항목별로 정하는 값</a><span class="sidebar-date">2026. 11. 28.</span></li><li class="sidebar-item"><a href="/columns/export-voucher-provider-sole-proprietor-record-for-new-corporation" class="sidebar-link" title="개인사업자 실적, 새 법인의 수출바우처 수행기관 신청에 쓸 수 있을까">개인사업자 실적, 새 법인의 수출바우처 수행기관 신청에 쓸 수 있을까</a><span class="sidebar-date">2026. 11. 28.</span></li><li class="sidebar-item"><a href="/columns/export-voucher-provider-new-one-person-video-corporation-application" class="sidebar-link" title="신설 1인 영상제작 법인, 수출바우처 수행기관 신청 자격과 평가점수">신설 1인 영상제작 법인, 수출바우처 수행기관 신청 자격과 평가점수</a><span class="sidebar-date">2026. 11. 28.</span></li>
+            </ul>
+          </div>
+          <hr class="sidebar-divider"><div class="sidebar-group">
+            <p class="sidebar-cat-label sidebar-cat-other">공공조달</p>
+            <ul class="sidebar-list">
+              <li class="sidebar-item"><a href="/columns/g2b-vendor-registration-item-catalog-and-shopping-mall-order-for-certified-companies" class="sidebar-link" title="인증받은 제조기업의 나라장터 등록 순서, 제조 등록 서류·세부품명 목록화·종합쇼핑몰 계약 요건">인증받은 제조기업의 나라장터 등록 순서, 제조 등록 서류·세부품명 목록화·종합쇼핑몰 계약 요건</a><span class="sidebar-date">2026. 11. 28.</span></li><li class="sidebar-item"><a href="/columns/subsidy-construction-progress-payment-after-design-change" class="sidebar-link" title="설계변경 뒤 보조사업 공사 기성금, 차수별 지급액과 개산급 계산">설계변경 뒤 보조사업 공사 기성금, 차수별 지급액과 개산급 계산</a><span class="sidebar-date">2026. 11. 28.</span></li>
+            </ul>
+          </div><div class="sidebar-group">
+            <p class="sidebar-cat-label sidebar-cat-other">VISA</p>
+            <ul class="sidebar-list">
+              <li class="sidebar-item"><a href="/columns/d8-toojabija-corpfirst" class="sidebar-link" title="D-8-1 투자비자 법인 설립 전 확정할 세 가지, 외화 송금 명의·지분 구조·외국인투자 신고 순서">D-8-1 투자비자 법인 설립 전 확정할 세 가지, 외화 송금 명의·지분 구조·외국인투자 신고 순서</a><span class="sidebar-date">2026. 11. 28.</span></li><li class="sidebar-item"><a href="/columns/d8-4-tech-startup-visa-preparation-order-before-incorporation" class="sidebar-link" title="기술창업 비자(D-8-4) 준비 순서, 개인 명의 서류와 법인 서류를 나누는 시점">기술창업 비자(D-8-4) 준비 순서, 개인 명의 서류와 법인 서류를 나누는 시점</a><span class="sidebar-date">2026. 11. 25.</span></li>
+            </ul>
+          </div><div class="sidebar-group">
+            <p class="sidebar-cat-label sidebar-cat-other">인허가</p>
+            <ul class="sidebar-list">
+              <li class="sidebar-item"><a href="/columns/paid-job-placement-business-registration-corporate-requirements" class="sidebar-link" title="법인 유료직업소개사업 등록 전, 국내·국외 구분과 요건 자가 점검">법인 유료직업소개사업 등록 전, 국내·국외 구분과 요건 자가 점검</a><span class="sidebar-date">2026. 11. 18.</span></li><li class="sidebar-item"><a href="/columns/private-qualification-registration-eligibility-and-procedure" class="sidebar-link" title="민간자격 등록 요건과 절차, 신청 전에 거르는 금지분야·결격사유·명칭">민간자격 등록 요건과 절차, 신청 전에 거르는 금지분야·결격사유·명칭</a><span class="sidebar-date">2026. 11. 16.</span></li>
+            </ul>
+          </div><div class="sidebar-group">
+            <p class="sidebar-cat-label sidebar-cat-other">B2G 전략</p>
+            <ul class="sidebar-list">
+              <li class="sidebar-item"><a href="/columns/seasonal-worker-support-center-designation" class="sidebar-link" title="계절근로자 관리사업을 하고 싶다면, 반드시 필요한 인허가가 있습니다">계절근로자 관리사업을 하고 싶다면, 반드시 필요한 인허가가 있습니다</a><span class="sidebar-date">2026. 08. 14.</span></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<a class="float-kakao" href="http://pf.kakao.com/_TpsyG/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" fill="#3C1E1E" aria-hidden="true"><path d="M12 3C7.03 3 3 6.36 3 10.5c0 2.64 1.61 4.97 4.04 6.36L6 20l3.77-2.02c.72.1 1.47.15 2.23.15 4.97 0 9-3.36 9-7.5S16.97 3 12 3z"/></svg>카카오톡 상담</a>
+<nav class="mobile-bar" aria-label="빠른 연락">
+  <a href="tel:010-2476-7110"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
+  <a class="bar-kakao" href="http://pf.kakao.com/_TpsyG/chat" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C7.03 3 3 6.36 3 10.5c0 2.64 1.61 4.97 4.04 6.36L6 20l3.77-2.02c.72.1 1.47.15 2.23.15 4.97 0 9-3.36 9-7.5S16.97 3 12 3z"/></svg>카카오톡</a>
+  <a class="bar-primary" href="/#consultation-routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>상담 신청</a>
+</nav>
+<script>
+(function(){
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('copy',function(e){e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&['c','a'].includes(e.key.toLowerCase()))e.preventDefault();
+  });
+})();
+</script>
+<footer class="site-footer">
+  <div class="footer-wide footer-inner">
+    <div class="foot-brand">
+      <div class="foot-logo"><img src="/assets/logo_horizontal_clean.png" alt="insight 행정사사무소"></div>
+      <p class="foot-tag">외국인재가 필요하거나, B2G 매출을 늘리고 싶다면</p>
+    </div>
+    <div>
+      <h4>연락처</h4>
+      <ul class="foot-list">
+        <li><a href="tel:010-2476-7110">010-2476-7110</a></li>
+        <li><a href="mailto:y2000@insight-b2g.com">y2000@insight-b2g.com</a></li>
+        <li>평일 10:00 – 18:00 · 방문 상담 사전 예약제</li>
+      </ul>
+    </div>
+    <div>
+      <h4>사무소</h4>
+      <ul class="foot-list">
+        <li>서울특별시 송파구 법원로11길 25, A동 110호 (문정동, 에이치비즈니스파크)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>사업자정보</h4>
+      <ul class="foot-list">
+        <li>상호 · insight 행정사사무소</li>
+        <li>대표자 · 윤소망</li>
+        <li>사업자등록번호 · 251-29-01442</li>
+        <li>업태/종목 · 서비스업 / 행정사</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-wide legal">
+    <span>© 2026 insight 행정사사무소 · 대표 행정사 윤소망</span>
+    <span>개인정보 처리방침 · 이용약관</span>
+  </div>
+</footer>
+</body>
+</html>

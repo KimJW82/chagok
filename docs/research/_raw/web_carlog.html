@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARLOG — 법인차 운행일지 자동 기록 · 차량 기록 인프라</title>
+<meta name="description" content="법인차 운행일지 자동 기록. 시동부터 주차까지 조용히 기록하고 국세청 고시 운행기록부 서식으로 완성합니다.">
+<link rel="canonical" href="https://carlog.co.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CARLOG">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://carlog.co.kr/">
+<meta property="og:title" content="CARLOG — 법인차 운행일지 자동 기록">
+<meta property="og:description" content="운전자가 운행일지에 쓰는 시간 하루 0초. 타면 시작되고 내리면 끝나 있습니다 — 회사 화면에 모이고, 국세청 고시 운행기록부 서식까지 완성됩니다.">
+<meta property="og:image" content="https://carlog.co.kr/assets/og.png?v=42f1be4b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CARLOG — 하루 0초로 쌓이는 법인차 운행일지, 실제 앱 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CARLOG — 법인차 운행일지 자동 기록">
+<meta name="twitter:description" content="운전자가 운행일지에 쓰는 시간 하루 0초. 타면 시작되고 내리면 끝나 있습니다 — 회사 화면에 모이고, 국세청 고시 운행기록부 서식까지 완성됩니다.">
+<meta name="twitter:image" content="https://carlog.co.kr/assets/og.png?v=42f1be4b">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+	:root {
+		/* 콘솔 토큰(웹 콘솔 carlog-2026.css §1 라이트와 같은 값) — 랜딩도 앱·콘솔과 한 몸(v3.209 · 10-07 L1 결정 · 일곱 쪽 한 색) */
+		--bg: #FFFFFF;
+		--canvas: #F4F5F9;
+		--ink: #33303F;
+		--muted: #625F70;
+		--line: #E9E9EF;
+		--line-strong: #DEDEE6;
+		--ctl-line: #8A8798;
+		--raised: #F4F4F7;
+		--brand: #6E4CE6;
+		--brand-deep: #5B3AD1;
+		--brand-text: #5B45C7;
+		--brand-soft: #EFEAFD;
+		--brand-hl: #DDD4FC;
+		--brand-on-ink: #B4A2F8;
+		--brand-night: #9B85F7;
+		--brand-night-deep: #B09DF9;
+		--attn: #FFD54D;
+		--attn-ink: #2A2A30;
+		--attn-soft: #FFF6DA;
+		--ink-face: #1B1B1F;
+		--ink-face-2: #2B2738;
+		--danger-text: #B3261E;
+		--shadow: 0 1px 2px rgba(27, 27, 31, 0.05), 0 10px 28px rgba(27, 27, 31, 0.08);
+		--shadow-up: 0 2px 6px rgba(27, 27, 31, 0.07), 0 18px 40px rgba(27, 27, 31, 0.12);
+		--shadow-brand: 0 6px 16px rgba(110, 76, 230, 0.28);
+		--h2: clamp(1.9rem, 4.2vw, 2.9rem);
+		--h2-in: clamp(1.7rem, 3.4vw, 2.4rem);
+		--sans: 'Pretendard', -apple-system, sans-serif;
+		--ease: cubic-bezier(0.16, 1, 0.3, 1);
+		--sp-4: 1rem; --sp-6: 1.5rem; --sp-8: 2rem; --sp-12: 3rem; --sp-16: 4rem; --sp-24: 6rem;
+	}
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+	html { scroll-behavior: smooth; }
+	section[id], header[id] { scroll-margin-top: 88px; }
+	body {
+		word-break: keep-all; overflow-wrap: break-word;
+		font-family: var(--sans);
+		background: var(--bg); color: var(--ink);
+		line-height: 1.8; overflow-x: hidden;
+		-webkit-font-smoothing: antialiased;
+	}
+	.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+	/* 섹션 머리 표지 — 글자는 --brand-text(면색 보라를 글자에 쓰지 않는다) · 앞 막대는 보라 면 */
+	.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-text); }
+	.num, .feat .num, .p-step .n, .waitlist .giant2 { font-variant-numeric: tabular-nums; }
+	.hero .after i, .hero h1 em, .biz-head h2 em, .shots-head h2 em, .hl { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+	.eyebrow::before { content: ''; width: 26px; height: 3px; background: var(--brand); }
+
+	/* ─ Nav ─ */
+	nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+	.nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+	/* 로고 = 가로 조합(design/brand/carlog-lockup-h.svg 를 그대로 넣었다 — 글자 잉크만 currentColor, 보라 C·금 점·금 마침표는 그림 안의 값).
+	   너비 = 높이 × 5.685(viewBox 비) — width:auto 는 인라인 SVG 크기를 브라우저마다 다르게 잡는다 */
+	.logo { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+	.logo .lk { display: block; height: 25px; width: 142px; }
+	.nav-links { display: flex; gap: var(--sp-6); align-items: center; }
+	/* :not(.btn) — 이 규칙이 특이도로 주 버튼 글자색을 덮어 nav 버튼이 muted 로 눌려 있었다 */
+	.nav-links > a:not(.btn) { color: var(--muted); text-decoration: none; font-size: 0.93rem; font-weight: 600; transition: color 0.25s; }
+	.nav-links > a:not(.btn):hover { color: var(--ink); }
+	.btn {
+		line-height: 1.2; min-height: 44px;
+		display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+		padding: 15px 32px; border-radius: 2px;
+		font-family: inherit; font-weight: 700; font-size: 0.97rem; text-decoration: none;
+		transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.3s, color 0.3s, background 0.3s;
+		cursor: pointer; border: none;
+	}
+	/* 주 액션 = 보라 면 + 흰 글자 5.47:1(콘솔 주 버튼과 같다) · 그림자도 보라 한 빛 */
+	.btn-brand { background: var(--brand); color: #FFFFFF; box-shadow: var(--shadow-brand); }
+	.btn-brand:hover { background: var(--brand-deep); color: #FFFFFF; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(110, 76, 230, 0.34); }
+	.btn-line { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line-strong); }
+	.btn-line:hover { border-color: var(--ink); transform: translateY(-1px); }
+	.btn-sm { padding: 10px 22px; font-size: 0.88rem; }
+
+	/* ─ Hero: 타이포가 주인공 · 바탕은 흰 면(점 격자는 11-02 걷음 — 사용자 "도트 빼") ─ */
+	/* clip 으로 정합 — main > header 의 규칙을 특이도로 덮고 있었다(hidden 은 스크롤 컨테이너를 만든다) */
+	.hero {
+		position: relative; padding: var(--sp-16) 0 var(--sp-12); text-align: center; overflow-x: clip;
+		background-color: var(--bg);
+		border-bottom: 1px solid var(--line);
+	}
+	.hero .eyebrow { justify-content: center; margin-bottom: var(--sp-6); }
+	.hero .setup { font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 600; color: var(--muted); }
+	.hero .giant {
+		font-weight: 800; letter-spacing: -0.04em;
+		font-size: clamp(5rem, 15vw, 11rem); line-height: 1.02;
+		margin: 6px 0 4px; font-variant-numeric: tabular-nums;
+	}
+	.hero .giant b { color: var(--brand-text); font-weight: 800; position: relative; }
+	.hero .giant small { font-size: 0.32em; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+	.hero .after { font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 800; margin-bottom: var(--sp-8); word-break: keep-all; }
+	/* 사람이 손댈 곳 하나(분류) = 앰버 — 앰버 글자는 갈색이라 쓰지 않는다: 잉크 글자 + 앰버 면·밑줄(콘솔 .attn-text) */
+	.hero .after i { font-style: normal; padding: 2px 10px; border-radius: 2px; background: var(--attn-soft); color: var(--attn-ink); box-shadow: inset 0 -3px 0 var(--attn); }
+	.hero h1 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); line-height: 1.3; letter-spacing: -0.03em; font-weight: 900; margin: 0 auto var(--sp-4); max-width: 18em; word-break: keep-all; }
+	/* 표제 마커 띠 — 보라 면은 어두워 글자 밑에 못 깐다: 옅은 라벤더 띠(--brand-hl) 위 --brand-text(콘솔 .ph h1 em 과 같다) */
+	.hero h1 em { font-style: normal; color: var(--brand-text); background: linear-gradient(transparent 62%, var(--brand-hl) 62%); padding: 0 2px; }
+	.hero .lead { font-size: 1.06rem; color: var(--muted); max-width: 34em; margin: 0 auto var(--sp-8); word-break: keep-all; }
+	.hero .lead b { color: var(--ink); }
+	.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: var(--sp-8); }
+	.trust-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+	.chip { display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 600; color: var(--ink); padding: 9px 16px; border-radius: 2px; background: #FFFFFF; border: 1px solid var(--line-strong); }
+	/* 렌더 두께 2.0px 통일 — presentation attribute 보다 CSS 가 우선 */
+	.chip svg { stroke-width: 3.2; width: 15px; height: 15px; stroke: var(--brand-text); flex: none; }
+	/* 실제 앱 지도 화면을 히어로 배경으로 — 가운데는 비워 본문 대비를 지킨다.
+	   장식이라 <img> 가 아니라 배경으로 둔다(스크린리더·SEO 무영향) */
+	.hero-app {
+		position: absolute; z-index: 0; pointer-events: none; width: 330px;
+		border-radius: 40px; overflow: hidden; opacity: 0.22;
+		box-shadow: 0 40px 90px rgba(27, 27, 31, 0.10);
+		-webkit-mask-image: linear-gradient(#000 52%, transparent 96%);
+		mask-image: linear-gradient(#000 52%, transparent 96%);
+	}
+	.hero-app img { display: block; width: 100%; height: auto; }
+	.hero-app { display: none; }
+	/* 1024x768 실측: 칩과 189px 겹쳤다 — 좌우 여유가 있는 폭에서만 켠다 */
+	@media (min-width: 1280px) { .hero-app { display: block; } }
+	.hero-app.l { left: -92px; top: 92px; transform: rotate(-9deg); }
+	.hero-app.r { right: -96px; top: 132px; transform: rotate(8deg); }
+	.hero > .wrap { position: relative; z-index: 1; }
+
+	/* ─ 업종 선택: 루트를 종합 인덱스로 · 회색 띠 위 흰 카드 ─ */
+	.biz { padding: var(--sp-16) 0; background: var(--canvas); }
+	.biz-head { text-align: center; max-width: 34em; margin: 0 auto var(--sp-12); }
+	.biz-head h2 { font-size: var(--h2); font-weight: 900; letter-spacing: -0.03em; line-height: 1.35; margin-top: 10px; word-break: keep-all; }
+	.biz-head h2 em { font-style: normal; color: var(--brand-text); background: linear-gradient(transparent 62%, var(--brand-hl) 62%); padding: 0 3px; }
+	.biz-head p { color: var(--muted); margin-top: 10px; word-break: keep-all; }
+	.biz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); }
+	/* 카드 = 테 없이 그림자(콘솔 카드) · 위 3px 보라 선 — 업종마다 색을 나누지 않는다(일곱 쪽 한 색) */
+	.biz-card { position: relative; display: block; padding: 30px 28px 26px; background: #FFFFFF; box-shadow: var(--shadow); text-decoration: none; color: inherit; overflow: hidden; transition: transform 0.45s var(--ease), box-shadow 0.45s; }
+	.biz-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--brand); }
+	.biz-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-up); }
+	.biz-card .tag { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 6px 13px; border-radius: 2px; margin-bottom: 14px; background: var(--raised); color: var(--ink); }
+	.biz-card h3 { font-size: 1.24rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.4; word-break: keep-all; }
+	.biz-card p { font-size: 0.9rem; color: var(--muted); margin-top: 10px; word-break: keep-all; }
+	.biz-card .go { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; font-size: 0.9rem; font-weight: 800; color: var(--brand-text); }
+	.biz-card .go svg { stroke-width: 3.0; width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+	.biz-card:hover .go svg { transform: translateX(5px); }
+	.biz-more { text-align: center; margin-top: var(--sp-8); }
+	.biz-more a { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.95rem; color: var(--muted); padding: 10px 4px; }
+	.biz-more a:hover { color: var(--ink); }
+	.biz-more svg { width: 16px; height: 16px; stroke-width: 3.0; transition: transform 0.3s var(--ease); }
+	.biz-more a:hover svg { transform: translateX(5px); }
+
+	/* ─ 실제 화면: 폰 프레임 3장 ─ */
+	.shots { padding: var(--sp-16) 0; }
+	.shots-head { text-align: center; max-width: 40em; margin: 0 auto 12px; }
+	.shots-head h2 { font-size: var(--h2); font-weight: 900; letter-spacing: -0.03em; line-height: 1.35; margin-top: 10px; word-break: keep-all; }
+	.shots-head h2 em { font-style: normal; color: var(--brand-text); background: linear-gradient(transparent 62%, var(--brand-hl) 62%); padding: 0 3px; }
+	.shots-head p { color: var(--muted); margin-top: 10px; word-break: keep-all; }
+	.shots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6) 12px; justify-items: center; }
+	.shot { margin: 0; text-align: center; }
+	/* 폰 틀의 둥근 모서리는 기기 모양이다(화면 요소의 모서리 규칙 밖) · 그림자는 무채 */
+	.shot-frame { width: 270px; border-radius: 34px; padding: 8px; background: #1B1B1F; box-shadow: 0 24px 48px rgba(27, 27, 31, 0.16); transition: transform 0.5s var(--ease); }
+	.shot:hover .shot-frame { transform: translateY(-9px); }
+	.shot-frame img { display: block; width: 100%; height: auto; border-radius: 27px; }
+	.shot figcaption { margin-top: 10px; font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; }
+	.shot figcaption span { display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+
+	/* ─ 팩트: 회색 띠 위 흰 카드 3장 · 위 3px 보라 선 ─ */
+	.facts { padding: var(--sp-16) 0; background: var(--canvas); }
+	.facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); }
+	.fact { position: relative; padding: var(--sp-8) var(--sp-6); background: #FFFFFF; box-shadow: var(--shadow); transition: transform 0.4s var(--ease), box-shadow 0.4s; }
+	.fact::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--brand); }
+	.fact:hover { transform: translateY(-4px); box-shadow: var(--shadow-up); }
+	.fact .k { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+	.fact .big { font-size: clamp(2.3rem, 4.4vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin: 6px 0 2px; font-variant-numeric: tabular-nums; color: var(--ink); }
+	/* 숫자 강조는 첫 장(한도) 하나만 보라 — 셋 다 칠하면 강조가 없어진다 */
+	.fact:first-child .big { color: var(--brand-text); }
+	.fact .big small { font-size: 0.44em; font-weight: 800; color: var(--ink); }
+	.fact h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.01em; word-break: keep-all; }
+	.fact p { font-size: 0.89rem; color: var(--muted); word-break: keep-all; }
+	.fact p b { color: var(--ink); }
+	.fact .src { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 12px; letter-spacing: 0.01em; }
+
+	/* ─ 섹션 헤더 공통 ─ */
+	.sec-head { text-align: center; margin-bottom: var(--sp-12); }
+	.sec-head .eyebrow { justify-content: center; margin-bottom: 14px; }
+	.sec-head h2 { font-size: var(--h2); letter-spacing: -0.03em; line-height: 1.32; font-weight: 900; word-break: keep-all; }
+	.sec-head h2 em { font-style: normal; }
+	.sec-head p { color: var(--muted); font-size: 1rem; margin-top: 10px; word-break: keep-all; }
+	/* 표제 안 강조 띠(글자는 잉크 그대로) */
+	.hl { background: linear-gradient(transparent 62%, var(--brand-hl) 62%); padding: 0 2px; }
+
+	/* ─ 기능: 번호 칸은 한 색(옅은 보라 면) ─ */
+	.features { padding: var(--sp-16) 0; }
+	.feat-list { border-top: 2px solid var(--ink); }
+	.feat {
+		position: relative;
+		display: grid; grid-template-columns: 96px 1.05fr 1.75fr; gap: var(--sp-6); align-items: center;
+		padding: 17px 8px 17px 20px; border-bottom: 1px solid var(--line);
+		transition: background 0.3s;
+	}
+	/* padding 을 트랜지션하면 마지막 컬럼이 좁아져 본문 줄바꿈이 매번 재계산된다 — 레이아웃 속성은 hover 에 쓰지 않는다 */
+	.feat:hover { background: var(--raised); }
+	.feat::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; background: var(--brand); opacity: 0; transform: scaleY(0.35); transition: opacity 0.3s var(--ease), transform 0.38s var(--ease); }
+	.feat:hover::before { opacity: 1; transform: scaleY(1); }
+	.feat .num { font-size: 1.06rem; font-weight: 800; width: 58px; height: 58px; border-radius: 2px; display: flex; align-items: center; justify-content: center; letter-spacing: 0; background: var(--brand-soft); color: var(--brand-text); }
+	.feat h3 { font-size: 1.22rem; font-weight: 900; letter-spacing: -0.02em; word-break: keep-all; }
+	.feat h3 small { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+	.feat p { font-size: 0.95rem; color: var(--muted); word-break: keep-all; }
+	.feat p b { color: var(--ink); font-weight: 700; }
+
+	/* ─ 자비스: 회색 띠 위 흰 대화 카드 · 구슬은 보라 한 빛 ─ */
+	.jarvis { padding: var(--sp-16) 0; background: var(--canvas); }
+	.jarvis-card { padding: var(--sp-12) var(--sp-8); display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--sp-12); align-items: center; position: relative; background: #FFFFFF; box-shadow: var(--shadow); }
+	.jarvis-copy { position: relative; }
+	.jarvis-copy h2 { font-size: var(--h2-in); font-weight: 900; letter-spacing: -0.03em; line-height: 1.34; margin: 12px 0; word-break: keep-all; }
+	.jarvis-copy p { color: var(--muted); font-size: 0.98rem; word-break: keep-all; }
+	.jarvis-copy p b { color: var(--ink); }
+	.jarvis-note { margin-top: var(--sp-6); font-size: 0.78rem; color: var(--muted); border-left: 3px solid var(--brand); padding-left: 12px; line-height: 1.7; word-break: keep-all; }
+	.talk { display: flex; flex-direction: column; gap: 13px; position: relative; }
+	.orb-row { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+	.orb { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #FFFFFF 6%, var(--brand-night) 44%, var(--brand) 100%); box-shadow: 0 6px 16px rgba(110, 76, 230, 0.32); animation: orb 3.2s ease-in-out infinite; }
+	@keyframes orb { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+	.orb-row span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+	.bubble { max-width: 88%; padding: 14px 18px; border-radius: 2px; font-size: 0.95rem; line-height: 1.65; word-break: keep-all; }
+	.b-user { align-self: flex-end; background: var(--brand-soft); color: var(--ink); font-weight: 600; }
+	.b-ai { align-self: flex-start; background: var(--raised); color: var(--ink); }
+	.b-ai b { color: var(--brand-text); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+	/* ─ 프라이버시 ─ */
+	/* FAQ — 전환 직전에 남은 의문을 해소하는 자리. 답을 모르면 모른다고 적는다 · 회색 띠 위 흰 카드 */
+	.faq { padding: var(--sp-16) 0; background: var(--canvas); }
+	.faq .sec-head { margin-bottom: var(--sp-8); }
+	/* 3열 — 2열이면 3행이라 795px 로 뷰포트를 넘어 nav 와 겹쳤다(실측) */
+	.faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 22px; }
+	.faq-item { padding: 20px 22px; background: #FFFFFF; box-shadow: var(--shadow);
+		transition: box-shadow 0.3s var(--ease), transform 0.4s var(--ease); }
+	.faq-item:hover { box-shadow: var(--shadow-up); transform: translateY(-3px); }
+	.faq-item h3 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.5;
+		display: flex; gap: 9px; align-items: baseline; }
+	.faq-item h3 i { font-style: normal; font-weight: 800; color: var(--brand-text); flex: none; }
+	.faq-item p { color: var(--muted); font-size: 0.88rem; line-height: 1.85; margin-top: 9px; word-break: keep-all; }
+	.faq-item b { color: var(--ink); font-weight: 800; }
+	.faq-foot { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: var(--sp-8); line-height: 1.8; }
+	.privacy { padding: var(--sp-16) 0; }
+	.priv-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--sp-6); }
+	/* 원칙 셋 — 흰 띠 위 옅은 회색 면(색 덩어리 대신) · 아이콘은 보라 글자색 */
+	.priv-card { padding: var(--sp-8) var(--sp-6); background: var(--raised); transition: transform 0.4s var(--ease); }
+	.priv-card:hover { transform: translateY(-4px); }
+	.priv-card svg { width: 30px; height: 30px; stroke-width: 1.6; margin-bottom: 14px; stroke: var(--brand-text); }
+	.priv-card h3 { font-size: 1.12rem; font-weight: 900; letter-spacing: -0.015em; margin-bottom: 7px; word-break: keep-all; }
+	.priv-card p { font-size: 0.9rem; color: var(--muted); word-break: keep-all; }
+	.priv-foot { margin-top: var(--sp-8); text-align: center; font-size: 0.86rem; color: var(--muted); word-break: keep-all; }
+
+	/* ─ 세무사: 콘솔 잉크 섬(.pane.ink) — 140° 두 단 잉크 + 오른쪽 위 보라 빛 한 점 ─ */
+	.partner { padding: 0 0 var(--sp-16); }
+	.partner-band { background: radial-gradient(120% 90% at 100% 0%, rgba(155, 133, 247, 0.22), transparent 58%), linear-gradient(140deg, var(--ink-face) 0%, var(--ink-face-2) 100%); color: #FFF; padding: var(--sp-12) var(--sp-8); display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--sp-8); align-items: center; position: relative; box-shadow: 0 2px 6px rgba(27, 27, 31, 0.16), 0 12px 28px rgba(27, 27, 31, 0.22); }
+	.partner-band .eyebrow { color: rgba(255, 255, 255, 0.66); }
+	.partner-band .eyebrow::before { background: var(--brand-on-ink); }
+	.partner-band h2 { font-size: var(--h2-in); font-weight: 900; letter-spacing: -0.025em; line-height: 1.36; margin: 12px 0; word-break: keep-all; position: relative; }
+	.partner-band h2 i { font-style: normal; color: var(--brand-on-ink); }
+	.partner-band p { color: rgba(255, 255, 255, 0.72); font-size: 0.96rem; word-break: keep-all; position: relative; }
+	/* 잉크 면 위 주 액션 = 밝은 보라 면 + 잉크 글자 5.8:1(콘솔 다크 주 버튼과 같다) */
+	.partner-band .btn-brand { background: var(--brand-night); color: var(--ink-face); box-shadow: none; }
+	.partner-band .btn-brand:hover { background: var(--brand-night-deep); color: var(--ink-face); }
+	/* 메일 앱이 없는 PC 에서도 갈 곳이 남게 주소를 글자로(critique 11-23) */
+	.partner-band .p-addr { margin-top: 12px; font-size: 0.86rem; }
+	.p-steps { display: flex; flex-direction: column; position: relative; }
+	.p-step { display: flex; gap: 16px; align-items: flex-start; padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+	.p-step:last-child { border-bottom: none; }
+	.p-step .n { flex: none; width: 40px; height: 40px; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.92rem; background: rgba(155, 133, 247, 0.18); color: var(--brand-on-ink); }
+	.p-step b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+	.p-step span { font-size: 0.86rem; color: rgba(255, 255, 255, 0.66); word-break: keep-all; }
+
+	/* ─ 마지막 띠: 앱 받기(v3.268 — 이메일 대기 양식을 걷었다 · 11-23 공식 출시) ─ */
+	.waitlist { padding: var(--sp-16) 0; text-align: center; }
+	.waitlist .giant2 { font-size: clamp(2.6rem, 8vw, 5.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 8px; }
+	.waitlist .giant2 b { color: var(--brand-text); }
+	.waitlist h2 { font-size: var(--h2-in); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; word-break: keep-all; }
+	.waitlist > .wrap > p { color: var(--muted); font-size: 0.98rem; margin-bottom: var(--sp-8); word-break: keep-all; }
+	.cta-act { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+	/* 예전에 양식으로 받은 이메일을 지우는 길 — 양식의 삭제 단추 자리(처리방침의 그 수집 줄은 따로 정리) */
+
+	footer { border-top: 1px solid var(--line); padding: var(--sp-8) 0 var(--sp-12); }
+	.foot-in { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 0.84rem; }
+	.foot-in .logo .lk { height: 21px; width: 119px; }
+	.foot-note { max-width: 46em; line-height: 1.75; word-break: keep-all; }
+	/* 사업자 표기(10-01 · 전자상거래법 제10조 ① · 제13조 ① · 호스팅 10-08) — 꼬리말 아래 한 덩어리 · 처리방침 링크는 굵게(다른 링크와 구별) · 번호가 든 항목은 .nw(줄 안에서 안 끊음) · 신고 기관·자체 운영 괄호 앞 wbr(좁은 화면에서만 거기서 접힌다) */
+	.foot-biz { margin-top: 16px; display: grid; gap: 2px; font-size: 0.78rem; line-height: 1.75; color: var(--muted); word-break: keep-all; }
+	.foot-biz p { margin: 0; }
+	.foot-biz a { display: inline-block; padding: 2px 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+	.foot-biz a:hover { color: var(--ink); }
+	.foot-biz .policy { font-weight: 700; color: var(--ink); }
+	.foot-biz .nw { white-space: nowrap; }
+
+	/* 우 → 좌 슬라이드 진입. 가로 이동이 문서 폭을 넘기지 않도록 섹션에서 clip 한다
+	   (hidden 이 아니라 clip — hidden 은 스크롤 컨테이너를 만들어 부모의 scroll-snap 을 깬다) */
+	[data-animate] { opacity: 0; transform: translateX(72px); transition: opacity 1.15s var(--ease), transform 1.15s var(--ease); }
+	[data-animate].in { opacity: 1; transform: none; transition-delay: var(--d, 0s); }
+	main > header, main > section { overflow-x: clip; }
+	/* ─ 풀페이지 스냅: 한 화면에 한 섹션, 스크롤하면 다음 섹션이 자리를 잡는다 ─
+	   proximity 인 이유: 뷰포트가 짧거나(노트북 800px) 내용이 길어지면 mandatory 는 내용을 가둔다.
+	   모바일은 아예 제외 — 실측상 섹션이 뷰포트의 2~2.5배다 */
+	@media (min-width: 1100px) and (min-height: 900px) {
+		html { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+		/* scroll-margin 은 앵커 전용이 아니라 스냅 영역 아웃셋이다(Scroll Snap L1 §5).
+		   두면 id 있는 섹션만 88px 아래에 서서 정지 높이가 섹션마다 달라진다 */
+		section[id], header[id] { scroll-margin-top: 0; }
+		/* 섹션이 뷰포트를 넘으면 mandatory 는 그 아래를 도달 불가로 만든다.
+		   scroll-snap-stop 으로는 못 막는다(초기값이 normal, 플링 통과 여부만 정한다) —
+		   방어는 이 미디어쿼리의 하한(1100x860)이 맡는다 */
+		/* nav 만큼 위에 padding 을 주면 콘텐츠가 그만큼 아래로 치우친다(실측 위 96 / 아래 74).
+		   순수 100vh 중앙에 두고, 콘텐츠 높이를 762px(=900-69*2) 아래로 유지해 nav 와 겹치지 않게 한다 */
+		main > header[class], main > section[class] { padding-top: 0; padding-bottom: 0; }
+		/* 마지막 섹션이 100vh 를 다 쓰면 스냅이 거기서 멈춰 푸터로 넘어가지 못한다.
+		   푸터 높이를 상수로 빼면(옛 128px) 폭에 따라 줄바꿈이 달라져 틀린다 —
+		   푸터를 끝 정렬 스냅 대상으로 두면 정지 위치가 문서 끝이라 전문이 들어온다 */
+		footer { scroll-snap-align: end; }
+		main > header, main > section {
+			scroll-snap-align: start;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			/* safe center — 뷰포트보다 내용이 길어지면 center 는 위쪽을 잘라 먹는다(스크롤로도 못 본다) */
+			justify-content: center; /* 폴백 — safe 를 모르는 브라우저 */
+			justify-content: safe center;
+		}
+		main > header > .wrap, main > section > .wrap { width: 100%; }
+		/* 공지 띠(v3.214) — 첫 화면 = 머리글 + 띠 + 히어로. 띠가 첫 정지점이고(머리글 68+1px 만큼 위로 늘려 문서 맨 위에 선다),
+		   히어로는 자기 정지점 없이 남은 높이(100vh - 머리글 69 - 띠 45)를 채운다 — 첫 스크롤이 띠만 걷고 서지 않게(다음 정지 = 둘째 섹션) */
+		.nt-bar { scroll-snap-align: start; scroll-margin-top: 69px; }
+		.nt-bar + main > header:first-child { scroll-snap-align: none; min-height: calc(100vh - 114px); }
+	}
+	/* 자동 이동(mandatory)은 섹션이 확실히 들어가는 높이에서만.
+	   실측(2026-09-02): 최대 섹션은 실제 화면 갤러리 756px(폭과 무관 — 이미지가 고정 크기다).
+	   nav 69px 와 겹치지 않으려면 756+69*2=894px 가 필요해 하한을 900/920 으로 올렸다.
+	   (종전 860/880 은 스크린샷을 270px 로 키우기 전 값이라 그 사이 구간에서 nav 를 파고들었다) */
+	@media (min-width: 1100px) and (min-height: 920px) {
+		html { scroll-snap-type: y mandatory; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-snap-type: none; scroll-behavior: auto; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*, *::before, *::after { animation: none !important; transition: none !important; }
+		[data-animate] { opacity: 1; transform: none; }
+	}
+	@media (max-width: 960px) {
+		.facts-grid, .priv-grid, .jarvis-card, .partner-band, .faq-grid { grid-template-columns: 1fr; }
+		.shots-grid { grid-template-columns: 1fr; gap: var(--sp-12); }
+		.biz-grid { grid-template-columns: 1fr; }
+		.feat { grid-template-columns: 58px 1fr; }
+		.feat p { grid-column: 2; }
+		/* 숨기는 대신 줄인다 — 전부 감추면 업종 페이지에서 다른 페이지로 갈 링크가 0개가 된다 */
+		/* padding shorthand 는 .wrap 의 좌우 24px 를 덮는다 — padding-block 만 쓴다 */
+		.nav-in { height: auto; padding-block: 9px; }
+		.nav-links { gap: 14px; }
+		.nav-links > a { flex: none; white-space: nowrap; }
+		.nav-links > a:not(.btn) { display: inline-flex; align-items: center; min-height: 24px; font-size: 0.82rem; }
+		.logo .lk { height: 21px; width: 119px; }
+		/* 링크 4개 + 버튼은 375px 에 안 들어간다(실측 354 > 327) — 둘만 남긴다.
+		   순서가 뒤여야 한다: a[href] 와 a:not(.btn) 은 특이도가 같아 나중 규칙이 이긴다 */
+		.nav-links > a[href="#features"], .nav-links > a[href="#partner"], .nav-links > a[href="#privacy"] { display: none; }
+		.hero { padding-top: var(--sp-12); }
+	}
+	/* 가로 조합 로고는 옛 글자 로고보다 넓다 — 로고와 첫 링크 사이 16px 이상을 지킨다(실측 2026-10-07 · 모바일 에뮬레이션):
+	   '업종별 안내'까지 세 칸 = 여백 48 + 로고 119 + 16 + 링크 217.8 = 400.8px(v3.268 전 단추 글자로 잰 값 — 폰 폭 단추는 이제 더 짧은 '앱 받기'라 이 경계는 넉넉하다) → 400px 이하에서는 감춘다(본문 '내 업종부터 보기'가 같은 #biz) ·
+	   375px 미만은 링크 간격 10px · 로고 20px(114px) — 320px 에서 로고와 '로그인' 사이가 21px 로고면 13px, 20px 로고면 18px */
+	@media (max-width: 374px) {
+		.nav-links { gap: 10px; }
+		.logo .lk { height: 20px; width: 114px; }
+	}
+	@media (max-width: 400px) {
+		.nav-links > a[href="#biz"] { display: none; }
+	}
+	/* v3.268 머리글 단추 글자 — 넓으면 'Google Play에서 받기', 폰 폭(560px 이하)은 '앱 받기'(긴 글자는 414px 머리글에도 들어가지 않는다 — 11-23 실측 ·
+	   '앱 받기'는 종전 단추 글자보다 짧아 위의 폭 경계는 그대로 맞다 · 폰 글자 뒤에는 화면 낭독기용 '(Google Play)' — critique 11-23) */
+	.lbl-narrow { display: none; }
+	@media (max-width: 560px) {
+		.lbl-wide { display: none; }
+		.lbl-narrow { display: inline; }
+	}
+	/* ─ 접근성: 키보드 포커스 · 시각적 숨김 · 스킵 링크 ─ */
+	:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+	/* 스킵 링크가 포커스를 옮기려면 main 이 포커스를 받아야 한다. 클릭 시 링은 띄우지 않는다 */
+	main:focus { outline: none; }
+	.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+	.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink-face); color: #fff; font-weight: 800; font-size: 0.9rem; padding: 12px 20px; border-radius: 0 0 2px 2px; transition: top 0.2s; }
+	.skip:focus { top: 0; }
+
+	/* ─ 공지 띠(v3.214 · 2026-10-15 사용자 결정 — 롤링 = 홈페이지 띠 · 팝업 = 홈페이지 · 다섯 쪽 같은 덩어리) ─
+	   머리글 바로 아래 흐름 속 한 줄. /notice/bar.js 가 공개 피드(/notice/feed.php)의 최근 공지 다섯을 채우고 5초마다 하나씩 넘긴다
+	   (스크립트가 없거나 피드를 못 읽으면 '공지사항' 링크 하나 그대로 — 높이는 같다).
+	   보이는 글은 li.on 하나 — 나머지는 화면에서만 감춘다(화면 낭독기 · Tab 은 다섯 글에 모두 닿고, 초점이 간 글이 보인다 · 웹 콘솔 홈 줄과 같은 규칙).
+	   모서리 0 · 컨트롤 2px · 폰(760px 이하)은 멈춤 단추 44px · 차례(1 / 5)는 숨긴다 · 480px 이하는 날짜도 숨긴다.
+	   [hidden] 을 따로 적는다 — display 를 준 단추에는 hidden 속성이 먹지 않는다 */
+	.nt-bar { background: var(--raised); border-bottom: 1px solid var(--line); font-size: 0.875rem; line-height: 1.5; }
+	.nt-bar-in { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+	.nt-bar-lbl { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding-right: 12px; border-right: 1px solid var(--line-strong); font-weight: 700; color: var(--muted); }
+	.nt-bar-list { position: relative; flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; list-style: none; }
+	.nt-bar-list > li:not(.on), .nt-bar-list:focus-within > li:not(:focus-within) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+	.nt-bar-list:focus-within > li:focus-within { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
+	.nt-bar-list > li.on { animation: ntIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+	.nt-bar-list a { display: flex; align-items: baseline; gap: 12px; min-width: 0; padding: 11px 0; color: var(--ink); text-decoration: none; }
+	.nt-bar-list a .t { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+	.nt-bar-list a .d { flex: 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+	.nt-bar-list a:hover .t { text-decoration: underline; text-decoration-color: var(--ctl-line); text-underline-offset: 3px; }
+	.nt-bar-n { flex: 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+	.nt-bar-btn { flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: var(--muted); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+	.nt-bar-btn:hover { background: var(--line); color: var(--ink); }
+	.nt-bar-all { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-right: -8px; font-weight: 700; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+	.nt-bar-all:hover { color: var(--ink); }
+	.nt-bar .nt-ic { display: block; flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.nt-bar [hidden] { display: none !important; }
+	@keyframes ntIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+	@media (prefers-reduced-motion: reduce) {
+		.nt-bar-list > li.on { animation: none; }
+	}
+	@media (max-width: 760px) {
+		.nt-bar-in { gap: 8px; }
+		.nt-bar-lbl { padding-right: 8px; }
+		.nt-bar-n { display: none; }
+		.nt-bar-btn { width: 44px; height: 44px; }
+	}
+	@media (max-width: 480px) {
+		.nt-bar-list a .d { display: none; }
+	}
+	/* 로고(#top)는 문서 맨 위로 — 띠 때문에 히어로가 머리글 + 띠(114px) 아래로 내려갔다. 88px 이면 띠 아랫부분이 머리글 밑에 걸린다 */
+	#top { scroll-margin-top: 200px; }
+
+</style>
+<noscript><style>[data-animate] { opacity: 1 !important; transform: none !important; }</style></noscript>
+<script src="/site-scripts.php" async></script>
+</head>
+<body>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<nav>
+	<div class="wrap nav-in">
+		<a class="logo" href="#top" aria-label="CARLOG"><svg xmlns="http://www.w3.org/2000/svg" class="lk" aria-hidden="true" focusable="false" viewBox="0 -362 12349.1 2172"><g transform="translate(1086 724) scale(7.14474) translate(-256 -256)"><path d="M368.96 154.29A152 152 0 1 0 368.96 357.71L318.42 312.21A84 84 0 1 1 318.42 199.79Z" fill="#6E4CE6"/><circle cx="372.85" cy="272.42" r="32" fill="#E9AE3E"/></g><g transform="translate(3093.6 0)"><path d="M1072 522H1416C1380 176 1124 -20 776 -20C390 -20 92 246 92 724C92 1200 384 1468 776 1468C1168 1468 1388 1202 1416 944L1072 942C1046 1084 938 1168 782 1168C574 1168 440 1016 440 724C440 442 570 280 784 280C946 280 1052 374 1072 522ZM1940 1448 2038 1138H2542L2640 1448H3006L2516 0H2064L1572 1448ZM2120 878 2284 358H2296L2460 878ZM3221 1448H3561V950H3751L4017 1448H4391L4089 894C4248 822 4339 679 4339 480C4339 184 4139 0 3813 0H3221ZM3561 678V276H3741C3901 276 3987 344 3987 480C3987 616 3901 678 3741 678ZM4592 1448H5540V1170H4932V0H4592ZM7080 724C7080 246 6780 -20 6392 -20C6002 -20 5704 246 5704 724C5704 1200 6002 1468 6392 1468C6780 1468 7080 1202 7080 724ZM6732 724C6732 1012 6604 1168 6392 1168C6180 1168 6052 1012 6052 724C6052 436 6180 280 6392 280C6604 280 6732 436 6732 724ZM8295 472H8641C8605 184 8347 -20 8013 -20C7629 -20 7325 252 7325 726C7325 1184 7605 1468 8019 1468C8389 1468 8655 1236 8655 850V660H8035V910H8327C8323 1067 8214 1168 8021 1168C7801 1168 7673 1006 7673 722C7673 440 7809 280 8021 280C8163 280 8261 350 8295 472Z" fill="currentColor"/><circle cx="9060" cy="1272.5" r="195.5" fill="#E9AE3E"/></g></svg></a>
+		<div class="nav-links">
+			<a href="#features">기능</a>
+			<a href="#biz">업종별 안내</a>
+			<a href="#privacy">기록 원칙</a>
+			<a href="#partner">세무사 파트너</a>
+			<a href="/web/login.php">로그인</a>
+			<a class="btn btn-brand btn-sm" href="https://play.google.com/store/apps/details?id=kr.co.carlog.app"><span class="lbl-wide">Google Play에서 받기</span><span class="lbl-narrow">앱 받기<span class="sr-only"> (Google Play)</span></span></a>
+		</div>
+	</div>
+</nav>
+
+<section class="nt-bar" aria-label="최근 공지" data-nt-bar>
+	<div class="wrap nt-bar-in">
+		<span class="nt-bar-lbl"><svg class="nt-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 19 5.5v13L3 13.5z"/><path d="M7 14.7V18a1.5 1.5 0 0 0 1.5 1.5h.5a1.5 1.5 0 0 0 1.5-1.5v-2.2"/></svg>공지</span>
+		<ul class="nt-bar-list">
+			<li class="on"><a href="/notice/"><span class="t">공지사항</span></a></li>
+		</ul>
+		<a class="nt-bar-all" href="/notice/">전체</a>
+	</div>
+</section>
+
+<main id="main" tabindex="-1">
+
+<header class="hero" id="top">
+	<div class="hero-app l" aria-hidden="true"><img src="assets/shot-home.webp?v=161a515b" width="456" height="937" alt="" loading="lazy" decoding="async"></div>
+	<div class="hero-app r" aria-hidden="true"><img src="assets/shot-report.webp?v=6e27ef49" width="456" height="937" alt="" loading="lazy" decoding="async"></div>
+	<div class="wrap" data-animate>
+		<span class="eyebrow">법인차 운행일지 · 차량 기록 인프라</span>
+		<div class="setup">운전자가 운행일지에 쓰는 시간</div>
+		<div class="giant">하루 <span style="white-space: nowrap;"><b>0초</b></span></div>
+		<div class="after">타면 시작되고 내리면 끝나 있습니다 — <i>분류만 밀어서 10초</i></div>
+		<h1>차를 여러 대 굴리는 회사의 기록을,<br><em>CARLOG가 대신 씁니다</em></h1>
+		<p class="lead">물류·현장·영업 — 업종은 달라도 문제는 같습니다. 기사님 폰이 <b>알아서 기록</b>하고, 회사 화면에 모이고, 국세청 고시 운행기록부 서식까지 완성됩니다.</p>
+		<div class="hero-cta">
+			<a class="btn btn-brand" href="https://play.google.com/store/apps/details?id=kr.co.carlog.app">Google Play에서 받기</a>
+			<a class="btn btn-line" href="#biz">내 업종부터 보기</a>
+		</div>
+		<div class="trust-chips">
+			<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>국세청 고시 서식 그대로 출력</span>
+			<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8M8 12h8M8 17h5"/></svg>차량에 탈 때만 기록</span>
+			<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>배터리 하루 3% 이하 설계</span>
+			<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>안드로이드 먼저 · 아이폰 준비 중</span>
+		</div>
+	</div>
+</header>
+
+<section class="facts">
+	<div class="wrap">
+		<h2 class="sr-only">CARLOG가 푸는 문제</h2>
+		<div class="facts-grid">
+			<div class="fact" data-animate>
+				<span class="k" lang="en">Limit</span>
+				<div class="big">1,500<small>만원</small></div>
+				<h3>기록이 없으면, 여기까지만</h3>
+				<p>운행기록부가 없으면 차 한 대당 경비 인정이 연 1,500만원에서 멈춥니다. 그런데 신고 차량의 <b>40%가 아직 이 기록을 쓰지 않습니다</b> — 고가 법인차일수록 기록이 곧 돈입니다.</p>
+				<span class="src">법인세법 §27의2 · 미작성 40%는 국세청 사후검증(2022) 기준</span>
+			</div>
+			<div class="fact" data-animate>
+				<span class="k" lang="en">Accuracy</span>
+				<div class="big">16<small>분</small></div>
+				<h3>GPS만 믿으면 늦는 종료 시각</h3>
+				<p>GPS 정지 감지는 실제 하차보다 평균 16분 늦었습니다(최대 48분). CARLOG는 차량 블루투스 해제 시각으로 종료를 맞춥니다.</p>
+				<span class="src">자체 실주행 실측 n=5 · 차량 BT 앵커 보정</span>
+			</div>
+			<div class="fact" data-animate>
+				<span class="k" lang="en">Audit</span>
+				<div class="big">167<small lang="en">km</small></div>
+				<h3>실제 제출물에서 찾은 부풀림</h3>
+				<p>실사용 서비스의 운행기록부를 전수 검산하니 — 중복 기재와 계기판 역행으로 총주행거리가 167km 부풀려져 있었습니다. CARLOG는 제출 전에 잡습니다.</p>
+				<span class="src">2025년 연간 운행기록부 546행 실물 검산</span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="shots" id="shots">
+	<div class="wrap">
+		<div class="shots-head" data-animate>
+			<span class="eyebrow" lang="en">Real screens</span>
+			<h2><em>실제로 돌아가는 화면</em>입니다</h2>
+			<p>실사용 빌드에서 그대로 캡처했습니다.</p>
+		</div>
+		<div class="shots-grid">
+			<figure class="shot" data-animate>
+				<div class="shot-frame"><img src="assets/shot-hero.webp?v=2598248e" width="640" height="1316" alt="CARLOG 주행 중 화면 — 자동 기록, 경로와 단속 카메라 안내" loading="lazy"></div>
+				<figcaption>타면 시작됩니다<span>경로·거리·단속 카메라까지 화면 하나에</span></figcaption>
+			</figure>
+			<figure class="shot" data-animate>
+				<div class="shot-frame"><img src="assets/shot-classify.webp?v=da7b5561" width="456" height="937" alt="CARLOG 운행 분류 화면 — 실제 경로 지도와 업무·출퇴근·개인 버튼" loading="lazy"></div>
+				<figcaption>분류는 밀어서 10초<span>실제 경로를 보며 업무·출퇴근·개인</span></figcaption>
+			</figure>
+			<figure class="shot" data-animate>
+				<div class="shot-frame"><img src="assets/shot-report.webp?v=6e27ef49" width="456" height="937" alt="CARLOG 월간 리포트 — 업무사용비율과 운행기록부 내보내기" loading="lazy"></div>
+				<figcaption>월말엔 서식이 완성<span>운행기록부 서식 그대로 엑셀</span></figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<section class="biz" id="biz">
+	<div class="wrap">
+		<div class="biz-head" data-animate>
+			<span class="eyebrow" lang="en">By industry</span>
+			<h2>차를 <em>여러 대</em> 굴리는 회사라면,<br>업종에 맞는 이야기부터</h2>
+			<p>기사 수만큼 일지를 걷는 곳, 하루 열 곳을 도는 곳, 법인차 경비 인정이 걸린 곳 — 사정이 다릅니다.</p>
+		</div>
+		<div class="biz-grid">
+			<a class="biz-card" href="biz/logistics.html" data-animate>
+				<span class="tag">물류 · 배송 · 운수</span>
+				<h3>기사별 운행일지,<br>걷지 말고 모이게</h3>
+				<p>기사님 폰이 알아서 기록하고, 회사엔 차량별 운행기록부가 서식 그대로 쌓입니다.</p>
+				<span class="go">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+			</a>
+			<a class="biz-card" href="biz/field.html" data-animate>
+				<span class="tag">설비 · 유지보수 · A/S</span>
+				<h3>하루 열 곳 방문,<br>기록은 0초</h3>
+				<p>출동이 많은 팀일수록 — 방문지마다 시각·구간·거리가 자동으로 남습니다.</p>
+				<span class="go">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+			</a>
+			<a class="biz-card" href="biz/sales.html" data-animate>
+				<span class="tag">영업조직 · 법인차</span>
+				<h3>몰아쓰는 3월 대신,<br>매일 쌓이는 기록</h3>
+				<p>경비 인정은 지키고, 영업사원의 시간은 돌려줍니다 — 감사 방어까지 설계로.</p>
+				<span class="go">자세히 보기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+			</a>
+		</div>
+		<p class="biz-more"><a href="/biz/">업종별 안내 전체 보기<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+	</div>
+</section>
+
+<section class="features" id="features">
+	<div class="wrap">
+		<div class="sec-head" data-animate>
+			<span class="eyebrow" lang="en">What CARLOG does</span>
+			<h2>기록은 자동으로,<br><span class="hl">절세는 증거로</span></h2>
+			<p>카텍스가 "운행일지 앱"이라면, CARLOG는 3월 신고를 대신 끝내는 앱입니다.</p>
+		</div>
+		<div class="feat-list">
+			<div class="feat" data-animate>
+				<span class="num">01</span>
+				<h3><small lang="en">Zero-Miss</small>놓친 운행을 숨기지 않습니다</h3>
+				<p>완벽한 자동을 약속하는 대신, 빠진 구간을 찾아 먼저 알려 드립니다. 차량 블루투스 = 시동 감지로 <b>즉시 시작</b>, 하차 시각으로 정확히 종료. 앱이 꺼져 있어도 남는 <b>이중 기록 레이어</b>가 공백을 감지하고, 놓친 운행은 확인 한 번으로 복원합니다.</p>
+			</div>
+			<div class="feat" data-animate>
+				<span class="num">02</span>
+				<h3><small lang="en">Tax Meter</small>절세 미터</h3>
+				<p>운행 한 건이 <b>인정받는 경비</b>로 바뀌는 걸 오늘 확인합니다. 연말 정산이 아니라 매일 쌓이는 숫자 — 예상치는 신고 시 세무사가 확정합니다.</p>
+			</div>
+			<div class="feat" data-animate>
+				<span class="num">03</span>
+				<h3><small lang="en">AI Copilot</small>말로 부리는 운행일지</h3>
+				<p>"이번 달 업무 비율은?" "운행기록부 뽑아줘" "강남역까지 얼마나 걸려" — 운전 중 <b>음성으로 묻고, 음성으로 답합니다</b>. 리포트 화면과 같은 수치를 읽는, 운행일지에 붙은 AI 비서.</p>
+			</div>
+			<div class="feat" data-animate>
+				<span class="num">04</span>
+				<h3><small lang="en">Audit Shield</small>감사 방어 · 작년 되찾기</h3>
+				<p>제출 전 계기판 연속성·중복 행·미분류 손실을 자동 검산합니다. 작년에 다른 데서 쓴 운행기록부도 넣어 보세요 — <b>어디가 새고 있었는지</b> 바로 보입니다.</p>
+			</div>
+			<div class="feat" data-animate>
+				<span class="num">05</span>
+				<h3><small lang="en">Logbook</small>운행기록부, 클릭 한 번</h3>
+				<p>국세청 고시 레이아웃 그대로, <b>차량별 시트로 분리된 엑셀</b>이 나옵니다. 경리는 다운로드 한 번, 세무사무소는 독촉 전화 없는 3월.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="jarvis">
+	<div class="wrap">
+		<div class="jarvis-card" data-animate>
+			<div class="jarvis-copy">
+				<span class="eyebrow" lang="en">AI Voice Copilot</span>
+				<h2>운전 중엔,<br>말이 손보다 빠릅니다</h2>
+				<p>마이크 한 번이면 기록 시작·목적지 안내·이번 달 업무 비율까지. 실시간 웹 검색으로 <b>날씨·뉴스·시세</b>도 음성으로 답합니다.</p>
+				<div class="jarvis-note">아래 대화는 실제 앱 동작의 재현입니다 · 음성 질문은 설정에서 읽고 켜는 선택 기능이며, 지나온 이동 경로 좌표는 전송하지 않습니다</div>
+			</div>
+			<div class="talk">
+				<div class="orb-row"><span class="orb"></span><span>Carlog Copilot</span></div>
+				<div class="bubble b-user">강남역까지 얼마나 걸려?</div>
+				<div class="bubble b-ai">지금 위치에서 강남역까지 실시간 교통 기준 <b>약 34분, 11킬로미터</b>예요. 길 안내를 시작할까요?</div>
+				<div class="bubble b-user">이번 달 업무 비율은?</div>
+				<div class="bubble b-ai">이번 달 운행 <b>28건, 412킬로미터</b> 중 업무 인정 거리는 <b>87%</b>예요. 미분류 2건을 분류하면 더 올라가요.</div>
+				<div class="bubble b-user">운행기록부 뽑아줘</div>
+				<div class="bubble b-ai">올해 운행기록부를 <b>국세청 고시 운행기록부 서식 엑셀</b>로 저장했어요. 공유는 리포트 탭에서 할 수 있어요.</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="privacy" id="privacy">
+	<div class="wrap">
+		<div class="sec-head" data-animate>
+			<span class="eyebrow" lang="en">Evidence, not surveillance</span>
+			<h2>감시가 아니라, <span class="hl">증빙입니다</span></h2>
+			<p>운전자가 믿지 않는 기록 앱은 결국 꺼집니다. CARLOG의 기본값은 운전자 편입니다.</p>
+		</div>
+		<div class="priv-grid">
+			<div class="priv-card" data-animate>
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 00-.84-.99L16 11l-2.7-3.6a1 1 0 00-.8-.4H5.24a2 2 0 00-1.8 1.1l-.8 1.63A6 6 0 002 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+				<h3>차량에 탈 때만 기록합니다</h3>
+				<p>도보·일상 이동은 기록 자체를 시작하지 않습니다. 정지 상태에서는 GPS를 쓰지 않는 모션 구동 설계 — 배터리는 하루 3% 이하가 기준입니다.</p>
+			</div>
+			<div class="priv-card" data-animate>
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+				<h3>개인 운행은 행선지를 가립니다</h3>
+				<p>'개인'으로 분류한 운행은 회사 화면에서 행선지·목적이 가려집니다(거리·시각은 세법 계산에 남습니다). 자동 기록을 끄면 운행이 기록되지 않습니다.</p>
+			</div>
+			<div class="priv-card" data-animate>
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+				<h3>기록은 폰에서 암호화</h3>
+				<p>분류·자주 가는 곳 같은 민감 기록은 기기 안에서 암호화해 저장합니다. 놓친 운행의 복원은 실제 차량 연결 기록에 근거해서만 — 없는 기록을 지어내지 않습니다.</p>
+			</div>
+		</div>
+		<p class="priv-foot" data-animate>세 가지 약속은 문구가 아니라 코드로 지킵니다 — 앱의 기록 정책 화면에서 그대로 확인할 수 있습니다.</p>
+	</div>
+</section>
+
+<section class="partner" id="partner">
+	<div class="wrap">
+		<div class="partner-band" data-animate>
+			<div>
+				<span class="eyebrow" lang="en">For Tax Accountants</span>
+				<h2>세무사무소의 3월에서,<br><i>자료 독촉을 뺍니다</i></h2>
+				<p>고객사 절반이 운행기록부를 안 내는 신고 시즌 — CARLOG를 쓰는 고객사는 국세청 서식 엑셀이 완성된 채 도착합니다. 파트너 사무소에는 도입 지원과 우선 온보딩을 제공합니다.</p>
+				<div class="hero-cta" style="justify-content: flex-start; margin-top: 24px; margin-bottom: 0;">
+					<a class="btn btn-brand" href="/cdn-cgi/l/email-protection#1f777a736f5f6b7a7a697a7a317c7031746d206c6a7d757a7c6b223a5a5c3a272b3a5d273a5a5d3a5e5c3a5d2b3a5a5c3a272d3a5e5c3a2d2f3a5a5b3a275c3a275c3a5a5b3a275e3a5d273a5a5d3a272b3a27273a2d2f3a5a5d3a5e5c3a5d273a5a5c3a265b3a2627">메일로 파트너 문의</a>
+				</div>
+				<p class="p-addr">메일 앱이 열리지 않으면 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a4ccc1c8d4e4d0c1c1d2c1c18ac7cb8acfd6">[email&#160;protected]</a>로 보내 주세요.</p>
+			</div>
+			<div class="p-steps">
+				<div class="p-step"><span class="n">1</span><div><b>고객사에 CARLOG 배포</b><span>운전자는 설치 후 아무것도 안 해도 됩니다</span></div></div>
+				<div class="p-step"><span class="n">2</span><div><b>기록은 연중 자동 축적</b><span>미분류·공백은 앱이 운전자에게 직접 챙깁니다</span></div></div>
+				<div class="p-step"><span class="n">3</span><div><b>3월엔 서식만 수거</b><span>운행기록부 엑셀 — 차량별 시트, 검산 완료 상태로</span></div></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="faq" id="faq">
+	<div class="wrap">
+		<div class="sec-head" data-animate>
+			<span class="eyebrow" lang="en">FAQ</span>
+			<h2>먼저 묻는 것들</h2>
+			<p>정해지지 않은 것은 정해지지 않았다고 적었습니다.</p>
+		</div>
+		<div class="faq-grid">
+			<div class="faq-item" data-animate>
+				<h3><i>Q</i>어떤 차가 운행기록부 대상인가요?</h3>
+				<p>법인세법 제27조의2의 <b>업무용승용차</b> — 「개별소비세법」상 승용자동차(정원 8명 이하)가 대상입니다. 화물차·9인승 이상 승합차·경차는 승용자동차가 아니고, 운수업처럼 차로 직접 수익을 얻는 데 쓰는 승용차도 제외됩니다. 회사 차가 대상인지는 세무사에게 확인하세요.</p>
+			</div>
+			<div class="faq-item" data-animate>
+				<h3><i>Q</i>요금은 얼마인가요?</h3>
+				<p><b>지금은 무료입니다.</b> 요금을 받게 되면 공지사항으로 먼저 알려드립니다.</p>
+			</div>
+			<div class="faq-item" data-animate>
+				<h3><i>Q</i>아이폰도 되나요?</h3>
+				<p>안드로이드가 먼저입니다. 아이폰 버전은 준비 중이지만 <b>출시 시점을 말씀드릴 단계는 아직 아닙니다</b>. 준비되면 공지사항으로 알려드립니다.</p>
+			</div>
+			<div class="faq-item" data-animate>
+				<h3><i>Q</i>도입은 어떻게 시작하나요?</h3>
+				<p>회사 계정을 만들고 콘솔에서 <b>6자리 코드</b>를 발급 → 운전자가 앱에서 코드를 입력 → 차량번호가 맞으면 그때부터 운행이 자동으로 올라옵니다. 차량 등록은 콘솔에서 하고, 관리자 계정이면 앱에서도 됩니다.</p>
+			</div>
+			<div class="faq-item" data-animate>
+				<h3><i>Q</i>개인 운행까지 회사가 보게 되나요?</h3>
+				<p>개인으로 분류한 운행은 <b>회사 화면에서 행선지·목적이 가려집니다</b>. 거리·시각은 세법 계산(계기판 연속성·업무사용비율)에 필요해 남습니다. 위치 좌표와 주행 경로는 서버로 보내지 않습니다.</p>
+			</div>
+			<div class="faq-item" data-animate>
+				<h3><i>Q</i>지금까지 쓰던 운행기록부는요?</h3>
+				<p>이미 만들어 둔 운행기록부 엑셀을 앱에서 <b>검사해 볼 수 있습니다</b> — 중복 기재·계기판 역행·합계 불일치·미분류 손실을 짚어 드립니다. 검사만 하고 파일은 저장하지 않습니다.</p>
+			</div>
+		</div>
+		<p class="faq-foot" data-animate>세법 판단이 필요한 부분은 세무사 확인이 우선입니다 — CARLOG가 만드는 것은 판단이 아니라 <b>근거가 되는 기록</b>입니다.</p>
+	</div>
+</section>
+
+<section class="waitlist" id="waitlist">
+	<div class="wrap" data-animate>
+		<div class="giant2">D-<b id="dday">–</b></div>
+		<h2>다음 3월까지, 아직 늦지 않았습니다</h2>
+		<p>안드로이드 앱 · 지금은 무료입니다.</p>
+		<div class="cta-act">
+			<a class="btn btn-brand" href="https://play.google.com/store/apps/details?id=kr.co.carlog.app">Google Play에서 받기</a>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<footer>
+	<div class="wrap foot-in">
+		<span class="logo" role="img" aria-label="CARLOG"><svg xmlns="http://www.w3.org/2000/svg" class="lk" aria-hidden="true" focusable="false" viewBox="0 -362 12349.1 2172"><g transform="translate(1086 724) scale(7.14474) translate(-256 -256)"><path d="M368.96 154.29A152 152 0 1 0 368.96 357.71L318.42 312.21A84 84 0 1 1 318.42 199.79Z" fill="#6E4CE6"/><circle cx="372.85" cy="272.42" r="32" fill="#E9AE3E"/></g><g transform="translate(3093.6 0)"><path d="M1072 522H1416C1380 176 1124 -20 776 -20C390 -20 92 246 92 724C92 1200 384 1468 776 1468C1168 1468 1388 1202 1416 944L1072 942C1046 1084 938 1168 782 1168C574 1168 440 1016 440 724C440 442 570 280 784 280C946 280 1052 374 1072 522ZM1940 1448 2038 1138H2542L2640 1448H3006L2516 0H2064L1572 1448ZM2120 878 2284 358H2296L2460 878ZM3221 1448H3561V950H3751L4017 1448H4391L4089 894C4248 822 4339 679 4339 480C4339 184 4139 0 3813 0H3221ZM3561 678V276H3741C3901 276 3987 344 3987 480C3987 616 3901 678 3741 678ZM4592 1448H5540V1170H4932V0H4592ZM7080 724C7080 246 6780 -20 6392 -20C6002 -20 5704 246 5704 724C5704 1200 6002 1468 6392 1468C6780 1468 7080 1202 7080 724ZM6732 724C6732 1012 6604 1168 6392 1168C6180 1168 6052 1012 6052 724C6052 436 6180 280 6392 280C6604 280 6732 436 6732 724ZM8295 472H8641C8605 184 8347 -20 8013 -20C7629 -20 7325 252 7325 726C7325 1184 7605 1468 8019 1468C8389 1468 8655 1236 8655 850V660H8035V910H8327C8323 1067 8214 1168 8021 1168C7801 1168 7673 1006 7673 722C7673 440 7809 280 8021 280C8163 280 8261 350 8295 472Z" fill="currentColor"/><circle cx="9060" cy="1272.5" r="195.5" fill="#E9AE3E"/></g></svg></span>
+		<span class="foot-note">절세·경비 인정 금액 표시는 예상치이며 신고 시 세무사 확정이 필요합니다. 서식·한도 기준: 법인세법 제27조의2, 국세청 「업무용승용차 운행기록 방법」 고시. © 2026 CARLOG</span>
+	</div>
+	<div class="wrap foot-biz">
+		<p>(주)팟콘커뮤니케이션 · <span class="nw">대표 유성동</span> · <span class="nw">사업자등록번호 129-86-72599</span> · <span class="nw">통신판매업신고 2025-서울구로-0335</span><wbr><span class="nw">(서울특별시 구로구)</span></p>
+		<p>서울시 구로구 디지털로32가길16, 파트너스타워2차 1103호 · <span class="nw">고객센터 <a href="tel:070-8251-5505">070-8251-5505</a></span> · <a href="/cdn-cgi/l/email-protection#fa929f968aba8e9f9f8c9f9fd49995d49188"><span class="__cf_email__" data-cfemail="c4aca1a8b484b0a1a1b2a1a1eaa7abeaafb6">[email&#160;protected]</span></a> · <span class="nw">호스팅 (주)팟콘커뮤니케이션</span><wbr><span class="nw">(자체 운영)</span></p>
+		<p><a href="/legal/location-terms.html">위치기반서비스 이용약관</a> · <a class="policy" href="/legal/privacy.html">개인정보 처리방침</a> · <a href="/notice/">공지사항</a> · <a href="/legal/tech.html">기술 정보와 출처</a></p>
+		<p>예전에 출시 · 도입 안내를 받으려 남기신 이메일은 <a href="/cdn-cgi/l/email-protection#c8a0ada4b888bcadadbeadade6aba7e6a3ba"><span class="__cf_email__" data-cfemail="39515c5549794d5c5c4f5c5c175a5617524b">[email&#160;protected]</span></a>로 삭제를 요청하실 수 있습니다.</p>
+	</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+	(function() {
+		'use strict';
+		// 관측기가 없으면 애니메이션을 포기하고 즉시 보인다 — 안 보이는 것보다 낫다
+		if (!('IntersectionObserver' in window)) {
+			document.querySelectorAll('[data-animate]').forEach(function(el) { el.classList.add('in'); });
+			return;
+		}
+		var obs = new IntersectionObserver(function(entries) {
+			entries.forEach(function(e) {
+				if (e.isIntersecting) {
+					e.target.classList.add('in');
+					return;
+				}
+				// 화면을 벗어나면 다시 숨긴다 — 다음에 올 때 또 슬라이드되어 들어오게.
+				// 위로 지나간 것(bottom < 0)은 그대로 둔다: 되돌아갈 때 방향이 뒤집혀 어지럽다
+				if (e.boundingClientRect.top > 0) {
+					e.target.classList.remove('in');
+				}
+			});
+		}, { threshold: 0.1 });
+		document.querySelectorAll('[data-animate]').forEach(function(el, i) {
+			el.style.setProperty('--d', ((i % 4) * 120) + 'ms');
+			obs.observe(el);
+		});
+
+		// D-day: 다음 3월 31일(법인세 신고 마감)까지 — 하드코딩하면 날짜가 지나며 거짓이 된다
+		var now = new Date();
+		var year = now.getMonth() >= 3 ? now.getFullYear() + 1 : now.getFullYear();
+		var due = new Date(year, 2, 31, 23, 59, 59);
+		var dday = Math.max(0, Math.ceil((due.getTime() - now.getTime()) / 86400000));
+		var g2 = document.getElementById('dday');
+		if (g2) {
+			g2.textContent = String(dday);
+		}
+	})();
+</script>
+<script src="/notice/pop.js?v=c5d92ce9" defer></script>
+<script src="/notice/bar.js?v=830bd03f" defer></script>
+<script src="/nav-login.js?v=b66325cd" defer></script>
+<script>window.__CF$cv$params={r:'a61736e5897de367',t:'MTc5NTg0NjI3OA==',u:'01a220c78db670068e0696a401b1d06b',ut:'XFcMgqBOTVxDkAaOTHQrj7TaX3wKf_2FAkn0RftcNNw-1795846278-1.2.1.1-xU4aneemY02r5FNYwdmbPBlNEQtX3m.jcMz23L1FXbLsL_AOVTCtg7JBTycii8dp89g4IfffN3.6J6FG8nA1wvuLEe00ldG3.er3HkEAhNM',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a61736e5897de367',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

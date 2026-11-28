@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+  
+  
+  
+  
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0" />
+
+    
+  <title>비즈플레이 경비지출관리를 이용하고 싶은데 수수료가 어떻게 되나요? | 비즈플레이</title>
+
+
+    <link rel="icon" href="https://static.oqupie.com/oqupie/162150994387/portals/2023/09/15ad9f1a4bb611eebcf6f28888403205.png?Expires=1756865115&amp;Signature=GvwK~Kp10fnYTFgujSqj8uF42OhMnJdsK10hYEdg1xw9rR4O0UquxM9zelZXuQebuImjED1Y6GN-VEi~EjISRYEv2HtiznW731OFSpC0VVB0cNi0T3gnxXHY2MmbRsR08iwiSwzOfJgrRjO7oh3ryiMCu9wJXwz71Mgl0gwk7deM8q0SeQWASKjYD~TX0Yck~8UPumHjPNg5m2mLhBHNLQamD8LcG84NeYKblrk30rb8OzmVN64~do0QJaZJAy78JY7SA~lR-h7LvnmOR1IR13-taiF4bXma412dJ1a9OV0Cs0ZqMzKiGINA3~T9aW06KsqGuEw0QeK~8rZNM1xfbg__&amp;Key-Pair-Id=APKAICJRDPOLJGTKMITQ" />
+    <link rel="stylesheet" type="text/css" href="https://static.oqupie.com/assets/css/toastr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://static.oqupie.com/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://static.oqupie.com/assets/css/quill.css">
+    
+
+
+  <link rel="stylesheet" type="text/css" href="https://static.oqupie.com/dist/portal-style-5fe2fd5d04dde860349d.css"/>
+
+
+    <link rel="stylesheet" type="text/css" href="https://static.oqupie.com/assets/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://static.oqupie.com/assets/fontawesome/js/all.min.css" />
+    <link rel="stylesheet" href="https://static.oqupie.com/assets/css/froala/froala_style.min.css">
+    <style type="text/css">
+
+    
+
+    div:lang(ar),
+    a:lang(ar),
+    li:lang(ar),
+    ul:lang(ar),
+    p:lang(ar)
+     {
+      direction: rtl;
+    }
+    .portal_category_folder_wrapper:lang(ar),
+    .dropdown-menu.dropdown-menu-right:lang(ar),
+    .oq_portal_article_list:lang(ar),
+    .icon-of-search.oq_portal_search_icon:lang(ar) {
+      text-align: right;
+    }
+
+
+
+    .oq_portal_search_input:lang(ar) {
+      background-color: rgba(0, 0, 0, 0);
+      padding-right: 30px;
+    }
+
+    .icon-of-search.oq_portal_search_icon:lang(ar) {
+      z-index: -9;
+      padding-right: 10px;
+      right: 0;
+    }
+
+    .oq_portal_text_color {
+      color: #333333;
+    }
+
+    .oq_portal_text_color a {
+      color: #555459;
+    }
+
+    a > .oq_portal_text_color:hover, .oq_portal_text_color:focus {
+      color: #333333;
+      text-decoration: underline;
+    }
+
+    .oq_portal_btn_color {
+      color: #0c419a;
+      border: solid 1px #0c419a;
+      background-color: #ffffff;
+    }
+
+    .oq_portal_btn_color.on, .oq_portal_btn_color:hover, .oq_portal_inquiry_color, .oq_portal_inquiry_color:hover, .oq_portal_inquiry_color:focus {
+      color: #ffffff;
+      background-color: #0c419a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .portal_main_bottom_menu_button:hover {
+      border-bottom: 4px solid;
+      border-bottom-color: #0c419a;
+      opacity: 1;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .oq_active_button_bottom_border{
+      border-bottom: 4px solid;
+      border-bottom-color: #0c419a;
+      opacity: 1 !important;
+      font-weight: bold;
+    }
+
+    .oq_portal_banner_btn_color {
+      color: #0c419a;
+      opacity: 0.5;
+    }
+
+    .oq_portal_link_color {
+      color: #555459 !important;
+    }
+
+    .oq_portal_link_color:hover, .oq_portal_link_color:focus {
+      color: #555459 !important;
+      text-decoration: underline !important;;
+    }
+
+    .oq_portal_back_color {
+      background-color: #ffffff;
+    }
+
+    .oq_portal_header_color {
+      
+      background-color: #ffffff;
+    }
+
+    .oq_portal_footer_color {
+      
+      background-color: #ffffff;
+      box-shadow: 0 50vh 0 50vh #ffffff;
+    }
+
+    .oq_portal_top_line {
+      border-top: solid 1px #ced0d3;
+    }
+
+    .oq_portal_bottom_line {
+      border-bottom: solid 1px #ced0d3;
+    }
+
+    .oq_sub_text_color {
+      color: #9b9b9b;
+    }
+
+    .oq_sub_text_size {
+      font-size: 13px;
+    }
+
+    .oq_inquiry_status_normal{
+      color: #ffffff;
+      background-color: #0c419a;
+    }
+
+    .oq_inquiry_status_complete{
+      color: #333333;
+      background-color: #E2E3E4;
+    }
+
+    .oq_inquiry_status_user_read{
+      color: #333333;
+      border: solid 1px #333333;
+    }
+
+    .spliter .date-label {
+      background-color: #f5f5f5;
+      display: inline-block;
+      font-size: 13px;
+      position: relative;
+      padding: 0 10px;
+      font-weight: 600;
+    }
+
+    .spliter:before {
+      content: "";
+      height: 1px;
+      left: 0;
+      right: 0;
+      background-color: #ced0d3;
+      position: absolute;
+      top: 50%;
+    }
+
+    .oq_my_inquiry_back_color {
+      background-color: #f5f5f5;
+    }
+
+    .oq_bubble_text_color {
+      color: #3d4045;
+    }
+
+    .oq_customer_bubble_color {
+      background-color: #ffffff;
+    }
+
+    .oq_agent_bubble_color {
+      background-color: #fce2e2;
+    }
+
+    .oq_my_inquiry_sub_text_color {
+      color: #9b9b9b;
+    }
+
+    .oq_portal_line_border {
+      border: solid 1px #ced0d3;
+    }
+
+
+    .oq_portal_link_color.oq_portal_bottom_line.portal_folder_article_list:lang(ar) * {
+      margin-left: 10px;
+    }
+
+
+    @media (max-width: 1200px) {
+        .oq_article_aside_list_title_border_top {
+            border-top: 1px solid #ced0d3;
+        }
+        .oq_article_aside_list_title_border_bottom {
+            border-bottom: 1px dashed #ced0d3;
+        }
+    }
+
+
+          #frm_feedback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .share_button {
+          -webkit-text-fill-color: transparent;
+          -webkit-text-stroke : #29c3e9; 
+          -webkit-text-stroke-width: 1px;
+          }
+          .share_button:hover {
+            -webkit-text-fill-color: transparent;
+          -webkit-text-stroke : white; 
+          -webkit-text-stroke-width: 1px;
+          }
+          .portal_article_feedback_button {
+            margin: 0 5px;
+          }
+          .tooltip {
+            opacity: 1 !important;
+            text-align: center;
+          }
+
+          .tooltip-arrow {
+            width: 0; 
+            height: 0; 
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-bottom: 5px solid #222;
+            top: -7px;
+        }
+        .tooltip-inner {
+          min-width: 70px;
+        }
+        .dropdown-menu>li>a:focus, .dropdown-menu>li>a:hover {
+          background-color: transparent !important;
+        }
+
+        .portal_header a {
+          -webkit-touch-callout: none;
+          -webkit-user-select: none;
+        }
+        
+        .secured-answer-type {
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          & > input {
+            border: none;
+            width: 100%;
+            padding-right: 0px;
+            background-color: inherit;
+          }
+          & > .secured-answer-type-icon-box {
+            padding: 10px;
+          }
+        }
+    </style>
+
+    
+
+    
+      <!-- Google Tag Manager -->
+      <script>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-P3GSFZ8');
+      </script>
+      <!-- End Google Tag Manager -->
+    
+    <script>
+      function logout_enduser() {
+        $.ajax({
+          url: '/customers/api/logout',
+          method: 'post',
+          data: {csrfmiddlewaretoken: "qdpbeiTNRvQt72LbL4GwoXrbvzjaxOdjmLp34NAfcXyy3EJ0FoxiquX8fjCe7w52"},
+          success: function(result) {
+            
+                location.href = "/portals/1330";
+            
+          }
+        })
+      }
+     function go_to_login_page() {
+       let host_url = 'bizplay.oqupie.com'.split('.').slice(1).join('.');
+       location.href = '//auth.' + host_url + '/customers/u/login';
+     }
+
+     // cookie 값 저장하기
+      function setCookie(name, value, expireSeconds) {
+        const d = new Date();
+        d.setTime(d.getTime() + (expireSeconds * 1000));
+        const expires = 'expires='+ d.toUTCString();
+
+        document.cookie = name + '=' + value + ';' + expires + ';path=/';
+      };
+
+      // cookie 값 가져오기
+      function getCookie(name) {
+          var cname = name + "=";
+          var carray = document.cookie.split(";");
+          var c;
+          for (var index in carray) {
+              c = carray[index].trim();
+              if (c.indexOf(cname) == 0) {
+                  return c.substring(cname.length);
+              }
+          }
+          return "";
+      }
+
+      function deleteCookie(name) {
+          setCookie(name, "", -1);
+      }
+
+      function deleteInquiryListFilterCookies() {
+        deleteCookie('private_filter');
+        deleteCookie('category_filter');
+        deleteCookie('reply_filter');
+        deleteCookie('status_filter');
+      }
+
+      // 문의내역 조회와 관련없는 페이지의 경우 문의리스트 조회하는 필터값 초기화 시킴.
+      if (!window.location.pathname.indexOf('my_inquiry') != -1) {
+        deleteInquiryListFilterCookies();
+      }
+    </script>
+  </head>
+  <body class="oq_portal_back_color">
+    
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3GSFZ8"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="oq_portal_header_color">
+        <header class="oq_portal_width portal_header">
+          
+            
+              <a href="/portals/1330">
+            
+                <div class="portal_header_logo">
+                  <img src="https://static.oqupie.com/oqupie/162150994387/portals/2023/09/54d53a204bb811eebcf6f28888403205.png?Expires=1756865115&amp;Signature=dADTd5KpFcqXg3HlY4pb-MHCTRYuO817wYAzj1QIH9ZI0czZYc8CluG6ZZUocLaRGdDSY5Wu9wxIx3CLG9K~9nN8BiegeXiQ~09-rPH~v4bubJ-cxR~9t3JlECZkAQdNvF20cnEn7kAKTi56dBCpw36R6dq3hHrI1kjCjFvDuiFEEBGPxlbzh7OtKZp34j4YpgqXboGTlW0YtAp6wkU4Rs1zP~KXSh6kTKfjj-fpITCrmqnCRb9dOQgcnynry8yZ5mkDAr2cuwNWFN5GR~XJd~owlFHOu63CjsaiJlHr~F76RfFJfN5VpzaDTPbG~CtBgEP9X32zgGTOWb-eBPEUqg__&amp;Key-Pair-Id=APKAICJRDPOLJGTKMITQ" alt="logo" />
+                </div>
+              </a>
+          
+          <div class="portal_header_right" id="enduser_auth_header"></div>
+          <div class="portal_header_right" id="inquiry_button_header"></div>
+        </header>
+    </div>
+    
+        <div class="oq_portal_top_line"></div>
+    
+
+    
+
+  <title>비즈플레이 경비지출관리를 이용하고 싶은데 수수료가 어떻게 되나요? | 비즈플레이</title>
+
+
+  
+    <div class="oq_portal_width">
+
+      <div class="oq_portal_breadcrumb_container">
+        <a href="/portals/1330" class="oq_portal_link_color">비즈플레이</a>
+        <i class="fa fa-angle-right oq_portal_text_color" aria-hidden="true"></i>
+        <a href="/portals/1330/categories/3175" class="oq_portal_link_color">bizplay 경비관리 &amp; bizstore FAQ</a>
+    
+        <i class="fa fa-angle-right oq_portal_text_color" aria-hidden="true"></i>
+        <a href="/portals/1330/folders/27218" class="oq_portal_link_color">bizplay 경비관리</a>
+    
+      </div>
+      <div class="oq_portal_article_main ">
+          <div class="oq_portal_text_color oq_portal_page_title">비즈플레이 경비지출관리를 이용하고 싶은데 수수료가 어떻게 되나요?</div>
+          <div class="portal_article_contents fr-view oq_portal_text_color"> <p>비즈플레이 경비지출관리는 회사업무에 맞게 상품(APP)별로 이용하시는만큼 지급하는 요금제로 구성되어 있습니다.</p><p><br/></p><p>※ 자세한 이용 문의는 비즈플레이 고객센터(1566-7235)로 문의주시거나 <a href="bizplay.co.kr" target="_blank">bizplay.co.kr</a>에 "문의하기"를 남겨주시면 상세히 안내드리겠습니다.</p> </div>
+          
+          <div class="portal_article_feedback_container">
+            <form name="frm_feedback" id="frm_feedback" method="post">
+              
+              
+            </form>
+          </div>    
+        </div>
+      
+        <div class="oq_portal_article_left_aside">
+          <div class="left_aside_title oq_article_aside_list_title_border_top">
+              <a href="/portals/1330/folders/27218" class="article_aside_parent_folder_title">
+                 <span class="oq_portal_link_color">관련 문서</span>
+              </a> 
+              <a href="javascript:void(0);"  onclick="toggleOtherArticleInFolder()" class="other_article_in_folder">
+                 <span class="oq_portal_link_color">관련 문서</span>  <span class="oq_portal_link_color" style="float:right;"><i class="icon-of-down-dir"></i> <i class="icon-of-up-dir" style="display: none"></i></span>
+              </a>
+          </div>
+          <div class="left_aside_menu">
+              <ul>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27547">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                어느 범위까지 자동화가 가능한가요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27548">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                모든 업무가 모바일에서 이루어지나요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27549">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                ERP 연계도 가능한가요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27550">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                우리 회사에서 이용하는 ERP와도 연계할 수 있나요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27551">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%;  font-weight:bold;">
+                                비즈플레이 경비지출관리를 이용하고 싶은데 수수료가 어떻게 되나요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27552">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                방문상담이 가능한가요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27553">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                우리회사는 개인카드 사용내역을 경비처리할 경우가 있는데 비즈플레이에서 관리가 가능한가요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27554">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                현금이나 계좌 이체로 처리한 내역은 어떻게 관리할 수 있나요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27555">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                법인카드 사용자가 각각 카드를 등록해야 하나요?
+                            </div>
+                        </a>
+                      </li>
+                  
+                      <li>
+                        <a href="/portals/1330/articles/27556">
+                            <div class="oq_portal_link_color ellipsis" style="width:100%; ">
+                                어떻게 사용내역을 담당자에게 전송할 수 있나요?
+                            </div>
+                        </a>
+                      </li>
+                  
+              </ul>
+            
+              
+              <a href="/portals/1330/folders/27218">
+                <span class="oq_portal_link_color left_aside_more_article_button">더 보기</span>
+              </a>
+            
+          </div>
+
+        </div>
+      
+
+    </div>
+    <iframe class="hide" id="fra_download_attach_file"></iframe>
+      <!-- 첨부 이미지 미리보기 modal -->
+      <div class="modal portal-modal" id="ticket_modal_preview_not_image">
+          <div class="modal-box modal-box-md">
+              <div class="modal-box-header">
+                  
+                  <h2 class="modal-title ellipsis">첨부된 파일</h2>
+                  <a href="javascript:void(0);" class="btn-close-modal"><i class="icon-of-x"></i></a>
+              </div>
+              <div class="modal-box-body text-center" id="tm_preview_not_image_body">
+                  <span class="icon">
+                      <i class="icon-of-paperclip"></i>
+                  </span>
+                  <div class="attachment-items">
+                  </div>
+              </div>
+          </div>
+
+          <a class="prev_btn" onclick="plusSlides(-1)"><i class="icon-of-chevron-left"></i></a>
+          <a class="next_btn"  onclick="plusSlides(1)"><i class="icon-of-chevron-right"></i></a>
+
+          <div class="ticket-file-info">
+          </div>
+      </div>
+
+      <div class="modal portal-modal" id="ticket_modal_preview_image">
+          <a href="javascript:void(0);" class="btn-close-modal"><i class="icon-of-x"></i></a>
+          
+          <div class="modal-box-body text-center" id="tm_preview_image_body">
+          </div>
+          <a class="prev_btn" onclick="plusSlides(-1)"><i class="icon-of-chevron-left"></i></a>
+          <a class="next_btn"  onclick="plusSlides(1)"><i class="icon-of-chevron-right"></i></a>
+          <div class="ticket-file-info">
+          </div>
+      </div>
+  
+
+
+    <div id="onion_portal_loading" class="hide"></div>
+    <footer class="oq_portal_top_line portal_footer fr-view oq_portal_footer_color">
+      <div class="oq_portal_width" style="display: flex; height: 100%;">
+        <div style="flex: 1; margin: 15px 0 15px 0;">
+        
+        <div class="portal_footer_brand"><a href="/portals/1330" class="oq_portal_link_color">비즈플레이</a></div>
+        
+        
+        <!--  portal 하단 텍스트 추가 -->
+        
+        <style>
+          p {
+            margin: 0 0 0 0;
+            padding-bottom: 0.5em;
+          }
+          div.portal_footer_text.multiline  a {color: #333333;}
+          div.portal_footer_text.multiline a:hover {color: #333333;}
+          .ql-align-center {text-align: center;}
+          .ql-align-right {text-align: right;}
+          .ql-align-left {text-align: left;}
+          .ql-align-justify {text-align: justify;}
+        </style>
+        <div class="portal_footer_text multiline">
+          <div class="portal_footer_text_inner" style="color:#333333; width: 100%; white-space: normal !important;">
+            <p><a href="https://bizplay.oqupie.com/portals/1330/customer-news/1207" target="_blank"><strong>이용약관</strong></a><strong>   |   </strong><a href="https://bizplay.oqupie.com/portals/1330/customer-news/1208" target="_blank"><strong>개인정보처리방침</strong></a></p><p><br/></p><p>상호 : 비즈플레이㈜   </p><p>주소 : 서울시 영등포구 영신로 220 KnK디지털타워 12층</p><p>사업자등록번호 : 107-88-36127      통신판매신고번호 : 2015-서울영등포-0113호</p><p><br/></p><p>Copyright(c) <strong>bizplay</strong> All rights reserved.</p>
+          </div>
+        </div>
+        
+      </div>
+
+
+          </div>
+    </footer>
+    <script type="text/javascript" src="https://static.oqupie.com/assets/js/jquery-3.2.1.min.js"></script>
+    <script type="text/javascript" src="https://static.oqupie.com/assets/js/toastr.min.js"></script>
+    <script type="text/javascript" src="https://static.oqupie.com/src/js/onion/onion.js"></script>
+    <script type="text/javascript" src="https://static.oqupie.com/assets/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="https://static.oqupie.com/assets/js/onion/portals.js"></script>
+    <script type="text/javascript" src="https://static.oqupie.com/assets/js/popper.min.js"></script>
+    <script type="text/javascript" src="https://static.oqupie.com/assets/js/tooltip.min.js"></script>
+    <script type="text/javascript" src="https://static.oqupie.com/assets/js/initial.min.js"></script>
+    <script type="text/javascript">
+      $(document).ready(function () {
+        var btnColor = "#0c419a";
+        $("img[data-name]").initial({backColor: btnColor});
+
+
+        // 포털 inquiry button, enduser 해더 부분 ajax 호출
+        $.ajax({
+          url: "/portals/api/portal/headers/html/1330",
+          method: "get",
+          success: function (result) {
+            if (result.ok) {
+              $("#inquiry_button_header").html(result.body.inquiry_template)
+              $("#enduser_auth_header").html(result.body.enduser_auth_template)
+            }
+          }
+        })
+      })
+    </script>
+    
+  
+
+  <script type="text/javascript" src="https://static.oqupie.com/dist/main-86e83a6ca14e0c9751b4.js"></script>
+
+
+  
+  
+    <script type="text/javascript">
+
+    // 첨부 파일 다운로드
+    function downloadAttachFile(fileId, fileName) {
+        var downloadUrl = "/downloads/p/KF/" + fileId;
+        if (navigator.userAgent.includes('Oqupie')) {
+            window.location.href = 'native://action.oqupie?cmd=downloadFile&url=' + "https://" + location.host + downloadUrl + '&fileName=' + fileName
+        } else {
+          $("#fra_download_attach_file").attr("src", downloadUrl);
+        }
+    }
+
+    // 고객 반응 좋아요 toggle
+    function toggleFeedbackLike(event) {
+        var iconElement = $(event.target);
+
+        // 실행
+        $.ajax({
+            url: "/portals/1330/articles/27551/feedback",
+            type: "post",
+            data: $("#frm_feedback").serialize(),
+            success: function(result) {
+                if (result.err_yn == "N") {   // 성공 시
+                    var newFeedbackId = result.new_feedback_id;
+                    $("#feedback_id").val(newFeedbackId);
+
+                    if (newFeedbackId) {      // 좋아요 등록
+                        iconElement.addClass("on");
+                    } else {                  // 좋아요 해제
+                        iconElement.removeClass("on");
+                    }
+                } else {                      // 오류 시
+                    location.reload();
+                }
+            },
+            error: function(error) {
+            }
+        });
+    }
+
+    function toggleOtherArticleInFolder(){
+      if ($(".left_aside_menu").css('display') == 'none'){
+        $(".left_aside_menu").css('display', 'block');
+        $(".icon-of-down-dir").css('display', 'none');
+        $(".icon-of-up-dir").css('display', 'inline');
+        $(".left_aside_title").addClass('oq_article_aside_list_title_border_bottom');
+      } else {
+        $(".left_aside_menu").css('display', 'none');
+        $(".icon-of-down-dir").css('display', 'inline');
+        $(".icon-of-up-dir").css('display', 'none');
+        $(".left_aside_title").removeClass('oq_article_aside_list_title_border_bottom');
+      }
+    }
+
+    function getUrl(event) {
+      var dummy = document.createElement('input'),
+      text = window.location.href;
+      document.body.appendChild(dummy);
+      dummy.value = text;
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      tooltipAnimation(event)
+    }
+
+    // tooltip 설정
+    new Tooltip($('.share_button'), {
+        placement: "bottom",
+        title: "Copy link"
+    });
+    
+
+    function initialiseTooltip() {
+      let tooltip = document.querySelector('.share_button').nextElementSibling.lastElementChild
+      
+    }
+
+    function tooltipAnimation(event) {
+      let tooltip = document.querySelector('.share_button').nextElementSibling.lastElementChild
+      tooltip.textContent = "Copied!"
+
+      let arrow = document.querySelector('.share_button').nextElementSibling.firstElementChild
+      arrow.className = ""
+    }
+
+    function resetToolTip(event) {
+      let tooltip = document.querySelector('.share_button').nextElementSibling.lastElementChild
+      tooltip.textContent = "Copy link"
+
+      let arrow = document.querySelector('.share_button').nextElementSibling.firstElementChild
+      arrow.className = "tooltip-arrow"
+    }
+
+
+
+
+
+
+    </script>
+  
+
+  <script type="text/javascript">
+
+    function showModal(target) {
+      $('.modal.portal-modal' + target).addClass('active');
+    }
+
+    function hideModal(target) {
+      $('.modal.portal-modal' + target).removeClass('active');
+    }
+
+   var uploadedFileInfoList = [];
+    var slideIndex = 1;
+
+    /* 전체 첨부파일 중에서 현재 순서를 반환  */
+    function get_order(file_id, file_list){
+        for(var i=0; file_list.length; i++){
+            if(file_list[i].file_id===file_id){
+                return i
+            }
+        }
+        return false;
+    }
+    /* 첫번째, 마지막 미리보기 페이지에서 화살표 표시유무 설정 해줌. */
+    function show_next_prev_buttons(current_page, pages_length){
+        current_page += 1;
+        $(".next_btn").show();
+        $(".prev_btn").show();
+        if (current_page === 1) {
+            $(".prev_btn").hide();
+        }
+        if (current_page === pages_length) {
+            $(".next_btn").hide();
+        }
+    }
+
+    function plusSlides(n) {
+      showSlides(slideIndex += n);
+    }
+
+    function showSlides(n) {
+
+        // 일반 파일 or 이미지 파일 따라서 modal 감추거나 보여줌.
+        var is_img = uploadedFileInfoList[n].image_yn;
+
+        if (is_img==="Y"){
+            showModal("#ticket_modal_preview_image");
+            hideModal("#ticket_modal_preview_not_image");
+            // 이미지 업데이트
+            var img_src =  uploadedFileInfoList[n].file_path;
+            var children = document.getElementById('tm_preview_image_body').childNodes;
+            children[0].src = img_src;
+            // 좌측하단 정보 업데이트
+            var file_id = uploadedFileInfoList[n].file_id;
+            var doc_name = uploadedFileInfoList[n].doc_name;
+            var author = uploadedFileInfoList[n].author;
+            var file_size = uploadedFileInfoList[n].file_size;
+            var file_path_a_tag_bottom = document.getElementById('ticket_modal_preview_image').getElementsByClassName('filepath-bottom');
+            var doc_name_p_tag_bottom = document.getElementById('ticket_modal_preview_image').getElementsByClassName('filename-bottom');
+            var author_name_p_tag_bottom = document.getElementById('ticket_modal_preview_image').getElementsByClassName('authorname-bottom');
+            file_path_a_tag_bottom[0].setAttribute( "onClick", "clickTicketAttachFile(" + file_id + ",'N','" + img_src + "')");
+
+            doc_name_p_tag_bottom[0].innerHTML = doc_name;
+            author_name_p_tag_bottom[0].innerHTML = file_size + '  |  ' + author;
+        }
+        else{
+            hideModal("#ticket_modal_preview_image");
+            showModal("#ticket_modal_preview_not_image");
+            //정보창 업데이트
+            var doc_name = uploadedFileInfoList[n].doc_name;
+            var author = uploadedFileInfoList[n].author;
+            var attachUrl = uploadedFileInfoList[n].file_path;
+            var fileId = uploadedFileInfoList[n].file_id;
+            var file_size = uploadedFileInfoList[n].file_size;
+            var doc_name_p_tag = document.getElementById('tm_preview_not_image_body').getElementsByClassName('filename');
+            var author_name_p_tag = document.getElementById('tm_preview_not_image_body').getElementsByClassName('authorname');
+            var download_a_tag = document.getElementById('tm_preview_not_image_body').getElementsByTagName('a');
+            doc_name_p_tag[0].innerHTML = doc_name;
+            author_name_p_tag[0].innerHTML = file_size + '  |  ' + author;
+            download_a_tag[0].setAttribute("onclick","clickTicketAttachFile("+ fileId + ",'N'," + "'" + attachUrl + "'" + ")");
+            // 좌측하단 정보 업데이트
+
+            var doc_name_p_tag_bottom = document.getElementById('ticket_modal_preview_not_image').getElementsByClassName('filename-bottom');
+            var author_name_p_tag_bottom = document.getElementById('ticket_modal_preview_not_image').getElementsByClassName('authorname-bottom');
+            doc_name_p_tag_bottom[0].innerHTML = doc_name;
+            author_name_p_tag_bottom[0].innerHTML = file_size + '  |  ' + author;
+        }
+
+        show_next_prev_buttons(n, uploadedFileInfoList.length)
+    }
+
+    // 첨부 이미지 팝업 또는 첨부 파일 다운로드
+    function clickTicketAttachFile(fileId, imageYn, attachUrl) {
+        // 몇번째 인지 추출
+        slideIndex = get_order(fileId, uploadedFileInfoList)
+        if (imageYn == "Y") {   // 첨부 이미지 일 때
+            // 첨부 이미지 추가
+            $("<img />").attr("src", attachUrl).appendTo($("#tm_preview_image_body").empty());
+
+            //첨부 파일 정보 업데이트
+            var doc_name = uploadedFileInfoList[slideIndex].doc_name;
+            var author = uploadedFileInfoList[slideIndex].author;
+            var file_size = uploadedFileInfoList[slideIndex].file_size;
+            $("<p />").text(doc_name).attr("class", "filename").appendTo($("#tm_preview_not_image_body .attachment-items").empty());
+            $("<p />").text(file_size+'  |  '+author).attr("class", "authorname").appendTo($("#tm_preview_not_image_body .attachment-items"));
+            $("<p />").attr("class", "filepath").appendTo($("#tm_preview_not_image_body .attachment-items"));
+            
+            $("<a />").text("다른 이름으로 저장").attr("href", "javascript:void(0)").attr("onclick","clickTicketAttachFile("+ fileId + ",'N'," + "'" + attachUrl + "'" + ")").appendTo($("#tm_preview_not_image_body .attachment-items .filepath"));
+
+            //첨부 파일 하단정보 업데이트
+            $("<a />").text("다른 이름으로 저장").attr("class", "filepath-bottom").attr("href", "javascript:void(0)").attr("onclick","clickTicketAttachFile("+ fileId + ",'N'," + "'" + attachUrl + "'" + ")").appendTo($("#ticket_modal_preview_image .ticket-file-info").empty());
+            $("<p />").text(doc_name).attr("class", "filename-bottom").appendTo($("#ticket_modal_preview_image .ticket-file-info"));
+            $("<p />").text(file_size+'  |  '+author).attr("class", "authorname-bottom").appendTo($("#ticket_modal_preview_image .ticket-file-info"));
+            $("<p />").text(doc_name).attr("class", "filename-bottom").appendTo($("#ticket_modal_preview_not_image .ticket-file-info").empty());
+            $("<p />").text(file_size+'  |  '+author).attr("class", "authorname-bottom").appendTo($("#ticket_modal_preview_not_image .ticket-file-info"));
+
+            // 넘기기 버튼 초기화
+            show_next_prev_buttons(slideIndex, uploadedFileInfoList.length)
+            // 첨부 이미지 미리보기 modal 창 표시
+            showModal("#ticket_modal_preview_image");
+
+        } else {                // 첨부 파일 일 때
+          downloadAttachFile(fileId, uploadedFileInfoList[slideIndex].doc_name)
+        }
+    }
+
+  </script>
+  <script>
+    const csrftoken = getCookie('csrftoken')
+    if (csrftoken) {
+      setTimeout(
+        function () {
+          $.ajax({
+            method: "post",
+            url: "/portals/api/article_hit_count/27551",
+            headers: {'X-CSRFToken': csrftoken},
+            timeout: 100
+          })
+        }, 1000
+      )
+    }
+  </script>
+  
+
+  </body>
+
+    
+    
+  
+
+</html>

@@ -1,0 +1,432 @@
+{
+ "차량운행일지": [
+  {
+   "appId": null,
+   "title": "차량운행일지 - 자동운행기록 작성앱",
+   "developer": "Cartax",
+   "score": 4.35,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "com.cartax.vojbiz",
+   "title": "카택스 비즈 - 차량 운행일지 및 지출 관리",
+   "developer": "Cartax",
+   "score": 3.15,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "com.getdrivelog.app",
+   "title": "운행일지 - 화물차 운행 장부",
+   "developer": "Studio Bori",
+   "score": null,
+   "installs": "10+"
+  },
+  {
+   "appId": "com.loading.groot",
+   "title": "핸들링 - 택시일지 화물일지 모든 기사용 운행기록일지",
+   "developer": "Loading Co.",
+   "score": 4.5,
+   "installs": "10,000+"
+  },
+  {
+   "appId": "com.cartax.vojoil",
+   "title": "카택스 oil - 차량운행일지 작성과 유류비용 정산",
+   "developer": "Cartax",
+   "score": 3.28,
+   "installs": "5,000+"
+  },
+  {
+   "appId": "com.foxperstudios.aracimin_defteri",
+   "title": "Car Logbook: 차량 정비 기록",
+   "developer": "Foxper Studios",
+   "score": null,
+   "installs": "10+"
+  },
+  {
+   "appId": "com.jsworld.android.autolog",
+   "title": "오토로그 - 차량관리·정비 차계부",
+   "developer": "JS World",
+   "score": null,
+   "installs": "10+"
+  },
+  {
+   "appId": "com.nbdproject.macarong",
+   "title": "마이클 - 차량관리, 엔진오일, 타이어, 세차, 예약",
+   "developer": "Macarong Factory Inc.",
+   "score": 4.8756037,
+   "installs": "1,000,000+"
+  }
+ ],
+ "법인차량": [
+  {
+   "appId": "com.clout.companycar",
+   "title": "회사차 - 법인차량 운행일지",
+   "developer": "clout KR",
+   "score": null,
+   "installs": "100+"
+  },
+  {
+   "appId": "com.cartax.vojbiz",
+   "title": "카택스 비즈 - 차량 운행일지 및 지출 관리",
+   "developer": "Cartax",
+   "score": 3.15,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "com.cartax.voj",
+   "title": "차량운행일지 - 자동운행기록 작성앱",
+   "developer": "Cartax",
+   "score": 4.35,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "com.cartax.vojoil",
+   "title": "카택스 oil - 차량운행일지 작성과 유류비용 정산",
+   "developer": "Cartax",
+   "score": 3.28,
+   "installs": "5,000+"
+  },
+  {
+   "appId": "kr.co.carlog.app",
+   "title": "CARLOG 카로그 - 법인차 운행일지 자동 기록",
+   "developer": "PODCORN COMMUNICATION",
+   "score": null,
+   "installs": "100+"
+  },
+  {
+   "appId": "com.hyundaicapital.fms.and.corp",
+   "title": "현대캐피탈 법인오토케어",
+   "developer": "현대캐피탈",
+   "score": 2.4647887,
+   "installs": "10,000+"
+  },
+  {
+   "appId": "kr.wedrive.keyDotFleet.app",
+   "title": "위드라이브BIZ - 법인/개인 차량 운행일지 솔루션",
+   "developer": "Wedrive Co., Ltd.",
+   "score": null,
+   "installs": "100+"
+  },
+  {
+   "appId": "kr.co.chanawa.www",
+   "title": "차나와 - 내 손 안의 장기렌트 자동차리스 매니저",
+   "developer": "카베이",
+   "score": 4.291139,
+   "installs": "100,000+"
+  },
+  {
+   "appId": "kr.getcha",
+   "title": "겟차 – 자동차 신차 견적·리스·장기렌트 비교",
+   "developer": "Getcha Co. Ltd.",
+   "score": 4.5620766,
+   "installs": "1,000,000+"
+  },
+  {
+   "appId": "com.hyundai.capital",
+   "title": "현대캐피탈 공식 앱 - 신차할부, 다이렉트, 내차팔기",
+   "developer": "현대캐피탈",
+   "score": 4.786255,
+   "installs": "5,000,000+"
+  },
+  {
+   "appId": "com.recr.rucarywco",
+   "title": "법인차량보험가입 업무전용 자동차보험 2대보험 본인부담금",
+   "developer": "모든보험 안심센터",
+   "score": 5,
+   "installs": "1,000+"
+  },
+  {
+   "appId": "com.pitchmstudio.auctionncar",
+   "title": "법차 - 법원 자동차 경매",
+   "developer": "PitchMStudio",
+   "score": 4.4950495,
+   "installs": "10,000+"
+  },
+  {
+   "appId": "com.charancha",
+   "title": "차란차 – 위클리카, 내차팔기, 인증 중고차, 내차사기",
+   "developer": "차란차 (주)",
+   "score": 4.18,
+   "installs": "100,000+"
+  },
+  {
+   "appId": "com.chasalddae.carboom",
+   "title": "차살때-렌트/리스 1등 가격비교",
+   "developer": "carboom",
+   "score": 3.72,
+   "installs": "100,000+"
+  },
+  {
+   "appId": "com.rumi.rucardrat",
+   "title": "법인 리스 차량 자동차 보험 조회 임직원 의무보험 갱신",
+   "developer": "라온 다이렉트 보험센터",
+   "score": 5,
+   "installs": "100+"
+  }
+ ],
+ "차량관제": [
+  {
+   "appId": "com.lguplus.tracking",
+   "title": "U+차량관제",
+   "developer": "LG유플러스(LG Uplus Corporation)",
+   "score": 3.2380953,
+   "installs": "10,000+"
+  },
+  {
+   "appId": "com.cip.skt.remicon",
+   "title": "스마트 차량관제",
+   "developer": "지렙스",
+   "score": 3.3214285,
+   "installs": "5,000+"
+  },
+  {
+   "appId": "kr.gimaek.radionaviclient",
+   "title": "차량관제",
+   "developer": "(주)기맥",
+   "score": null,
+   "installs": "500+"
+  },
+  {
+   "appId": "com.ub1st.ubikhans",
+   "title": "유비칸 차량관제 - 유비칸S, 유비칸R",
+   "developer": "UMOS ONE",
+   "score": 4.2894735,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "com.cip.kt.remicon",
+   "title": "레미콘차량관제",
+   "developer": "지렙스",
+   "score": 3.8,
+   "installs": "1,000+"
+  },
+  {
+   "appId": "ai.umosone.fms.pleosfleet",
+   "title": "Pleos Fleet Mobile - 기업용 차량관제",
+   "developer": "UMOS ONE",
+   "score": null,
+   "installs": "500+"
+  },
+  {
+   "appId": "com.opensns.gtracmobile",
+   "title": "gtrac 차량관제",
+   "developer": "gtrac",
+   "score": 3.3636363,
+   "installs": "5,000+"
+  },
+  {
+   "appId": "com.itmt.busro",
+   "title": "버스로(로드인 차량관제)",
+   "developer": "주식회사 로드인",
+   "score": 4.7222223,
+   "installs": "5,000+"
+  },
+  {
+   "appId": "com.skr.smartlink",
+   "title": "스마트링크-통합",
+   "developer": "SK렌터카APP",
+   "score": 2.78125,
+   "installs": "10,000+"
+  },
+  {
+   "appId": "com.lbsok.motos.startup",
+   "title": "LBSOK 차량관제",
+   "developer": "MoramCnt",
+   "score": 2.5,
+   "installs": "1,000+"
+  },
+  {
+   "appId": "kr.co.vbox.dtgm",
+   "title": "VBOX 차량관제 (DTG)",
+   "developer": "주식회사 스택",
+   "score": null,
+   "installs": "5+"
+  },
+  {
+   "appId": "com.iotplex.fourguard",
+   "title": "K-LBS 국내 통합 위치관제서비스 (케이엘비에스)",
+   "developer": "(주)아이오티플렉스",
+   "score": 4.6,
+   "installs": "1,000+"
+  },
+  {
+   "appId": "com.smtv30.eran2.smtv30",
+   "title": "케이엘텔레시스차량관제",
+   "developer": "케이엘텔레시스",
+   "score": 4.3333335,
+   "installs": "5,000+"
+  },
+  {
+   "appId": "kr.co.ajucorporation.mobileout",
+   "title": "아주GPS관제 - 고객용",
+   "developer": "AJU QMS",
+   "score": null,
+   "installs": "1,000+"
+  },
+  {
+   "appId": "com.amano.visitor.amano_visitor",
+   "title": "아마노코리아-방문차량관리",
+   "developer": "amano korea",
+   "score": 1.9523809,
+   "installs": "50,000+"
+  }
+ ],
+ "운행일지": [
+  {
+   "appId": "com.cartax.voj",
+   "title": "차량운행일지 - 자동운행기록 작성앱",
+   "developer": "Cartax",
+   "score": 4.35,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "com.cartax.vojbiz",
+   "title": "카택스 비즈 - 차량 운행일지 및 지출 관리",
+   "developer": "Cartax",
+   "score": 3.15,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "com.getdrivelog.app",
+   "title": "운행일지 - 화물차 운행 장부",
+   "developer": "Studio Bori",
+   "score": null,
+   "installs": "10+"
+  },
+  {
+   "appId": "com.loading.groot",
+   "title": "핸들링 - 택시일지 화물일지 모든 기사용 운행기록일지",
+   "developer": "Loading Co.",
+   "score": 4.5,
+   "installs": "10,000+"
+  },
+  {
+   "appId": "com.cartax.vojoil",
+   "title": "카택스 oil - 차량운행일지 작성과 유류비용 정산",
+   "developer": "Cartax",
+   "score": 3.28,
+   "installs": "5,000+"
+  },
+  {
+   "appId": "com.imtrucker.app",
+   "title": "나는트러커 - 화물차 일상점검표·운행일지·가계부",
+   "developer": "DYCompany",
+   "score": 5,
+   "installs": "50+"
+  },
+  {
+   "appId": "kr.carjung.mobile",
+   "title": "카정 - 차량 운행일지",
+   "developer": "뚜벅랩스",
+   "score": null,
+   "installs": "10+"
+  },
+  {
+   "appId": "com.clout.companycar",
+   "title": "회사차 - 법인차량 운행일지",
+   "developer": "clout KR",
+   "score": null,
+   "installs": "100+"
+  },
+  {
+   "appId": "com.st1300.app",
+   "title": "화물차운행일지 - BOOST",
+   "developer": "케어스토어",
+   "score": null,
+   "installs": "5+"
+  },
+  {
+   "appId": "hagwon.chaeryang",
+   "title": "학원차량운행일지 - 탑승 확인·안전 점검",
+   "developer": "chh",
+   "score": null,
+   "installs": "0+"
+  },
+  {
+   "appId": "com.drivelog2.drivelog",
+   "title": "차량운행일지 운행기록부 자동기록 - 드라이브로그",
+   "developer": "LalaCatSoft",
+   "score": null,
+   "installs": "50+"
+  },
+  {
+   "appId": "com.biple.driving.daily",
+   "title": "비플 운행일지",
+   "developer": "비즈플레이(주)",
+   "score": 4.375,
+   "installs": "1,000+"
+  },
+  {
+   "appId": "kr.co.carlog.app",
+   "title": "CARLOG 카로그 - 법인차 운행일지 자동 기록",
+   "developer": "PODCORN COMMUNICATION",
+   "score": null,
+   "installs": "100+"
+  },
+  {
+   "appId": "biz.cloudex.android.mileage_log_pro",
+   "title": "운행일지 Pro - 차량 운행기록·주행거리·유류비 정산",
+   "developer": "CloudEx Inc.",
+   "score": null,
+   "installs": "5+"
+  },
+  {
+   "appId": "com.poza07.golog",
+   "title": "오도 - 운행일지·차계부·수입관리",
+   "developer": "YoonMok Jung",
+   "score": null,
+   "installs": "100+"
+  }
+ ],
+ "운행기록 자동": [
+  {
+   "appId": "com.cartax.voj",
+   "title": "차량운행일지 - 자동운행기록 작성앱",
+   "developer": "Cartax",
+   "score": 4.35,
+   "installs": "50,000+"
+  },
+  {
+   "appId": "kr.ts2020.etasup",
+   "title": "eTAS 운행기록자료제출",
+   "developer": "한국교통안전공단",
+   "score": 3.5714285,
+   "installs": "10,000+"
+  },
+  {
+   "appId": "com.drivelog2.drivelog",
+   "title": "차량운행일지 운행기록부 자동기록 - 드라이브로그",
+   "developer": "LalaCatSoft",
+   "score": null,
+   "installs": "50+"
+  },
+  {
+   "appId": "com.geunstudio.baedalgirok",
+   "title": "배달기록 - 배달 가계부·GPS 운행 기록·시급 통계",
+   "developer": "GEUN Studio",
+   "score": 4.5882354,
+   "installs": "1,000+"
+  },
+  {
+   "appId": "com.vehiclelog.lifelog",
+   "title": "드라이브북 - 자동 운행기록부, 업무용 차량 절세",
+   "developer": "점점감성코더",
+   "score": null,
+   "installs": "100+"
+  },
+  {
+   "appId": "com.goyo.drivelog",
+   "title": "운행기록부: 차량 운행일지",
+   "developer": "Goyo Studio",
+   "score": null,
+   "installs": "10+"
+  },
+  {
+   "appId": "com.cartax.vojbiz",
+   "title": "카택스 비즈 - 차량 운행일지 및 지출 관리",
+   "developer": "Cartax",
+   "score": 3.15,
+   "installs": "50,000+"
+  }
+ ]
+}

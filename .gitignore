@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+dist/
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json

@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.ppss.kr/news/articleView.html?idxno=268053",
+      "title": "PPSS 카택스 안재희 대표 인터뷰(2024-12)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 2,
+      "url": "https://www.startuptoday.kr/news/articleView.html?idxno=44833",
+      "title": "스타트업투데이 카택스 인터뷰(2022-05)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 3,
+      "url": "https://www.mt.co.kr/index.php/future/2022/06/02/2022053009334190584",
+      "title": "머니투데이 카택스 인터뷰(2022-06)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 4,
+      "url": "https://platum.kr/archives/193375",
+      "title": "플래텀 카택스 고객사 140% 성장(2022)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 5,
+      "url": "https://www.ppss.kr/news/articleView.html?idxno=252300",
+      "title": "PPSS 카택스 소개 기사",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 6,
+      "url": "https://docs.cartax.biz/guidebook/guides/summary/excel",
+      "title": "카택스 가이드북 엑셀 다운로드",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 7,
+      "url": "https://docs.cartax.biz/guidebook/guides/tutorial/excel",
+      "title": "카택스 가이드북 운행일지 다운로드 요금제별 양식",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 8,
+      "url": "https://guide-admin.cartax.biz/ko/articles/%EC%9A%B4%ED%96%89-%EC%9D%BC%EC%A7%80-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-aeafeba7",
+      "title": "카택스 관리자 가이드 운행일지 다운로드(2025-09)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 9,
+      "url": "https://info.cartax.biz/userguide/charge",
+      "title": "카택스 비즈 등급별 기능 안내",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 10,
+      "url": "https://cartax.biz/price",
+      "title": "카택스 요금안내",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 11,
+      "url": "https://cartax.biz/sitemap.xml",
+      "title": "카택스 사이트맵",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 12,
+      "url": "https://m.cafe.daum.net/transtax/6k87/110",
+      "title": "선우회계법인 카페 더존 업무용승용차 운행기록부 엑셀가져오기",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 13,
+      "url": "https://blog.naver.com/syt00027/223040368998",
+      "title": "더존 업무용승용차 비용조정 방법(블로그)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 14,
+      "url": "https://wehagohelp.zendesk.com/hc/ko/articles/17052098350489",
+      "title": "WEHAGO Smart A 10 업데이트 2023-03-30 운행기록부 엑셀업로드 개선",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 15,
+      "url": "https://wehagohelp.zendesk.com/hc/ko/articles/7362838095897",
+      "title": "WEHAGO 운행기록부(업무용승용차) 도움말",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 16,
+      "url": "https://tax103.com/blog/corporate-tax-closing-checklist-13-items",
+      "title": "일공삼택스 법인세 결산자료 체크리스트",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 17,
+      "url": "https://forcetax.co.kr/documents/corporate",
+      "title": "기세세무회계 법인세 신고 준비서류",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 18,
+      "url": "https://www.hantax47.com/column/tax-filing-documents.html",
+      "title": "한택스 신고 준비서류 칼럼",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 19,
+      "url": "https://kang-cta.com/entry/법인차-운행일지-1500만-원-이하면-정말-안-써도-될까-세무사가-짚어주는-비용-0원-리스크",
+      "title": "강셈 세무사 블로그 법인차 운행일지",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 20,
+      "url": "https://www.etaxnews.com/news/articleView.html?idxno=10478",
+      "title": "이택스뉴스 세무사 1만7674명(2026-08)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 21,
+      "url": "https://www.taxtimes.co.kr/news/article.html?no=262851",
+      "title": "세정신문 세무사 광고규정 제정",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 22,
+      "url": "https://tfmedia.co.kr/news/article.html?no=76558",
+      "title": "조세금융신문 세무사 경리나라 활용 인터뷰",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 23,
+      "url": "https://help.semoreport.com/guide/insight/guide3/undefined",
+      "title": "세모리포트 도움말 경리나라 카페 무료홍보",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 24,
+      "url": "https://tnnews.co.kr/archives/251752",
+      "title": "세모리포트 2년 5만 고객",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 25,
+      "url": "https://www.itdaily.kr/news/articleView.html?idxno=95073",
+      "title": "웹케시 위멤버스클럽 오픈",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 26,
+      "url": "https://tax-partner.cashnote.kr",
+      "title": "캐시노트 세금 파트너",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 27,
+      "url": "https://www.ecount.com/kr/ecount/service/faq-view?record_sid=7WCP9124RR21GFF",
+      "title": "이카운트 FAQ 세무사 제휴 안함",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 28,
+      "url": "https://referio.puzl.co.kr/blog/affiliate-commission-rate-benchmark-2026",
+      "title": "레페리오 어필리에이트 수수료 벤치마크 2026",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 29,
+      "url": "https://apis.naver.com/cafe-web/cafe2/CafeGateInfo.json",
+      "title": "네이버 카페 공개 정보 API(회원수, 2026-11-28 조회)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 30,
+      "url": "https://aspsajang.com",
+      "title": "아프니까사장이다 광고 안내",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 31,
+      "url": "https://www.insnews.co.kr/news/articleView.html?idxno=85442",
+      "title": "한국보험신문 보만세 카페",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 32,
+      "url": "https://www.etnews.com/20250131000217",
+      "title": "전자신문 신한금융플러스 보만세 인수",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 33,
+      "url": "https://community.rememberapp.co.kr/post/181895",
+      "title": "리멤버 커뮤니티 가이드라인",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 34,
+      "url": "https://www.mobiinside.co.kr/2017/09/08/startup-marketing-modusign",
+      "title": "모비인사이드 모두싸인 마케팅 인터뷰(2017)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 35,
+      "url": "https://channel.io/kr/blog/articles/early-b2b-sales-b199dff2",
+      "title": "채널톡 B2B 초기 세일즈 방법",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 36,
+      "url": "https://etnews.com/20191002000253",
+      "title": "전자신문 시프티 20인 이하 무료(2019)",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 37,
+      "url": "https://www.venturesquare.net/781495",
+      "title": "벤처스퀘어 캐시노트 30만 회원 비결",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 38,
+      "url": "https://www.bomnaltax.co.kr/articles/223759189675",
+      "title": "세무회계 봄날 보험설계사 절세",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 39,
+      "url": "https://ai.bznav.com/contents/2981939",
+      "title": "비즈넵 보험설계사 차량비용",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 40,
+      "url": "https://ai.bznav.com/contents/435089",
+      "title": "비즈넵 공인중개사 차량비용",
+      "accessed": "2026-11-28"
+    },
+    {
+      "id": 41,
+      "url": "https://cafe.naver.com/jangsin1004",
+      "title": "자영업자의 쉼터 카페",
+      "accessed": "2026-11-28"
+    }
+  ]
+}

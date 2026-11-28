@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ── 비동기 지연 분석/추적 스크립트 (GTM, Clarity, Naver — TBT/FCP 최적화) ── -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  window.clarity = window.clarity || function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+  if (!window.wcs_add) window.wcs_add = {};
+  window.wcs_add["wa"] = "s_586220ac3879";
+  if (!window._nasa) window._nasa = {};
+
+  /* 네이버 전환추적 스크립트 — 설치확인 크롤러 및 전환 집계가 상호작용 없이도
+     즉시 실행돼야 하므로 GTM/Clarity와 달리 지연 로딩하지 않는다.
+     공식 가이드(wcs.trans 신 스크립트):
+     https://naver.github.io/conversion-tracking/pages/01_script_guide_wcstrans/ */
+  window._naverWcsReady = false;
+  window._naverWcsQueue = [];
+  function _naverWcsRun(fn) {
+    if (window._naverWcsReady && window.wcs) {
+      fn();
+    } else {
+      window._naverWcsQueue.push(fn);
+    }
+  }
+  window.naverTrackPageview = function() {
+    _naverWcsRun(function() {
+      wcs.inflow("tax103.com");
+      wcs_do();
+      wcs_add["wa"] = "121929095157310"; wcs_do(); wcs_add["wa"] = "s_586220ac3879";
+    });
+  };
+  /* type: 네이버 전환유형 코드명 (예: "schedule"=예약완료, "lead"=신청완료).
+     extra: _conv에 병합할 추가 property(선택, 예: {value:"50000"}). */
+  window.naverTrackConversion = function(type, extra) {
+    _naverWcsRun(function() {
+      var _conv = extra ? Object.assign({}, extra) : {};
+      _conv.type = type;
+      wcs.trans(_conv);
+    });
+  };
+  (function() {
+    var n = document.createElement('script');
+    n.src = '//wcs.naver.net/wcslog.js';
+    n.async = true;
+    n.onload = function() {
+      window._naverWcsReady = true;
+      if (window.wcs) {
+        wcs.inflow("tax103.com");
+        wcs_do();
+        wcs_add["wa"] = "121929095157310"; wcs_do(); wcs_add["wa"] = "s_586220ac3879";
+        while (window._naverWcsQueue.length) {
+          window._naverWcsQueue.shift()();
+        }
+      }
+    };
+    document.head.appendChild(n);
+  })();
+
+  function initAnalytics() {
+    if (window._analyticsLoaded) return;
+    window._analyticsLoaded = true;
+
+    // GTM
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NNQG5TC3');
+
+    // Clarity
+    (function(c,l,a,r,i,t,y){
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "xsue449esg");
+
+  }
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(function() { setTimeout(initAnalytics, 3500); });
+  } else {
+    window.addEventListener('load', function() { setTimeout(initAnalytics, 3500); });
+  }
+  ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(function(evt) {
+    window.addEventListener(evt, initAnalytics, { once: true, passive: true });
+  });
+  </script>
+  <title>법인세 신고 전 결산 자료 준비 체크리스트 13가지 정리 | 일공삼택스</title>
+  <meta name="description" content="법인은 1년에 한 번 법인세를 신고하고 납부합니다. 신고를 하려면 1년 동안의 수입과 지출을 정리하는 결산을 거쳐야 하고, 그때 필요한 자료가 여러 가지입니다. 12월 말 결산 법인을 기준으로 준비해야 할 서류 13가지를 쉽게 정리했습니다.">
+  <meta name="keywords" content="법인세 자료 준비, 법인 결산 서류, 법인세 신고 준비물, 법인세, 법인세자료, 법인세가이드, 법인결산, 법인사업자">
+  <meta name="author" content="권지현">
+  <link rel="canonical" href="https://tax103.com/blog/corporate-tax-closing-checklist-13-items">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="법인세 신고 전 결산 자료 준비 체크리스트 13가지 정리">
+  <meta property="og:description" content="법인은 1년에 한 번 법인세를 신고하고 납부합니다. 신고를 하려면 1년 동안의 수입과 지출을 정리하는 결산을 거쳐야 하고, 그때 필요한 자료가 여러 가지입니다. 12월 말 결산 법인을 기준으로 준비해야 할 서류 13가지를 쉽게 정리했습니다.">
+  <meta property="og:url" content="https://tax103.com/blog/corporate-tax-closing-checklist-13-items">
+  <meta property="og:site_name" content="일공삼택스">
+  <meta property="og:image" content="https://tax103.com/assets/images/og-home.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="article:author" content="권지현 세무사">
+  <meta property="article:published_time" content="2026-11-07">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"></noscript>
+  <link rel="preload" as="style" href="/css/fontawesome-subset.css" onload="this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/css/fontawesome-subset.css"></noscript>
+  <style id="critical-css">*,*::before,*::after{box-sizing:border-box}*{margin:0;padding:0}html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{font-family:var(--font-base);font-size:var(--font-size-base);font-weight:var(--font-weight-normal);line-height:var(--line-height-base);color:var(--color-text);background-color:var(--color-white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}img,picture,video,canvas,svg{display:block;max-width:100%}input,button,textarea,select{font:inherit}p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word;word-break:keep-all}ul,ol{list-style:none}a{color:inherit;text-decoration:none}button{cursor:pointer;border:none;background:none}table{border-collapse:collapse}:root{--color-primary:#053E8B;--color-primary-dark:#032B63;--color-primary-light:#1E5AA8;--color-accent:#9A5F33;--color-accent-dark:#96592E;--color-kakao:#FEE500;--color-kakao-text:#3B1D07;--color-whatsapp:#25D366;--color-success:#22A96A;--color-gold:#C59B2A;--color-bg:#F7F7F7;--color-bg-section:#F1F1F1;--color-white:#FFFFFF;--color-text:#181D27;--color-text-secondary:#676C75;--color-text-muted:#636D7D;--color-border:#E5E5E5;--font-base:'Pretendard',-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;--font-size-xs:0.75rem;--font-size-sm:0.875rem;--font-size-base:1rem;--font-size-lg:1.125rem;--font-size-xl:1.25rem;--font-size-2xl:1.5rem;--font-size-3xl:1.875rem;--font-size-4xl:2.25rem;--font-size-5xl:3rem;--text-xs:var(--font-size-xs);--text-sm:var(--font-size-sm);--text-base:var(--font-size-base);--text-lg:var(--font-size-lg);--text-xl:var(--font-size-xl);--text-2xl:var(--font-size-2xl);--radius-md:var(--radius-base);--color-bg-alt:var(--color-bg);--font-weight-normal:400;--font-weight-medium:500;--font-weight-bold:700;--font-weight-black:900;--line-height-tight:1.25;--line-height-base:1.6;--line-height-loose:1.8;--space-1:0.25rem;--space-2:0.5rem;--space-3:0.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;--container-max:1200px;--container-pad:1.5rem;--header-height:68px;--radius-sm:4px;--radius-base:8px;--radius-lg:12px;--radius-xl:20px;--radius-full:9999px;--shadow-sm:0 1px 3px rgba(5,62,139,.08),0 1px 2px rgba(5,62,139,.05);--shadow-md:0 4px 16px rgba(5,62,139,.10),0 2px 6px rgba(5,62,139,.07);--shadow-lg:0 8px 32px rgba(5,62,139,.12),0 4px 12px rgba(5,62,139,.08);--shadow-xl:0 20px 60px rgba(5,62,139,.16);--transition-fast:150ms ease;--transition-base:250ms ease;--transition-slow:400ms ease}.container{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad)}.section{padding:var(--space-20) 0;content-visibility:auto;contain-intrinsic-size:auto 600px}.hero{content-visibility:visible}.section--gray{background-color:var(--color-bg)}.section--blue{background-color:var(--color-primary)}.section--dark{background-color:var(--color-primary-dark)}.section-label{display:inline-block;font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);color:var(--color-accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:var(--space-3)}.section-title{font-size:var(--font-size-4xl);font-weight:var(--font-weight-black);line-height:var(--line-height-tight);color:var(--color-text);margin-bottom:var(--space-4)}.section-desc{font-size:var(--font-size-lg);color:var(--color-text-secondary);line-height:var(--line-height-loose);max-width:600px}.section-header{text-align:center;margin-bottom:var(--space-12)}.section-header .section-desc{margin:0 auto}.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);padding:0.75rem 1.75rem;min-height:44px;border-radius:var(--radius-full);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);line-height:1;transition:all var(--transition-base);white-space:nowrap}.btn i{font-size:0.9em;line-height:1;flex-shrink:0}.btn--primary{background-color:var(--color-primary);color:var(--color-white)}.btn--primary i{color:var(--color-white)}.btn--primary:hover{background-color:var(--color-primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(5,62,139,.35)}.btn--outline{border:2px solid var(--color-primary);color:var(--color-primary)}.btn--outline i{color:var(--color-primary)}.btn--outline:hover{background-color:var(--color-primary);color:var(--color-white)}.btn--outline:hover i{color:var(--color-white)}.btn--outline-dark{border:2px solid var(--color-primary);color:var(--color-primary)}.btn--outline-dark i{color:var(--color-primary)}.btn--outline-dark:hover{background-color:var(--color-primary);color:var(--color-white)}.btn--outline-dark:hover i{color:var(--color-white)}.btn--kakao{background-color:var(--color-kakao);color:var(--color-kakao-text)}.btn--kakao i{color:var(--color-kakao-text)}.btn--kakao:hover{background-color:#f5d800;transform:translateY(-2px);box-shadow:0 8px 20px rgba(254,229,0,.4)}.btn--whatsapp{background-color:var(--color-whatsapp);color:var(--color-white)}.btn--whatsapp i{color:var(--color-white);font-size:0.92em}.btn--whatsapp:hover{background-color:#20bd5a;color:var(--color-white);transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,211,102,.4)}.btn--whatsapp:hover i{color:var(--color-white)}.btn--lg{padding:1rem 2.25rem;font-size:var(--font-size-lg)}.btn--lg i{font-size:0.9em}.header{position:fixed;top:0;left:0;right:0;height:var(--header-height);background-color:var(--color-white);border-bottom:1px solid var(--color-border);z-index:1000;transition:box-shadow var(--transition-base)}.header.scrolled{box-shadow:var(--shadow-md)}.header__inner{display:flex;align-items:center;justify-content:space-between;height:100%}.header__logo{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-xl);font-weight:var(--font-weight-black);color:var(--color-primary);letter-spacing:-0.02em;white-space:nowrap;flex-shrink:0}.header__logo span{color:var(--color-accent)}.header__logo-sub{font-size:var(--font-size-xs);font-weight:var(--font-weight-normal);color:var(--color-text-secondary);padding-left:var(--space-2);border-left:1px solid var(--color-border);white-space:nowrap}.header__nav{display:flex;align-items:center;gap:var(--space-1);flex-wrap:nowrap}.header__nav-link{padding:var(--space-2) var(--space-3);font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);color:var(--color-text);border-radius:var(--radius-base);transition:all var(--transition-fast);white-space:nowrap}.header__nav-link:hover{color:var(--color-primary);background-color:var(--color-bg)}.header__actions{display:flex;align-items:center;gap:var(--space-2);flex-shrink:0}.availability-badge{display:inline-flex;align-items:center;gap:6px;padding:0.4rem 0.85rem;border-radius:999px;font-size:var(--font-size-xs);font-weight:600;white-space:nowrap}.availability-badge__dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.availability-badge--open{background:#ecfdf5;color:#047857}.availability-badge--open .availability-badge__dot{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,0.18)}.availability-badge--lunch{background:#fffbeb;color:#b45309}.availability-badge--lunch .availability-badge__dot{background:#f59e0b}.availability-badge--closed{background:var(--color-bg-section);color:var(--color-text-muted)}.availability-badge--closed .availability-badge__dot{background:#9ca3af}.mobile-nav__availability{margin-bottom:var(--space-3)}.mobile-nav__availability .availability-badge{width:100%;justify-content:center;padding:0.6rem}.reservation-availability{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-5);border-radius:var(--radius-base);margin-bottom:var(--space-6);font-size:var(--font-size-sm)}.reservation-availability--open{background:#ecfdf5;color:#047857}.reservation-availability--lunch{background:#fffbeb;color:#b45309}.reservation-availability--closed{background:var(--color-bg-section);color:var(--color-text-secondary)}.reservation-availability__dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.reservation-availability--open .reservation-availability__dot{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,0.18)}.reservation-availability--lunch .reservation-availability__dot{background:#f59e0b}.reservation-availability--closed .reservation-availability__dot{background:#9ca3af}.header__actions .btn{padding:0.5rem 1.25rem;font-size:var(--font-size-sm);white-space:nowrap;min-height:44px}.header__menu-btn{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:var(--space-2);min-width:44px;min-height:44px}.header__menu-btn span{display:block;width:22px;height:2px;background-color:var(--color-text);border-radius:2px;transition:all var(--transition-base)}.mobile-nav{display:none;position:fixed;inset:0;background-color:var(--color-white);z-index:999;padding:calc(var(--header-height) + var(--space-8)) var(--space-6) var(--space-8);flex-direction:column;gap:var(--space-2);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}.mobile-nav.open{display:flex}.mobile-nav__link{padding:var(--space-4) var(--space-2);font-size:var(--font-size-lg);font-weight:var(--font-weight-medium);border-bottom:1px solid var(--color-border);color:var(--color-text)}.mobile-nav__actions{margin-top:var(--space-6);display:flex;flex-direction:column;gap:var(--space-3)}.mobile-nav__actions .btn{justify-content:center;min-height:44px}.hero{min-height:100vh;background:var(--color-white);position:relative;display:flex;align-items:center;padding-top:var(--header-height);overflow:hidden}.hero::after{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--color-bg-section) 0%,transparent 70%)}.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:380px 1fr;gap:var(--space-16);align-items:center;padding:var(--space-24) 0}.hero__profile{display:flex;flex-direction:column;align-items:center;gap:var(--space-4)}.hero__profile-photo{width:100%;max-width:320px;margin:0 auto;aspect-ratio:3 / 4;border-radius:var(--radius-xl);overflow:hidden;background:var(--color-bg-section);box-shadow:var(--shadow-lg)}.hero__profile-photo picture,.hero__profile-photo img{width:100%;height:100%;object-fit:cover;display:block}.hero__profile-caption{font-size:var(--font-size-base);font-weight:var(--font-weight-bold);color:var(--color-text)}.hero__quote{font-size:clamp(1.375rem,2.6vw,var(--font-size-2xl));font-weight:var(--font-weight-bold);color:var(--color-text);line-height:var(--line-height-loose);margin-bottom:var(--space-10);padding-left:var(--space-6);border-left:3px solid var(--color-primary)}.hero__services{background:var(--color-bg-section);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-8);margin-bottom:var(--space-8)}.hero__services-title{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-lg);font-weight:var(--font-weight-bold);color:var(--color-text);margin-bottom:var(--space-5);padding-bottom:var(--space-4);border-bottom:1px solid var(--color-border)}.hero__services-title i{color:var(--color-primary)}.hero__services-list{list-style:none;counter-reset:hero-service;display:flex;flex-direction:column;gap:var(--space-4)}.hero__services-list li{counter-increment:hero-service;display:flex;align-items:flex-start;gap:var(--space-3);font-size:var(--font-size-sm);color:var(--color-text-secondary);line-height:var(--line-height-base)}.hero__services-list li::before{content:counter(hero-service);flex-shrink:0;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--color-accent);color:var(--color-white);font-size:var(--font-size-xs);font-weight:var(--font-weight-bold);display:flex;align-items:center;justify-content:center}.hero__services-list strong{color:var(--color-text);font-weight:var(--font-weight-bold)}.hero__services-list span{color:var(--color-text-secondary)}.hero__quick-actions{display:flex;gap:var(--space-5)}.hero__quick-btn{width:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);border-radius:50%;background:var(--color-bg-section);border:1px solid var(--color-border);color:var(--color-text);font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);transition:all var(--transition-base)}.hero__quick-btn i{font-size:var(--font-size-lg)}.hero__quick-btn:hover{transform:translateY(-4px);background:var(--color-primary);border-color:var(--color-primary);color:var(--color-white)}.hero__quick-btn--primary{background:#eff6ff;border-color:#eff6ff;color:var(--color-primary)}.hero__quick-btn--primary:hover{background:var(--color-primary);border-color:var(--color-primary)}.hero__quick-btn--kakao{background:var(--color-kakao);border-color:var(--color-kakao);color:var(--color-kakao-text)}.hero__quick-btn--kakao:hover{background:#F5D900;border-color:#F5D900}.hero__quick-btn--naver{background:#027E39;border-color:#027E39;color:var(--color-white)}.hero__quick-btn--naver:hover{background:#02642D;border-color:#02642D}.hero__quick-btn--instagram{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF,#515BD4);border-color:transparent;color:var(--color-white)}.hero__quick-btn--instagram:hover{filter:brightness(1.1)}.text-center{text-align:center}.text-primary{color:var(--color-primary)}.text-accent{color:var(--color-accent)}.mt-8{margin-top:var(--space-8)}.mt-12{margin-top:var(--space-12)}@media (max-width:1100px){.header__nav,.header__actions{display:none}.header__menu-btn{display:flex}.header__logo-sub{display:none}}@media (max-width:1024px){.section-title{font-size:var(--font-size-3xl)}.hero__inner{grid-template-columns:1fr;padding:var(--space-16) 0}.customer-grid{grid-template-columns:repeat(3,1fr)}.services-grid{grid-template-columns:1fr 1fr}.about__inner{grid-template-columns:1fr}.about__image-wrap{max-width:380px}.about__badge-float{right:0}.stats-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.process-grid::before{display:none}.location__inner{grid-template-columns:1fr}.footer__inner{grid-template-columns:1fr 1fr}}@media (max-width:768px){:root{--container-pad:1rem}.section{padding:var(--space-16) 0}.section-title{font-size:var(--font-size-2xl)}.section-desc{font-size:var(--font-size-base)}.header__nav,.header__actions{display:none}.header__menu-btn{display:flex}.header__logo-sub{display:none}.hero{min-height:auto;padding:var(--space-8) 0}.hero__quote{font-size:var(--font-size-xl);padding-left:var(--space-4);margin-bottom:var(--space-8)}.hero__profile-photo{max-width:220px}.hero__services{padding:var(--space-6)}.hero__quick-actions{gap:var(--space-3);justify-content:center}.hero__quick-btn{width:72px;height:72px;font-size:var(--font-size-xs)}.hero__quick-btn i{font-size:var(--font-size-base)}.customer-grid{grid-template-columns:repeat(2,1fr);gap:var(--space-3)}.customer-card{padding:var(--space-4)}.services-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-number{font-size:var(--font-size-4xl)}.process-grid{grid-template-columns:1fr 1fr}.location__map{height:240px}.footer__inner{grid-template-columns:1fr;gap:var(--space-6)}.footer__bottom{flex-direction:column;align-items:flex-start}.float-cta{bottom:var(--space-5);right:var(--space-5)}.float-cta__btn{width:50px;height:50px;font-size:var(--font-size-lg)}}@media (max-width:480px){.customer-grid{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr}}.page-banner{background:var(--color-white);padding:calc(var(--header-height) + var(--space-12)) 0 var(--space-16);position:relative;overflow:hidden;border-bottom:1px solid var(--color-border)}.page-banner::before{content:'';position:absolute;top:-80px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--color-bg-section) 0%,transparent 70%)}.page-banner__inner{position:relative;z-index:1}.breadcrumb{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-4);font-size:var(--font-size-sm);color:var(--color-text-muted)}.breadcrumb a{color:var(--color-text-secondary);transition:color var(--transition-fast)}.breadcrumb a:hover{color:var(--color-primary)}.breadcrumb__sep{font-size:10px}.page-banner__title{font-size:var(--font-size-4xl);font-weight:var(--font-weight-black);color:var(--color-text);line-height:var(--line-height-tight);margin-bottom:var(--space-4);letter-spacing:-0.02em}.page-banner__desc{font-size:var(--font-size-lg);color:var(--color-text-secondary);line-height:var(--line-height-loose);max-width:560px;margin-bottom:var(--space-8)}.page-banner__actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-top:var(--space-6)}.hero-stat{text-align:center}.hero-stat__num{font-size:var(--font-size-2xl);font-weight:900;color:var(--color-primary);line-height:1}.hero-stat__label{font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-top:var(--space-1)}@media (max-width:600px){.hero-stats{grid-template-columns:repeat(2,1fr)}}</style>
+  <link rel="stylesheet" href="/css/style.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/style.css"></noscript>
+<script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://tax103.com/blog/corporate-tax-closing-checklist-13-items#post","headline":"법인세 신고 전 결산 자료 준비 체크리스트 13가지 정리","description":"법인은 1년에 한 번 법인세를 신고하고 납부합니다. 신고를 하려면 1년 동안의 수입과 지출을 정리하는 결산을 거쳐야 하고, 그때 필요한 자료가 여러 가지입니다. 12월 말 결산 법인을 기준으로 준비해야 할 서류 13가지를 쉽게 정리했습니다.","datePublished":"2026-11-07","dateModified":"2026-11-07","keywords":["법인세 자료 준비","법인 결산 서류","법인세 신고 준비물","법인세","법인세자료","법인세가이드","법인결산","법인사업자"],"articleSection":"법인·CEO 세무","inLanguage":"ko-KR","author":{"@type":"Person","@id":"https://tax103.com/about#kwon-jihyun","name":"권지현","url":"https://tax103.com/about"},"publisher":{"@type":"Organization","@id":"https://tax103.com/#organization","name":"일공삼택스","logo":{"@type":"ImageObject","url":"https://tax103.com/android-chrome-512x512.png"}},"mainEntityOfPage":"https://tax103.com/blog/corporate-tax-closing-checklist-13-items","image":"https://tax103.com/assets/images/og-home.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://tax103.com/"},{"@type":"ListItem","position":2,"name":"세무 정보","item":"https://tax103.com/blog"},{"@type":"ListItem","position":3,"name":"법인세 신고 전 결산 자료 준비 체크리스트 13가지 정리","item":"https://tax103.com/blog/corporate-tax-closing-checklist-13-items"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"결산은 왜 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"1년 동안의 수입과 지출을 정리해야 법인세를 계산할 수 있기 때문입니다."}},{"@type":"Question","name":"업무용 차량 운행일지가 꼭 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"업무용 승용차 비용을 인정받으려면 운행기록이 필요합니다."}},{"@type":"Question","name":"신고 후에 발행한 세금계산서는 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"세무대리인에게 알려서 신고에 반영할 수 있는지 확인받으세요."}}]}]}
+  </script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="법인세 신고 전 결산 자료 준비 체크리스트 13가지 정리">
+  <meta name="twitter:description" content="법인은 1년에 한 번 법인세를 신고하고 납부합니다. 신고를 하려면 1년 동안의 수입과 지출을 정리하는 결산을 거쳐야 하고, 그때 필요한 자료가 여러 가지입니다. 12월 말 결산 법인을 기준으로 준비해야 할 서류 13가지를 쉽게 정리했습니다.">
+  <meta name="twitter:image" content="https://tax103.com/assets/images/og-home.jpg">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNQG5TC3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header__inner">
+
+      <a href="/" class="header__logo" aria-label="일공삼택스 홈">
+        <strong>일공삼<span>택스</span></strong>
+        <span class="header__logo-sub">세무사사무소</span>
+      </a>
+
+      <nav class="header__nav" aria-label="주요 메뉴">
+        <a href="/services/" class="header__nav-link">서비스</a>
+        <a href="/target/" class="header__nav-link">고객유형</a>
+        <a href="/cases" class="header__nav-link">상담사례</a>
+        <a href="/faq" class="header__nav-link">FAQ</a><a href="/faq/library" class="header__nav-link">자료실</a>
+        <a href="/blog" class="header__nav-link" style="color:var(--color-primary);font-weight:700">세무정보</a>
+        <a href="/tax-law/" class="header__nav-link">세법 알아보기</a>
+        <a href="/about" class="header__nav-link">사무소 소개</a>
+        <a href="/notice" class="header__nav-link">공지사항</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="header__lang" style="display:inline-flex;align-items:center;gap:3px;font-size:var(--font-size-xs);font-weight:700;color:var(--color-text-secondary);margin-right:var(--space-1)">
+          <a href="/en" style="color:inherit;text-decoration:none;padding:2px 4px;border-radius:4px" title="English">EN</a>·
+          <a href="/ja" style="color:inherit;text-decoration:none;padding:2px 4px;border-radius:4px" title="日本語">JA</a>·
+          <a href="/zh" style="color:inherit;text-decoration:none;padding:2px 4px;border-radius:4px" title="中文">ZH</a>
+        </div>
+        <a href="https://pf.kakao.com/_fKSwX/chat" target="_blank" rel="nofollow noopener"
+           class="btn btn--kakao" aria-label="카카오톡으로 문의" data-track-section="header">
+          <i class="fa-brands fa-rocketchat" aria-hidden="true"></i> 카카오톡
+        </a>
+        <a href="/reservation" class="btn btn--primary" data-track-section="header">
+          상담 예약
+        </a>
+      </div>
+
+      <button class="header__menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div style="padding:var(--space-3) var(--space-2);border-bottom:1px solid var(--color-border);font-size:var(--font-size-sm);font-weight:700;color:var(--color-text-secondary);display:flex;align-items:center;gap:8px">
+    <i class="fa-solid fa-globe"></i> Language: <a href="/en" style="color:var(--color-primary)">English</a> · <a href="/ja" style="color:var(--color-primary)">日本語</a> · <a href="/zh" style="color:var(--color-primary)">中文</a>
+  </div>
+  <a href="/services/"      class="mobile-nav__link">서비스 안내</a>
+  <a href="/target/"        class="mobile-nav__link">고객 유형</a><a href="/services/income-tax-filing-agency" class="mobile-nav__link">종합소득세 신고대리</a>
+  <a href="/cases"     class="mobile-nav__link">상담 사례</a>
+  <a href="/faq"       class="mobile-nav__link">FAQ</a><a href="/faq/library" class="mobile-nav__link">자료실</a>
+  <a href="/blog"      class="mobile-nav__link">세무 정보</a>
+  <a href="/tax-law/"       class="mobile-nav__link">세법 알아보기</a>
+  <a href="/about"     class="mobile-nav__link">사무소 소개</a>
+  <a href="/notice"    class="mobile-nav__link">공지사항</a>
+  <div class="mobile-nav__actions">
+    <a href="https://pf.kakao.com/_fKSwX/chat" target="_blank" rel="nofollow noopener"
+       class="btn btn--kakao" data-track-section="mobile_nav">
+      <i class="fa-brands fa-rocketchat"></i> 카카오톡 문의
+    </a>
+    <a href="/reservation" class="btn btn--primary" data-track-section="mobile_nav">상담 예약</a>
+  </div>
+</nav>
+
+<main>
+<section class="page-banner">
+  <div class="container page-banner__inner">
+    <nav class="breadcrumb"><a href="/">홈</a><span class="breadcrumb__sep">›</span><a href="/blog">세무 정보</a><span class="breadcrumb__sep">›</span><span>법인세 신고 전 결산 자료 준비 체크리스트 13…</span></nav>
+    <h1 class="page-banner__title" style="max-width:900px">법인세 신고 전 결산 자료 준비 체크리스트 13가지 정리</h1>
+    <p class="page-banner__desc"><a href="/blog/category/corporate-ceo" style="color:inherit;text-decoration:underline">법인·CEO 세무</a> · 2026.11.07 · <a href="/about" rel="author" style="color:inherit;text-decoration:underline">권지현 세무사</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <article style="max-width:760px;margin:0 auto;font-size:var(--font-size-base);line-height:var(--line-height-loose);color:var(--color-text)">
+
+      <p style="font-size:1.05em">법인은 1년에 한 번 법인세를 신고하고 납부합니다. 신고를 하려면 1년 동안의 수입과 지출을 정리하는 결산을 거쳐야 하고, 그때 필요한 자료가 여러 가지입니다. 12월 말 결산 법인을 기준으로 준비해야 할 서류 13가지를 쉽게 정리했습니다.</p>
+
+      <p style="color:var(--color-text-secondary);font-size:var(--text-sm)"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 검토: <a href="/about" rel="author" style="color:var(--color-primary);text-decoration:underline">권지현 세무사</a> · 작성 기준: 2026년 11월 · 법령은 작성 시점 현행 기준이며 개정될 수 있습니다.</p>
+
+      <div class="highlight-box highlight-box--accent" style="margin:var(--space-8) 0">
+        <p class="highlight-box__title"><i class="fa-solid fa-lightbulb"></i> 한눈에 보는 핵심 요약</p>
+        <ul style="padding-left:var(--space-5);margin:var(--space-2) 0 0;line-height:var(--line-height-loose);list-style:disc"><li>법인세 신고에는 결산이라는 정리 단계가 필요합니다.</li><li>재고, 이자, 대출, 지출 증빙, 4대보험, 차량 운행일지, 주주 변동 자료 등이 대표 준비물입니다.</li><li>신고 후에 뒤늦게 발행한 세금계산서가 있다면 세무대리인에게 꼭 알려야 합니다.</li><li>아래 내용은 12월 말 결산 법인 기준이며 결산월에 따라 달라집니다.</li></ul>
+      </div>
+
+      <h2 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin:var(--space-10) 0 var(--space-4)">법인 결산 요청 서류 13가지</h2>
+
+      <ol style="padding-left:var(--space-6);margin:var(--space-4) 0;line-height:var(--line-height-loose);list-style:decimal"><li>12월 31일 기준 재고 금액</li><li>은행별 이자소득원천징수영수증</li><li>법인 명의 대출 원리금 상환 내역서 : 이자율, 대출 이자, 대출 잔액이 표시된 서류로 금융기관에서 받습니다.</li><li>간이영수증, 지출결의서, 경조사비, 기부금 지출 내역 : 사업과 관련된 지출만 반영할 수 있습니다.</li><li>법인카드의 해외 사용 내역 : 카드사에서 조회해 엑셀 파일로 보냅니다.</li><li>지방세 세목별 과세증명 또는 지방세 납부확인서</li><li>4대보험 고지, 납부 현황</li><li>업무용 차량 운행일지</li><li>주식 및 자본 변동 여부와 관련 자료 : 주주명부, 법인등기부등본 등</li><li>임차 보증금 변동 여부와 관련 자료(임대차 계약서)</li><li>각종 특허, 벤처, 연구개발 관련 자료 : 특허 출원/등록번호별 정리 내역, 벤처기업확인서, 연구개발전담부서 관련 서류 등</li><li>협약서 및 과제 지원금 등의 집행 내역</li><li>차량 리스, 할부 상환 스케줄표</li></ol>
+
+      <h2 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin:var(--space-10) 0 var(--space-4)">왜 이런 자료가 필요한가요</h2>
+
+      <ul style="padding-left:var(--space-6);margin:var(--space-4) 0;line-height:var(--line-height-loose);list-style:disc"><li>재고 금액은 연말에 남은 물건 값을 비용에서 빼야 하기 때문입니다. 예를 들어 연말 재고가 3,000만 원이면 매출원가 계산에서 이 금액이 반영됩니다.</li><li>대출 상환 내역은 이자 비용과 원금 상환을 구분하기 위해 필요합니다. 원금은 비용이 아니고 이자만 비용입니다.</li><li>업무용 차량 운행일지는 업무용 승용차 비용을 인정받는 데 쓰입니다.</li><li>주주명부와 등기부등본은 주식 변동이나 자본금 변경을 확인하기 위해 필요합니다.</li></ul>
+
+      <h2 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin:var(--space-10) 0 var(--space-4)">준비할 때 알아둘 점</h2>
+
+      <ul style="padding-left:var(--space-6);margin:var(--space-4) 0;line-height:var(--line-height-loose);list-style:disc"><li>위 자료 외에 상황에 따라 추가 자료를 요청받을 수 있습니다.</li><li>세금 신고가 끝난 뒤에 (전자)세금계산서를 늦게 주고받았다면 세무대리인에게 꼭 말하세요.</li><li>종합소득세와 부가가치세 자료 준비 가이드도 함께 확인하면 좋습니다.</li><li>자료는 엑셀이나 PDF로 정리해 한 번에 보내면 처리가 빨라집니다.</li></ul>
+      <p>자료 목록과 기한은 법인의 결산월과 업종에 따라 달라질 수 있으니 신고 전 세무대리인에게 최신 요청 목록을 확인하세요.</p>
+
+      <h2 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin:var(--space-10) 0 var(--space-4)">관련 법령</h2>
+
+      <ul style="padding-left:var(--space-6);margin:var(--space-4) 0;line-height:var(--line-height-loose);list-style:disc"><li><a href="https://www.law.go.kr/법령/%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95" target="_blank" rel="noopener" style="color:var(--color-primary);text-decoration:underline">법인세법</a> 제60조 : 법인세 과세표준과 세액의 신고 근거입니다.</li><li>법인세법 제43조 : 기업회계기준에 따른 수익과 비용의 계산 근거입니다.</li><li>법인세법 제27조의2 : 업무용승용차 관련 비용 규정의 근거입니다.</li></ul>
+
+      <div class="highlight-box highlight-box--green" style="margin:var(--space-8) 0">
+        <p class="highlight-box__title"><i class="fa-solid fa-landmark"></i> 공식 출처에서 직접 확인하세요</p>
+        <p class="highlight-box__text"><a href="https://www.law.go.kr/법령/%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95" target="_blank" rel="noopener" style="color:var(--color-primary);text-decoration:underline">법인세법 (국가법령정보센터)</a> · <a href="https://www.wetax.go.kr" target="_blank" rel="noopener" style="color:var(--color-primary);text-decoration:underline">위택스</a> · <a href="https://www.4insure.or.kr" target="_blank" rel="noopener" style="color:var(--color-primary);text-decoration:underline">4대사회보험정보연계센터</a></p>
+      </div>
+
+      <h2 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin:var(--space-10) 0 var(--space-4)">자주 묻는 질문</h2>
+
+      <div class="highlight-box" style="margin:var(--space-6) 0">
+        <p class="highlight-box__title"><i class="fa-solid fa-circle-question"></i> 결산은 왜 해야 하나요?</p>
+        <p class="highlight-box__text">1년 동안의 수입과 지출을 정리해야 법인세를 계산할 수 있기 때문입니다.</p>
+      </div>
+
+      <div class="highlight-box" style="margin:var(--space-6) 0">
+        <p class="highlight-box__title"><i class="fa-solid fa-circle-question"></i> 업무용 차량 운행일지가 꼭 필요한가요?</p>
+        <p class="highlight-box__text">업무용 승용차 비용을 인정받으려면 운행기록이 필요합니다.</p>
+      </div>
+
+      <div class="highlight-box" style="margin:var(--space-6) 0">
+        <p class="highlight-box__title"><i class="fa-solid fa-circle-question"></i> 신고 후에 발행한 세금계산서는 어떻게 하나요?</p>
+        <p class="highlight-box__text">세무대리인에게 알려서 신고에 반영할 수 있는지 확인받으세요.</p>
+      </div>
+
+      <h2 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin:var(--space-10) 0 var(--space-4)">함께 보면 좋은 글</h2>
+      <ul style="padding-left:var(--space-6);margin:var(--space-4) 0;line-height:var(--line-height-loose);list-style:disc"><li><a href="/blog/corporate-tax-basics-for-ceo" style="color:var(--color-primary);text-decoration:underline">법인세, 대표님이 최소한 알아야 할 기본 구조</a></li><li><a href="/services/bookkeeping-corporate" style="color:var(--color-primary);text-decoration:underline">법인 기장대리 서비스</a></li></ul>
+
+      <p style="margin-top:var(--space-10);color:var(--color-text-secondary);font-size:var(--text-sm)">※ 이 글은 작성 시점 기준의 일반적인 정보 제공을 위한 것이며, 세법 개정과 개별 사정에 따라 결과가 달라질 수 있습니다. 정확한 판단은 <a href="/reservation" style="color:var(--color-primary);text-decoration:underline">일공삼택스 세무사 상담</a>을 이용해 주세요.</p>
+
+      <div class="post-detail-tags">
+        <a class="tag-chip tag-chip--lg" href="/blog?tag=%EB%B2%95%EC%9D%B8%EC%84%B8" data-tag-link="법인세">법인세</a>
+        <a class="tag-chip tag-chip--lg" href="/blog?tag=%EB%B2%95%EC%9D%B8%EC%84%B8%EC%9E%90%EB%A3%8C" data-tag-link="법인세자료">법인세자료</a>
+        <a class="tag-chip tag-chip--lg" href="/blog?tag=%EB%B2%95%EC%9D%B8%EC%84%B8%EA%B0%80%EC%9D%B4%EB%93%9C" data-tag-link="법인세가이드">법인세가이드</a>
+        <a class="tag-chip tag-chip--lg" href="/blog?tag=%EB%B2%95%EC%9D%B8%EA%B2%B0%EC%82%B0" data-tag-link="법인결산">법인결산</a>
+        <a class="tag-chip tag-chip--lg" href="/blog?tag=%EB%B2%95%EC%9D%B8%EC%82%AC%EC%97%85%EC%9E%90" data-tag-link="법인사업자">법인사업자</a>
+        </div>
+
+      <div class="post-share">
+        <span class="post-share__label"><i class="fa-solid fa-share-nodes"></i> 이 글 공유하기</span>
+        <button type="button" class="copy-link-btn" data-url="https://tax103.com/blog/corporate-tax-closing-checklist-13-items"><i class="fa-regular fa-copy"></i> 링크 복사</button>
+      </div>
+    </article>
+
+    <div style="max-width:760px;margin:var(--space-10) auto 0;text-align:center">
+      <a href="/blog" class="btn btn--outline-dark"><i class="fa-solid fa-arrow-left"></i> 목록으로</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-header"><h2 class="section-title">다음에 읽으면 좋은 글</h2></div>
+    <div class="feature-list" style="max-width:820px;margin:0 auto"><div class="feature-item"><div class="feature-item__icon"><i class="fa-solid fa-file-lines"></i></div><div><p class="feature-item__title"><a href="/blog/corporate-tax-basics-for-ceo" style="color:var(--color-text)">법인세, 대표님이 최소한 알아야 할 기본 구조</a></p></div></div><div class="feature-item"><div class="feature-item__icon"><i class="fa-solid fa-file-lines"></i></div><div><p class="feature-item__title"><a href="/services/bookkeeping-corporate" style="color:var(--color-text)">법인 기장대리 서비스</a></p></div></div></div>
+  </div>
+</section>
+
+<section id="post-revisit-cta" class="section" style="padding-top:0;padding-bottom:0">
+  <div class="container">
+    <div class="highlight-box highlight-box--green" style="max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4)">
+      <div>
+        <p class="highlight-box__title"><i class="fa-brands fa-rocketchat"></i> 세법 개정·신고기한 소식, 카카오톡 채널로 받아보세요</p>
+        <p class="highlight-box__text">채널 추가하시면 새로운 세무 정보와 신고기한 알림을 놓치지 않고 받아보실 수 있습니다.</p>
+      </div>
+      <a href="https://pf.kakao.com/_fKSwX/chat" target="_blank" rel="nofollow noopener" class="btn btn--kakao" data-track-section="revisit_cta" style="flex-shrink:0"><i class="fa-brands fa-rocketchat"></i> 채널 추가</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner"><div class="container">
+  <h2 class="cta-banner__title">우리 사업장 상황에 맞는 확인이 필요하다면</h2>
+  <p class="cta-banner__desc">서류 준비부터 신고까지, 일공삼택스 세무사가 상황에 맞게 안내해 드립니다.</p>
+  <div class="cta-banner__actions">
+    <a href="/reservation" class="btn btn--primary btn--lg" data-track-section="cta_banner"><i class="fa-regular fa-calendar-check"></i> 상담 예약</a>
+    <a href="https://pf.kakao.com/_fKSwX/chat" target="_blank" rel="nofollow noopener" class="btn btn--kakao btn--lg" data-track-section="cta_banner"><i class="fa-brands fa-rocketchat"></i> 카카오톡 문의</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__inner">
+
+      <!-- 브랜드 -->
+      <div>
+        <p class="footer__brand-name">일공삼<span>택스</span></p>
+        <p class="footer__brand-desc">
+          권지현 대표 세무사가 직접 담당하는<br>
+          개인·법인·창업 세무 전문 사무소
+        </p>
+        <p class="footer__contact">
+          <a href="tel:02-6925-1030" class="footer__contact-link">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> 02-6925-1030
+          </a>
+          <a href="tel:02-6925-1060" class="footer__contact-link">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> 02-6925-1060
+          </a>
+        </p>
+        <div class="footer__socials">
+          <a href="https://pf.kakao.com/_fKSwX/chat" target="_blank" rel="nofollow noopener"
+             class="footer__social" aria-label="카카오톡 채널">
+            <i class="fa-brands fa-rocketchat" aria-hidden="true"></i>
+          </a>
+          <a href="https://blog.naver.com/tax103" target="_blank" rel="nofollow noopener"
+             class="footer__social" aria-label="네이버 블로그">
+            <i class="fa-solid fa-n" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.instagram.com/103tax/" target="_blank" rel="nofollow noopener"
+             class="footer__social" aria-label="인스타그램">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 서비스 -->
+      <div>
+        <h4 class="footer__group-title">서비스</h4>
+        <ul class="footer__link-list"><li><a href="/services/income-tax-filing-agency" class="footer__link">종합소득세 신고대리</a></li>
+          <li><a href="/services/bookkeeping-individual" class="footer__link">개인사업자 세무기장</a></li>
+          <li><a href="/services/bookkeeping-corporate" class="footer__link">법인 세무기장</a></li>
+          <li><a href="/services/bookkeeping-new-business" class="footer__link">신규개업 상담</a></li>
+          <li><a href="/services/consulting"             class="footer__link">양도·상속·증여</a></li>
+          <li><a href="/target/tax-saving"               class="footer__link">절세 컨설팅</a></li>
+        </ul>
+      </div>
+
+      <!-- 고객 유형 -->
+      <div>
+        <h4 class="footer__group-title">고객 유형</h4>
+        <ul class="footer__link-list">
+          <li><a href="/target/self-employed"   class="footer__link">자영업자</a></li>
+          <li><a href="/target/startup"         class="footer__link">신규창업자</a></li>
+          <li><a href="/target/youth-startup"   class="footer__link">청년창업자</a></li>
+          <li><a href="/target/solo-business"   class="footer__link">1인기업·프리랜서</a></li>
+          <li><a href="/target/it-developer"    class="footer__link">IT·개발자</a></li>
+          <li><a href="/target/ecommerce"       class="footer__link">온라인 쇼핑몰·이커머스</a></li>
+          <li><a href="/target/foreigner"       class="footer__link">외국인</a></li>
+          <li><a href="/target/industry"        class="footer__link">업종별 세무가이드</a></li>
+        </ul>
+      </div>
+
+      <!-- 정보 -->
+      <div>
+        <h4 class="footer__group-title">안내</h4>
+        <ul class="footer__link-list">
+          <li><a href="/local-tax-geumcheon" class="footer__link">금천구 세무사</a></li>
+          <li><a href="/about"       class="footer__link">사무소 소개</a></li>
+          <li><a href="/reservation" class="footer__link">상담 예약</a></li>
+          <li><a href="/faq"         class="footer__link">FAQ</a></li>
+          <li><a href="/blog"        class="footer__link">세무 정보</a></li>
+          <li><a href="/tax-law/"         class="footer__link">세법 알아보기</a></li>
+          <li><a href="/notice"      class="footer__link">공지사항</a></li>
+          <li><a href="/sitemap"     class="footer__link" title="일공삼택스 홈페이지의 전체 페이지 구조를 한눈에 볼 수 있는 사이트맵입니다">사이트맵</a></li>
+        </ul>
+      </div>
+
+      <!-- 도구 -->
+      <div><h4 class="footer__group-title">도구</h4><ul class="footer__link-list"><li><a href="/tools/" class="footer__link">도구 전체보기</a></li><li><a href="/tools/diagnosis" class="footer__link">업종 세무 진단</a></li><li><a href="/expense-rate/" class="footer__link">경비율 조회</a></li><li><a href="/tools/expense-check" class="footer__link">이거 경비 되나요?</a></li></ul></div>
+
+    </div>
+
+    <!-- 하단 법적 정보 -->
+    <div class="footer__bottom">
+      <div class="footer__biz-info">
+        <p>상호: 일공삼택스 | 대표: 권지현 | 사업자등록번호: 424-02-03997</p>
+        <p>주소: (08595) 서울특별시 금천구 범안로 1142, 스카이밸리2차 1115호 | 전화: <a href="tel:02-6925-1030" style="color:inherit">02-6925-1030</a> | 이메일: <a href="mailto:contact@tax103.com" style="color:inherit">contact@tax103.com</a></p>
+        <p>© 2024–2026 일공삼택스. All rights reserved.</p>
+      </div>
+      <div class="footer__bottom-links">
+        <a href="/terms"   class="footer__bottom-link">서비스 이용약관</a>
+        <a href="/privacy" class="footer__bottom-link">개인정보 처리방침</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="float-cta">
+  <a href="https://pf.kakao.com/_fKSwX/chat" target="_blank" rel="nofollow noopener" class="float-cta__btn float-cta__btn--kakao" aria-label="카카오톡 문의" data-track-section="float"><i class="fa-brands fa-rocketchat"></i><span class="float-cta__tooltip">카카오톡 문의</span></a>
+  <a href="/reservation" class="float-cta__btn float-cta__btn--reserve" aria-label="상담 예약" data-track-section="float"><i class="fa-regular fa-calendar-check"></i><span class="float-cta__tooltip">상담 예약</span></a>
+  <button class="float-cta__btn float-cta__btn--top" id="backToTop" aria-label="맨 위로" style="display:none"><i class="fa-solid fa-chevron-up"></i></button>
+</div>
+<div class="copy-toast" id="copyToast">링크가 복사되었습니다</div>
+<script src="/js/main.js"></script>
+<script src="/js/blog.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6177932ebd6882e',t:'MTc5NTg0ODk5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6177932ebd6882e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
