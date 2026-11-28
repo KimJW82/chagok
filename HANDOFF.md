@@ -6,6 +6,10 @@
 - 원본 분석 폴더(APK·화면 캡처, 회사 계정 화면 포함)는 `C:\Hermes\회사 일반사무\카택스앱\_분석` — 개인 사업 쪽으로 옮기지 않음.
 
 ## 결정됨
+- 이름(임시): **차곡**. ⚠ Play에 「차계부 차곡차곡」(com.happydreamers.chagok, 5천+ 설치, 차계부 앱)이 있어 정식 이름은 다시 검토 필요.
+- 기술: 앱 Kotlin+Compose / 웹 React+Tailwind+shadcn / 서버 Cloudflare Workers+D1+R2 / 사이트 Astro. 사이트는 코드 바로 제작(이미지 시안 없음).
+- 디자인: `PRODUCT.md`, `DESIGN.md`(표지판 초록·차선 노랑, 주행거리계·계기판 연속선 시그니처), API 계약 `docs/API.md`.
+- 2026-11-28 저녁: server+admin / android / site 3갈래 동시 제작 시작(하위 에이전트). 스크린샷은 `docs/screens/`.
 - 순수 개인 사업, 회사에 제공하지 않음. 셔틀·DRT는 하지 않음(경업).
 - Android 먼저. 서버는 Cloudflare 무료(Vercel Hobby는 상업용 금지). 미니PC는 백업·시험용.
 - 도메인은 계산기 사이트 공개 전(12월 중순)까지 정하기.

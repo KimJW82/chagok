@@ -10,3 +10,10 @@ local.properties
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/config.local.json
+.dev.vars
+.env
+.env.*
+*.jks
+*.keystore
+android/out/
+.astro/
