@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="paper">#F6F7F5</color>
-    <color name="sign_green">#0B6B4F</color>
-    <color name="lane_yellow">#F5B700</color>
+    <color name="paper">#FBFAFE</color>
+    <color name="brand">#5937FF</color>
+    <color name="purple">#8738FF</color>
+    <color name="pink">#F751D7</color>
+    <color name="accent">#F751D7</color>
+    <color name="road">#1E1737</color>
 </resources>

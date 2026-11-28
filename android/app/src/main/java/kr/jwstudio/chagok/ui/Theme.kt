@@ -32,33 +32,39 @@ import java.util.Locale
 
 // ---------- 색 (DESIGN.md) ----------
 object Palette {
-    val SignGreen = Color(0xFF0B6B4F)
-    val GreenTint = Color(0xFFE3F1EC)
-    val LaneYellow = Color(0xFFF5B700)
-    val OnYellow = Color(0xFF3A2E00)
-    val Asphalt = Color(0xFF1E2328)
-    val RoadGray = Color(0xFF5F6873)
-    val Line = Color(0xFFD9DEDB)
-    val Paper = Color(0xFFF6F7F5)
+    // 브랜드: 보라 → 핑크 → 파랑 (KioskBuild 샘플 톤). 흰 바탕 위 보라 대비 7.4:1
+    val Brand = Color(0xFF5937FF)
+    val BrandTint = Color(0xFFEEE9FF)
+    val Purple = Color(0xFF8738FF)
+    val Accent = Color(0xFFF751D7)       // 핑크: 기록 중·확인 필요·드럼 마지막 자리
+    val OnAccent = Color(0xFF2A0B28)
+    val Asphalt = Color(0xFF241C40)      // 잉크
+    val RoadGray = Color(0xFF6A6485)
+    val Line = Color(0xFFE7E3F1)
+    val Paper = Color(0xFFFBFAFE)
     val Surface = Color(0xFFFFFFFF)
-    val StopRed = Color(0xFFC8372D)
-    val Slate = Color(0xFF7A8794)
-    val CommuteBlue = Color(0xFF3F8FB5)
+    val StopRed = Color(0xFFC2185B)
+    val Slate = Color(0xFF8D88A3)
+    val CommuteBlue = Color(0xFF007FCE)
+    val Aqua = Color(0xFF1EDED0)
 
-    val DBg = Color(0xFF121513)
-    val DSurface = Color(0xFF1B1F1D)
-    val DText = Color(0xFFE8ECE9)
-    val DSub = Color(0xFFA3ADA7)
-    val DPrimary = Color(0xFF4FC08F)
-    val DYellow = Color(0xFFFFC72C)
-    val DLine = Color(0xFF2C322F)
+    val DBg = Color(0xFF15112A)
+    val DSurface = Color(0xFF1E1737)
+    val DText = Color(0xFFF3F0FB)
+    val DSub = Color(0xFFB4ADCF)
+    val DPrimary = Color(0xFFB788FF)
+    val DAccent = Color(0xFFFF7FE3)
+    val DLine = Color(0xFF332B55)
 
-    // 도로·계기판 소재 (v2) — 테마와 관계없이 같은 값
-    val Road = Color(0xFF15181B)
-    val Road2 = Color(0xFF23282D)
-    val DrumGap = Color(0xFF0B0D0F)
+    // 주행 모드·계기판 소재 — 테마와 관계없이 같은 값
+    val Road = Color(0xFF1E1737)
+    val Road2 = Color(0xFF30274C)
+    val DrumGap = Color(0xFF120D24)
     val PlateCorp = Color(0xFFC5D84F)
-    val CommuteDeep = Color(0xFF2F6F8D)
+    val CommuteDeep = Color(0xFF00609C)
+
+    /** 대표 그라데이션 */
+    val BrandBrush get() = androidx.compose.ui.graphics.Brush.linearGradient(listOf(Brand, Purple, Accent))
 }
 
 /** Material 역할에 없는 브랜드 색 */
@@ -77,47 +83,47 @@ data class ChagokColors(
 )
 
 val LocalChagok = staticCompositionLocalOf {
-    ChagokColors(Palette.LaneYellow, Palette.OnYellow, Palette.Asphalt, Color.White,
-        Palette.SignGreen, Palette.CommuteBlue, Palette.Slate, Palette.SignGreen, false)
+    ChagokColors(Palette.Accent, Palette.OnAccent, Palette.Asphalt, Color.White,
+        Palette.Brand, Palette.CommuteBlue, Palette.Slate, Palette.Brand, false)
 }
 
 private val Light: ColorScheme = lightColorScheme(
-    primary = Palette.SignGreen, onPrimary = Color.White,
-    primaryContainer = Palette.GreenTint, onPrimaryContainer = Color(0xFF063D2D),
-    secondary = Palette.SignGreen, onSecondary = Color.White,
-    secondaryContainer = Palette.GreenTint, onSecondaryContainer = Color(0xFF063D2D),
+    primary = Palette.Brand, onPrimary = Color.White,
+    primaryContainer = Palette.BrandTint, onPrimaryContainer = Color(0xFF22106B),
+    secondary = Palette.Brand, onSecondary = Color.White,
+    secondaryContainer = Palette.BrandTint, onSecondaryContainer = Color(0xFF22106B),
     tertiary = Palette.CommuteBlue, onTertiary = Color.White,
     background = Palette.Paper, onBackground = Palette.Asphalt,
     surface = Palette.Paper, onSurface = Palette.Asphalt,
-    surfaceVariant = Color(0xFFEDF0EE), onSurfaceVariant = Palette.RoadGray,
+    surfaceVariant = Color(0xFFF2EFF8), onSurfaceVariant = Palette.RoadGray,
     surfaceContainerLowest = Palette.Surface, surfaceContainerLow = Palette.Surface,
     surfaceContainer = Palette.Surface, surfaceContainerHigh = Palette.Surface,
-    surfaceContainerHighest = Color(0xFFEDF0EE),
-    surfaceBright = Palette.Surface, surfaceDim = Color(0xFFE6E9E7),
-    outline = Color(0xFF8A938E), outlineVariant = Palette.Line,
+    surfaceContainerHighest = Color(0xFFF2EFF8),
+    surfaceBright = Palette.Surface, surfaceDim = Color(0xFFE9E5F2),
+    outline = Color(0xFF8F89A8), outlineVariant = Palette.Line,
     error = Palette.StopRed, onError = Color.White,
-    errorContainer = Color(0xFFFBE7E5), onErrorContainer = Color(0xFF6E1A13),
+    errorContainer = Color(0xFFFCE4EE), onErrorContainer = Color(0xFF5E0B2C),
     inverseSurface = Palette.Asphalt, inverseOnSurface = Color.White, inversePrimary = Palette.DPrimary,
     scrim = Color.Black,
 )
 
 private val Dark: ColorScheme = darkColorScheme(
-    primary = Palette.DPrimary, onPrimary = Color(0xFF04281A),
-    primaryContainer = Color(0xFF1C3A2E), onPrimaryContainer = Color(0xFFBFE9D3),
-    secondary = Palette.DPrimary, onSecondary = Color(0xFF04281A),
-    secondaryContainer = Color(0xFF1C3A2E), onSecondaryContainer = Color(0xFFBFE9D3),
-    tertiary = Color(0xFF7DBCDB), onTertiary = Color(0xFF062433),
+    primary = Palette.DPrimary, onPrimary = Color(0xFF1E0B52),
+    primaryContainer = Color(0xFF34236E), onPrimaryContainer = Color(0xFFE6DAFF),
+    secondary = Palette.DPrimary, onSecondary = Color(0xFF1E0B52),
+    secondaryContainer = Color(0xFF34236E), onSecondaryContainer = Color(0xFFE6DAFF),
+    tertiary = Color(0xFF6CC4FF), onTertiary = Color(0xFF002A45),
     background = Palette.DBg, onBackground = Palette.DText,
     surface = Palette.DBg, onSurface = Palette.DText,
-    surfaceVariant = Color(0xFF242926), onSurfaceVariant = Palette.DSub,
-    surfaceContainerLowest = Color(0xFF0E110F), surfaceContainerLow = Palette.DSurface,
-    surfaceContainer = Palette.DSurface, surfaceContainerHigh = Color(0xFF212623),
-    surfaceContainerHighest = Color(0xFF282E2B),
-    surfaceBright = Color(0xFF2A302D), surfaceDim = Palette.DBg,
-    outline = Color(0xFF6B756F), outlineVariant = Palette.DLine,
+    surfaceVariant = Color(0xFF261F42), onSurfaceVariant = Palette.DSub,
+    surfaceContainerLowest = Color(0xFF100C21), surfaceContainerLow = Palette.DSurface,
+    surfaceContainer = Palette.DSurface, surfaceContainerHigh = Color(0xFF241C40),
+    surfaceContainerHighest = Color(0xFF2B2349),
+    surfaceBright = Color(0xFF30274C), surfaceDim = Palette.DBg,
+    outline = Color(0xFF746C95), outlineVariant = Palette.DLine,
     error = Color(0xFFFF8A80), onError = Color(0xFF4A0D08),
     errorContainer = Color(0xFF5A1A14), onErrorContainer = Color(0xFFFFDAD5),
-    inverseSurface = Palette.DText, inverseOnSurface = Palette.DBg, inversePrimary = Palette.SignGreen,
+    inverseSurface = Palette.DText, inverseOnSurface = Palette.DBg, inversePrimary = Palette.Brand,
     scrim = Color.Black,
 )
 
@@ -159,24 +165,24 @@ val Tnum = TextStyle(fontFeatureSettings = "tnum")
 
 private val ChagokShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),   // 입력·버튼
-    medium = RoundedCornerShape(10.dp),
-    large = RoundedCornerShape(16.dp),   // 시트·패널
-    extraLarge = RoundedCornerShape(16.dp),
+    small = RoundedCornerShape(14.dp),   // 입력·버튼
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(24.dp),   // 시트·패널
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
 @Composable
 fun ChagokTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val extra = if (dark) ChagokColors(
-        yellow = Palette.DYellow, onYellow = Palette.OnYellow,
+        yellow = Palette.DAccent, onYellow = Palette.OnAccent,
         stopFill = Palette.DText, onStopFill = Palette.DBg,
-        business = Palette.DPrimary, commute = Color(0xFF7DBCDB), personal = Color(0xFF9AA6B2),
+        business = Palette.DPrimary, commute = Color(0xFF6CC4FF), personal = Color(0xFFA49FBA),
         good = Palette.DPrimary, dark = true,
     ) else ChagokColors(
-        yellow = Palette.LaneYellow, onYellow = Palette.OnYellow,
+        yellow = Palette.Accent, onYellow = Palette.OnAccent,
         stopFill = Palette.Asphalt, onStopFill = Color.White,
-        business = Palette.SignGreen, commute = Palette.CommuteBlue, personal = Palette.Slate,
-        good = Palette.SignGreen, dark = false,
+        business = Palette.Brand, commute = Palette.CommuteBlue, personal = Palette.Slate,
+        good = Palette.Brand, dark = false,
     )
     CompositionLocalProvider(LocalChagok provides extra) {
         MaterialTheme(colorScheme = if (dark) Dark else Light, typography = Type, shapes = ChagokShapes, content = content)

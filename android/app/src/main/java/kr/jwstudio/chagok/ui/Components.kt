@@ -106,10 +106,10 @@ fun purposeDot(p: Purpose): Color {
 
 /** 목적 색: 채운 면(흰 글자 4.5:1 이상) + 그 위 글자색 */
 fun purposeFill(p: Purpose): Pair<Color, Color> = when (p) {
-    Purpose.BUSINESS -> Palette.SignGreen to Color.White
+    Purpose.BUSINESS -> Palette.Brand to Color.White
     Purpose.COMMUTE -> Palette.CommuteDeep to Color.White
     Purpose.PERSONAL -> Palette.RoadGray to Color.White
-    Purpose.UNSET -> Palette.LaneYellow to Palette.OnYellow
+    Purpose.UNSET -> Palette.Accent to Palette.OnAccent
 }
 
 /** 운행목적 표시: 작은 색 점 + 라벨 */
@@ -156,7 +156,7 @@ fun NavRow(icon: ImageVector, title: String, sub: String? = null, badge: String?
         if (badge != null) {
             Spacer(Modifier.width(8.dp))
             Box(Modifier.clip(CircleShape).background(LocalChagok.current.yellow).padding(horizontal = 8.dp, vertical = 2.dp)) {
-                Text(badge, style = MaterialTheme.typography.labelSmall.merge(Tnum), color = Palette.OnYellow)
+                Text(badge, style = MaterialTheme.typography.labelSmall.merge(Tnum), color = Palette.OnAccent)
             }
         }
         Spacer(Modifier.width(8.dp))

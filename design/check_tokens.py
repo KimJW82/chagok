@@ -13,12 +13,12 @@ L, D = css_vars(light), css_vars(dark)
 kt_colors = {k: "#" + v[2:].lower() for k, v in re.findall(r"val (\w+) = Color\(0x([0-9A-Fa-f]{8})\)", kt)}
 
 pairs = {  # Kotlin 이름 : (라이트/다크, CSS 변수)
-    "SignGreen": (L, "--cg-green"), "GreenTint": (L, "--cg-green-tint"), "LaneYellow": (L, "--cg-yellow"),
-    "OnYellow": (L, "--cg-on-yellow"), "Asphalt": (L, "--cg-ink"), "RoadGray": (L, "--cg-ink-2"),
+    "Brand": (L, "--cg-brand"), "BrandTint": (L, "--cg-brand-tint"), "Accent": (L, "--cg-accent"), "Purple": (L, "--cg-purple"), "Aqua": (L, "--cg-aqua"),
+    "OnAccent": (L, "--cg-on-accent"), "Asphalt": (L, "--cg-ink"), "RoadGray": (L, "--cg-ink-2"),
     "Line": (L, "--cg-line"), "Paper": (L, "--cg-paper"), "Surface": (L, "--cg-surface"),
-    "StopRed": (L, "--cg-red"), "Slate": (L, "--cg-slate"), "CommuteBlue": (L, "--cg-purpose-commute"),
+    "StopRed": (L, "--cg-red"), "Slate": (L, "--cg-slate"), "CommuteBlue": (L, "--cg-blue"),
     "DBg": (D, "--cg-paper"), "DSurface": (D, "--cg-surface"), "DText": (D, "--cg-ink"),
-    "DSub": (D, "--cg-ink-2"), "DPrimary": (D, "--cg-green"), "DYellow": (D, "--cg-yellow"), "DLine": (D, "--cg-line"),
+    "DSub": (D, "--cg-ink-2"), "DPrimary": (D, "--cg-brand"), "DAccent": (D, "--cg-accent"), "DLine": (D, "--cg-line"),
     "Road": (L, "--cg-road"), "Road2": (L, "--cg-road-2"), "DrumGap": (L, "--cg-drum-gap"),
     "PlateCorp": (L, "--cg-plate-corp"), "CommuteDeep": (L, "--cg-commute-deep"),
 }

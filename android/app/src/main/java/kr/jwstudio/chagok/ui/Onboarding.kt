@@ -100,7 +100,7 @@ fun StartFlow(vm: AppViewModel) {
     var step by rememberSaveable { mutableStateOf(StartStep.WELCOME) }
     BackHandler(enabled = step != StartStep.WELCOME) { step = StartStep.WELCOME }
     when (step) {
-        StartStep.WELCOME -> WelcomeScreen(vm, onJoin = { step = StartStep.JOIN }, onLogin = { step = StartStep.LOGIN }, onLocal = { step = StartStep.LOCAL })
+        StartStep.WELCOME -> WelcomeHero(vm, onJoin = { step = StartStep.JOIN }, onLogin = { step = StartStep.LOGIN }, onLocal = { step = StartStep.LOCAL })
         StartStep.JOIN -> AuthScreen(vm, join = true, onBack = { step = StartStep.WELCOME })
         StartStep.LOGIN -> AuthScreen(vm, join = false, onBack = { step = StartStep.WELCOME })
         StartStep.LOCAL -> LocalSetupScreen(vm, onBack = { step = StartStep.WELCOME })

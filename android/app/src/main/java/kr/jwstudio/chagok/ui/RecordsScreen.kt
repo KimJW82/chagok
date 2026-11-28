@@ -123,7 +123,7 @@ fun RecordsScreen(vm: AppViewModel) {
                     item {
                         FilterChip(filter == RecFilter.UNSET, { filter = RecFilter.UNSET }, label = { Text("미선택 $unsetN") },
                             shape = CircleShape,
-                            colors = FilterChipDefaults.filterChipColors(selectedContainerColor = c.yellow, selectedLabelColor = Palette.OnYellow),
+                            colors = FilterChipDefaults.filterChipColors(selectedContainerColor = c.yellow, selectedLabelColor = Palette.OnAccent),
                             border = FilterChipDefaults.filterChipBorder(true, filter == RecFilter.UNSET,
                                 borderColor = if (unsetN > 0) c.yellow else MaterialTheme.colorScheme.outline),
                             modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp))
@@ -248,7 +248,7 @@ private fun TripRow(vm: AppViewModel, t: TripEntity, plate: String?, showSync: B
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.Center) {
                 when {
                     recording -> Box(Modifier.clip(CircleShape).background(c.yellow).padding(horizontal = 10.dp, vertical = 3.dp)) {
-                        Text("기록 중", style = MaterialTheme.typography.labelSmall, color = Palette.OnYellow)
+                        Text("기록 중", style = MaterialTheme.typography.labelSmall, color = Palette.OnAccent)
                     }
                     t.purposeEnum == Purpose.UNSET -> PickPurposeButton(vm, t)
                     else -> Box(Modifier.heightIn(min = 24.dp), contentAlignment = Alignment.CenterStart) { PurposeTag(t.purposeEnum) }
@@ -290,8 +290,8 @@ private fun PickPurposeButton(vm: AppViewModel, t: TripEntity) {
                 Modifier.clip(CircleShape).background(LocalChagok.current.yellow).padding(start = 12.dp, end = 8.dp, top = 5.dp, bottom = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("목적 선택", style = MaterialTheme.typography.labelMedium, color = Palette.OnYellow)
-                Icon(Icons.Rounded.ArrowDropDown, null, tint = Palette.OnYellow, modifier = Modifier.size(18.dp))
+                Text("목적 선택", style = MaterialTheme.typography.labelMedium, color = Palette.OnAccent)
+                Icon(Icons.Rounded.ArrowDropDown, null, tint = Palette.OnAccent, modifier = Modifier.size(18.dp))
             }
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = RoundedCornerShape(16.dp)) {

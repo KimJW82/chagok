@@ -315,12 +315,12 @@ private fun DriveIdle(
                             .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Rounded.EditNote, null, tint = Palette.OnYellow)
+                        Icon(Icons.Rounded.EditNote, null, tint = Palette.OnAccent)
                         Spacer(Modifier.width(12.dp))
                         Text("목적을 안 고른 운행 ${unset}건", style = MaterialTheme.typography.titleMedium.merge(Tnum),
-                            color = Palette.OnYellow, modifier = Modifier.weight(1f))
-                        Text("고르기", style = MaterialTheme.typography.labelLarge, color = Palette.OnYellow)
-                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Palette.OnYellow)
+                            color = Palette.OnAccent, modifier = Modifier.weight(1f))
+                        Text("고르기", style = MaterialTheme.typography.labelLarge, color = Palette.OnAccent)
+                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Palette.OnAccent)
                     }
                 }
                 if (last != null) {
@@ -375,11 +375,11 @@ private fun DriveMode(vm: AppViewModel, t: TripEntity, vehicle: VehicleEntity?, 
             Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (vehicle != null) LicensePlate(vehicle.plate, vehicle.ownership == "corporate", Modifier.shared(scopes, "plate", element = true))
                 Spacer(Modifier.weight(1f))
-                val pill by animateColorAsState(if (paused) Palette.Road2 else Palette.LaneYellow, label = "pill")
+                val pill by animateColorAsState(if (paused) Palette.Road2 else Palette.Accent, label = "pill")
                 Box(Modifier.clip(CircleShape).background(pill).padding(horizontal = 14.dp, vertical = 8.dp)) {
                     Text(
                         if (paused) "일시정지" else "기록 중",
-                        style = MaterialTheme.typography.labelLarge, color = if (paused) Color.White else Palette.OnYellow, maxLines = 1,
+                        style = MaterialTheme.typography.labelLarge, color = if (paused) Color.White else Palette.OnAccent, maxLines = 1,
                     )
                 }
             }
@@ -398,7 +398,7 @@ private fun DriveMode(vm: AppViewModel, t: TripEntity, vehicle: VehicleEntity?, 
                 DriveStat(gpsLabel(paused, fix, now), "GPS")
             }
             AnimatedVisibility(paused, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-                Text("일시정지 — 위치를 모으지 않습니다", style = MaterialTheme.typography.titleMedium, color = Palette.DYellow,
+                Text("일시정지 — 위치를 모으지 않습니다", style = MaterialTheme.typography.titleMedium, color = Palette.DAccent,
                     textAlign = TextAlign.Center, modifier = Modifier.padding(top = 20.dp))
             }
             Spacer(Modifier.weight(1f))
@@ -416,7 +416,7 @@ private fun DriveMode(vm: AppViewModel, t: TripEntity, vehicle: VehicleEntity?, 
             val stopBtn: @Composable (Modifier) -> Unit = { m ->
                 MorphButton(
                     "운행 종료", { vm.repo.stopTrip() }, m.shared(scopes, "primary"),
-                    container = Palette.LaneYellow, content = Palette.OnYellow, icon = Icons.Rounded.Stop, rest = 20.dp,
+                    container = Palette.Accent, content = Palette.OnAccent, icon = Icons.Rounded.Stop, rest = 20.dp,
                     haptic = HapticFeedbackType.Confirm,
                 )
             }

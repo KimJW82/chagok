@@ -159,8 +159,8 @@ fun OdometerDrum(
             DrumCell(
                 digit = digits[i], direction = direction, animate = animate,
                 width = cellW, height = cellHeight, radius = radius,
-                face = if (decimal) Palette.LaneYellow else Palette.Asphalt,
-                ink = if (decimal) Palette.OnYellow else Color.White,
+                face = if (decimal) Palette.Accent else Palette.Asphalt,
+                ink = if (decimal) Palette.OnAccent else Color.White,
                 faded = !decimal && i < firstSignificant,
             )
         }
@@ -278,10 +278,7 @@ fun SignPanel(
     contentPadding: PaddingValues = PaddingValues(horizontal = 18.dp, vertical = 16.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val outer = RoundedCornerShape(16.dp)
-    val inner = RoundedCornerShape(11.dp)
-    val bg = if (filled) Palette.SignGreen else MaterialTheme.colorScheme.primaryContainer
-    val line = if (filled) Color.White else MaterialTheme.colorScheme.primary
+    val outer = RoundedCornerShape(24.dp)
     val src = remember { MutableInteractionSource() }
     val pressed by src.collectIsPressedAsState()
     val still = reduceMotion()
@@ -290,10 +287,9 @@ fun SignPanel(
         modifier
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(outer)
-            .background(bg)
+            .then(if (filled) Modifier.background(Palette.BrandBrush) else Modifier.background(MaterialTheme.colorScheme.primaryContainer))
+            .then(if (filled) Modifier.border(BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)), outer) else Modifier)
             .then(if (onClick != null) Modifier.clickable(interactionSource = src, indication = androidx.compose.material3.ripple(), role = Role.Button, onClick = onClick) else Modifier)
-            .padding(5.dp)
-            .border(BorderStroke(2.dp, line), inner)
             .padding(contentPadding),
     ) {
         Column(content = content)
@@ -326,7 +322,7 @@ fun LaneMarkings(moving: Boolean, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val dash = 34.dp.toPx(); val space = 26.dp.toPx(); val period = dash + space
         val w = 4.dp.toPx(); val inset = 10.dp.toPx()
-        val c = Palette.LaneYellow.copy(alpha = 0.85f)
+        val c = Palette.Accent.copy(alpha = 0.85f)
         var y = -period + phase * period
         while (y < size.height) {
             for (x in floatArrayOf(inset, size.width - inset)) {
@@ -351,6 +347,7 @@ fun MorphButton(
     container: Color = MaterialTheme.colorScheme.primary, content: Color = MaterialTheme.colorScheme.onPrimary,
     enabled: Boolean = true, icon: ImageVector? = null, rest: Dp = 32.dp, outlined: Boolean = false,
     height: Dp = 64.dp, haptic: HapticFeedbackType? = null,
+    gradient: Boolean = container == MaterialTheme.colorScheme.primary && !LocalChagok.current.dark,
 ) {
     val src = remember { MutableInteractionSource() }
     val pressed by src.collectIsPressedAsState()
@@ -375,8 +372,10 @@ fun MorphButton(
         )
     } else {
         androidx.compose.material3.Button(
-            onClick = click, enabled = enabled, interactionSource = src, modifier = mod, shape = shape,
-            colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content),
+            onClick = click, enabled = enabled, interactionSource = src,
+            modifier = if (gradient && enabled) mod.clip(shape).background(Palette.BrandBrush) else mod, shape = shape,
+            colors = if (gradient && enabled) ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = content)
+                     else ButtonDefaults.buttonColors(containerColor = container, contentColor = content),
             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), content = inner,
         )
     }
@@ -394,8 +393,8 @@ fun Wordmark(modifier: Modifier = Modifier, large: Boolean = false) {
     val gap = if (large) 6.dp else 3.dp
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-            Box(Modifier.width(if (large) 44.dp else 22.dp).size(height = bar, width = if (large) 44.dp else 22.dp).clip(RoundedCornerShape(bar / 3)).background(MaterialTheme.colorScheme.primary))
-            Box(Modifier.size(height = bar, width = if (large) 33.dp else 17.dp).clip(RoundedCornerShape(bar / 3)).background(MaterialTheme.colorScheme.primary))
+            Box(Modifier.width(if (large) 44.dp else 22.dp).size(height = bar, width = if (large) 44.dp else 22.dp).clip(RoundedCornerShape(bar / 3)).background(Palette.BrandBrush))
+            Box(Modifier.size(height = bar, width = if (large) 33.dp else 17.dp).clip(RoundedCornerShape(bar / 3)).background(Palette.BrandBrush))
             Box(Modifier.size(height = bar, width = if (large) 20.dp else 10.dp).clip(RoundedCornerShape(bar / 3)).background(c.yellow))
         }
         Spacer(Modifier.width(if (large) 16.dp else 10.dp))

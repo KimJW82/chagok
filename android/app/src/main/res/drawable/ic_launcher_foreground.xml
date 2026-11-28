@@ -5,5 +5,5 @@
     <!-- 쌓인 기록 3줄 + 차선 노랑 한 줄 -->
     <path android:fillColor="#FFFFFF" android:pathData="M34,36h40a4,4 0 0 1 4,4v2a4,4 0 0 1 -4,4h-40a4,4 0 0 1 -4,-4v-2a4,4 0 0 1 4,-4z"/>
     <path android:fillColor="#FFFFFF" android:pathData="M34,50h32a4,4 0 0 1 4,4v2a4,4 0 0 1 -4,4h-32a4,4 0 0 1 -4,-4v-2a4,4 0 0 1 4,-4z"/>
-    <path android:fillColor="#F5B700" android:pathData="M34,64h20a4,4 0 0 1 4,4v2a4,4 0 0 1 -4,4h-20a4,4 0 0 1 -4,-4v-2a4,4 0 0 1 4,-4z"/>
+    <path android:fillColor="#F751D7" android:pathData="M34,64h20a4,4 0 0 1 4,4v2a4,4 0 0 1 -4,4h-20a4,4 0 0 1 -4,-4v-2a4,4 0 0 1 4,-4z"/>
 </vector>

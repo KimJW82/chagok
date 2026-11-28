@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kr.jwstudio.chagok.data.Graph
@@ -30,6 +31,14 @@ class ChagokApp : Application() {
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splash = installSplashScreen()
+        // 스플래시 퇴장: 마크가 살짝 커지며 위로 빠지고, 배경은 첫 화면(밤 도로)으로 녹아든다
+        splash.setOnExitAnimationListener { v ->
+            val icon = v.iconView
+            icon.animate().scaleX(0.6f).scaleY(0.6f).alpha(0f)
+                .setDuration(220).setInterpolator(android.view.animation.PathInterpolator(0.4f, 0f, 1f, 1f)).start()
+            v.view.animate().alpha(0f).setStartDelay(80).setDuration(260).withEndAction { v.remove() }.start()
+        }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent { ChagokTheme { AppRoot() } }

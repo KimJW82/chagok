@@ -311,7 +311,7 @@ class TrackingService : LifecycleService() {
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .setColor(ContextCompat.getColor(this, R.color.sign_green))
+            .setColor(ContextCompat.getColor(this, R.color.brand))
             .setContentIntent(open)
             .apply {
                 if (t != null) {
@@ -326,7 +326,7 @@ class TrackingService : LifecycleService() {
                         setStyle(
                             NotificationCompat.ProgressStyle()
                                 .addProgressSegment(NotificationCompat.ProgressStyle.Segment(max.toInt())
-                                    .setColor(ContextCompat.getColor(this@TrackingService, R.color.sign_green)))
+                                    .setColor(ContextCompat.getColor(this@TrackingService, R.color.brand)))
                                 .setProgress(acc.totalM.coerceAtMost(max).toInt())
                                 .setStyledByProgress(true)
                                 .setProgressTrackerIcon(IconCompat.createWithResource(this@TrackingService, R.drawable.ic_stat_tracking))

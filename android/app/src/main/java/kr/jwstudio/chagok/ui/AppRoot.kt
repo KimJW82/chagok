@@ -132,7 +132,7 @@ private fun MainArea(vm: AppViewModel, driveMode: Boolean) {
                         selected = vm.tab == Tab.RECORDS, onClick = { vm.tab = Tab.RECORDS },
                         icon = {
                             BadgedBox(badge = {
-                                if (unsetCount > 0) Badge(containerColor = LocalChagok.current.yellow, contentColor = Palette.OnYellow) {
+                                if (unsetCount > 0) Badge(containerColor = LocalChagok.current.yellow, contentColor = Palette.OnAccent) {
                                     Text(unsetCount.toString(), style = MaterialTheme.typography.labelSmall.merge(Tnum))
                                 }
                             }) { Icon(Icons.AutoMirrored.Rounded.ListAlt, null) }
