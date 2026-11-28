@@ -1,0 +1,104 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>A1 계기판</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;position:relative;font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased;background:#EEECE7;color:#1F1E1B}
+.num{font-variant-numeric:tabular-nums}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:15px;font-weight:600;position:relative;z-index:2}
+.wrap{padding:6px 20px 0;position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px}
+.h1{font-size:24px;font-weight:700;letter-spacing:-.7px}
+.plate{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#77736B;margin-top:4px}
+.plate b{font-weight:700;color:#1F1E1B;background:#fff;border-radius:6px;padding:2px 7px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.icon{width:42px;height:42px;border-radius:50%;background:#F6F5F1;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.06),0 6px 14px rgba(0,0,0,.06);display:grid;place-items:center;color:#55524C;font-size:18px}
+.card{background:#F7F6F2;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(40,35,25,.07);padding:18px;position:relative;overflow:hidden}
+.k{font-size:12.5px;color:#8A867D;letter-spacing:.3px}
+.big{font-size:46px;font-weight:700;letter-spacing:-1.8px;line-height:1.05;display:flex;align-items:baseline}
+.big small{font-size:18px;font-weight:600;color:#8A867D;letter-spacing:0;margin-left:4px}
+.sec{display:flex;justify-content:space-between;margin:20px 2px 6px;font-size:18px;font-weight:600;letter-spacing:-.4px}.sec span{font-size:13px;color:#8A867D;font-weight:500}
+.trip{display:flex;align-items:center;padding:12px 2px;border-bottom:1px solid #E2DFD8;font-size:15px;position:relative;background:#EEECE7}
+.trip .t{width:52px;color:#8A867D;font-size:13px}.trip .r{flex:1}.trip .r i{font-style:normal;color:#B3AFA6;margin:0 4px}
+.tag{font-size:11.5px;padding:3px 8px;border-radius:99px;background:#E7E4DD;color:#55524C;margin-left:8px;display:inline-block}.tag.u{background:#FBE3D6;color:#B4471A}
+.km{font-weight:700;width:58px;text-align:right}
+.cta{position:absolute;left:20px;right:20px;bottom:96px;height:60px;border-radius:30px;background:#1F1E1B;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px rgba(0,0,0,.22);z-index:5}
+.cta .p{width:10px;height:10px;border-radius:50%;background:#E8692E}
+.nav{position:absolute;left:20px;right:20px;bottom:22px;height:60px;border-radius:30px;background:#F7F6F2;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(40,35,25,.10);display:flex;justify-content:space-around;align-items:center;font-size:12px;color:#8A867D;z-index:5}
+.nav .on{background:#1F1E1B;color:#fff;border-radius:22px;padding:10px 18px;font-weight:600}
+.odo{display:inline-flex;overflow:hidden;height:1.05em}.odo .c{display:inline-block;height:1.05em;overflow:hidden;position:relative;width:.6em;text-align:center}
+.odo .c span{display:block;height:1.05em;line-height:1.05em}.odo .dot{width:.28em;text-align:center}
+.finger{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(31,30,27,.18);border:2px solid rgba(255,255,255,.8);z-index:60;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+
+.hero{height:212px}
+.dial{position:absolute;right:-10px;top:14px;width:190px;height:190px}
+.needle{transform-origin:95px 95px}
+.rec{position:absolute;left:20px;right:20px;bottom:96px;height:60px;border-radius:30px;background:#1F1E1B;z-index:6;opacity:0;color:#fff;overflow:hidden}
+.rec .in{position:absolute;inset:0;padding:64px 24px 0;opacity:0}
+.rec .lbl{display:flex;align-items:center;gap:8px;font-size:14px;color:#C9C4BA}
+.rec .pulse{width:10px;height:10px;border-radius:50%;background:#E8692E;position:relative}
+.rec .pulse:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #E8692E;opacity:var(--o,0);transform:scale(var(--s,1))}
+.rec .km{width:auto;text-align:left;font-size:88px;font-weight:700;letter-spacing:-4px;margin-top:18px;color:#fff}
+.rec .km small{font-size:24px;color:#8A867D;letter-spacing:0;margin-left:6px}
+.rec .meta{display:flex;gap:26px;margin-top:22px;font-size:13px;color:#8A867D}.rec .meta b{display:block;color:#fff;font-size:20px;margin-top:4px}
+.rec svg{position:absolute;left:20px;top:360px}
+.rec .stop{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 30px rgba(232,105,46,.45);position:absolute;left:24px;right:24px;bottom:110px;height:60px;border-radius:30px;background:#E8692E;color:#1F1E1B;font-weight:700;font-size:18px;display:grid;place-items:center}
+</style></head><body><div class="sb num"><span>9:41</span><span>●●● ▮</span></div>
+<div class="wrap"><div class="top" id="top"><div><div class="h1">11월 운행</div><div class="plate"><b class="num">12가 3456</b>쏘렌토 · 법인</div></div><div class="icon">⌕</div></div>
+<div class="card hero" id="hero"><div class="k">이번 달 주행</div><div class="big num" style="margin-top:6px"><span class="odo" id="odo"></span><small>km</small></div>
+<div class="k" id="cmp" style="margin-top:8px">23건 · 지난달보다 <b style="color:#E8692E">+38km</b></div>
+<div style="position:absolute;left:18px;bottom:18px"><div class="k">업무비율</div><div style="font-size:30px;font-weight:700;letter-spacing:-1px" class="num"><span id="pct">0</span>%</div></div>
+<svg class="dial" viewBox="0 0 190 190" id="dial"></svg></div>
+<div class="sec" id="sec">오늘<span>전체 보기</span></div><div id="list"><div class="trip" ><span class="t num">09:12</span><span class="r">풍덕천동<i>→</i>역삼동<span class="tag ">업무</span></span><span class="km num">12.4</span></div><div class="trip" ><span class="t num">13:40</span><span class="r">역삼동<i>→</i>판교동<span class="tag ">업무</span></span><span class="km num">18.9</span></div><div class="trip" id="u"><span class="t num">18:05</span><span class="r">판교동<i>→</i>풍덕천동<span class="tag u">미선택</span></span><span class="km num">9.7</span></div></div></div>
+<div class="cta" id="cta"><span class="p"></span>운행 시작</div>
+<div class="rec" id="rec"><div class="in" id="recin"><div class="lbl"><span class="pulse" id="pulse"></span>기록 중 · 풍덕천동에서 출발</div>
+<div class="km num"><span class="odo" id="odo2"></span><small>km</small></div>
+<div class="meta"><div>경과<b class="num" id="el">00:00</b></div><div>속도<b class="num" id="spd">0</b></div><div>GPS<b>양호</b></div></div>
+<svg width="350" height="200" viewBox="0 0 350 160"><defs><filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M10 130 C 60 130, 70 40, 130 55 S 210 140, 250 90 S 320 20, 340 24" fill="none" stroke="#3A3833" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><path id="trail" filter="url(#glow)" d="M10 130 C 60 130, 70 40, 130 55 S 210 140, 250 90 S 320 20, 340 24" fill="none" stroke="#E8692E" stroke-width="4" stroke-linecap="round"/><circle id="head" r="7" fill="#E8692E" stroke="#1F1E1B" stroke-width="3"/></svg>
+<div class="stop">운행 종료</div></div></div>
+<div class="nav" id="nav"><span class="on">운행</span><span>기록</span><span>리포트</span><span>설정</span></div><div class="finger"></div><div class="grain"></div><script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const ex=x=>{x=clamp(x);return x>=1?1:1-Math.pow(2,-10*x)};
+const sp=(x,k=7,w=11)=>{x=clamp(x);return x>=1?1:1-Math.exp(-k*x)*Math.cos(w*x)};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function rise(el,p,dy=14){el.style.opacity=clamp(p*1.4);el.style.transform=`translateY(${(1-p)*dy}px)`}
+// 기계식 숫자: 값 v, 형식 '000.0'
+function odoBuild(el,fmt){el.innerHTML='';el._cells=[];for(const ch of fmt){if(ch=='.'||ch==','){const d=document.createElement('span');d.className='dot';d.textContent=ch;el.appendChild(d);continue}
+ const c=document.createElement('span');c.className='c';const s=document.createElement('div');s.innerHTML=[0,1,2,3,4,5,6,7,8,9,0].map(n=>`<span>${n}</span>`).join('');c.appendChild(s);el.appendChild(c);el._cells.push(s)}
+ el._dec=(fmt.split('.')[1]||'').length}
+function odoSet(el,v){const n=el._cells.length;const base=v*Math.pow(10,el._dec);for(let i=0;i<n;i++){const p=Math.pow(10,n-1-i);const q=base/p;let d=Math.floor(q)%10;let f=0;
+ if(i==n-1){f=q-Math.floor(q)}else{const lower=(base%p)/p;f=clamp((lower-0.9)*10)}
+ const lead=(Math.floor(q)==0&&i<n-1-el._dec);el._cells[i].style.transform=`translateY(${-(d+f)*1.05}em)`;el._cells[i].parentNode.style.opacity=lead?.28:1}}
+function finger(x,y,show,press){const f=$('.finger');f.style.left=x+'px';f.style.top=y+'px';f.style.opacity=show;f.style.transform=`translate(-50%,-50%) scale(${1-.25*press})`}
+let T0=null;window.CAPTURE=false;
+function loop(ts){if(window.CAPTURE)return;if(T0===null)T0=ts;let t=((ts-T0)/1000)%DUR;render(t);requestAnimationFrame(loop)}
+window.addEventListener('load',()=>{init();requestAnimationFrame(loop)});
+
+const DUR=9;let TL;
+function init(){odoBuild($('#odo'),'000.0');odoBuild($('#odo2'),'00.0');
+ let s='';for(let i=0;i<=40;i++){const a=Math.PI*(0.75+1.5*i/40);const r1=80,r2=i%5==0?66:71;s+=`<line data-i="${i}" x1="${95+r1*Math.cos(a)}" y1="${95+r1*Math.sin(a)}" x2="${95+r2*Math.cos(a)}" y2="${95+r2*Math.sin(a)}" stroke="#D6D2C9" stroke-width="${i%5==0?3:2}" stroke-linecap="round"/>`}
+ s+=`<g class="needle" id="needle"><line x1="95" y1="95" x2="95" y2="30" stroke="#1F1E1B" stroke-width="3" stroke-linecap="round"/><circle cx="95" cy="95" r="7" fill="#1F1E1B"/><circle cx="95" cy="95" r="2.5" fill="#E8692E"/></g>`;$('#dial').innerHTML=s;
+ TL=$('#trail').getTotalLength();$('#trail').style.strokeDasharray=TL}
+function render(t){
+ // 등장: 카드(리드) → 숫자 굴림 → 바늘(같은 순간) → 목록(지원, 짧게)
+ rise($('#top'),eo(seg(t,0,.5)),8);
+ const h=ex(seg(t,.08,.7));$('#hero').style.opacity=clamp(h*1.5);$('#hero').style.transform=`translateY(${(1-h)*26}px) scale(${.97+.03*h})`;
+ const v=412.6*eo(seg(t,.25,1.6));odoSet($('#odo'),v);
+ const g=sp(seg(t,.35,1.4),5,9);const ang=-135+270*0.92*g;$('#needle').style.transform=`rotate(${ang}deg)`;
+ const lit=Math.round(40*0.92*clamp(g));$$('#dial line[data-i]').forEach(l=>l.setAttribute('stroke',+l.dataset.i<=lit?'#E8692E':'#D6D2C9'));
+ $('#pct').textContent=Math.round(92*clamp(g));
+ rise($('#cmp'),eo(seg(t,1.2,.5)),6);
+ rise($('#sec'),eo(seg(t,.45,.5)),10);$$('#list .trip').forEach((r,i)=>rise(r,eo(seg(t,.5+[0,.06,.1][i],.5)),10));
+ rise($('#cta'),eo(seg(t,.55,.6)),20);rise($('#nav'),eo(seg(t,.55,.6)),20);
+ // 미선택 태그 숨쉬기
+ $('#u .tag').style.boxShadow=`0 0 0 ${3+3*Math.sin(t*4)}px rgba(232,105,46,${.12+.08*Math.sin(t*4)})`;
+ // 손가락 탭 → 버튼이 화면으로 펼쳐짐
+ const fp=seg(t,3.2,.3),fpress=seg(t,3.5,.12)-seg(t,3.62,.15);finger(195,723,fp*(1-seg(t,3.8,.2)),clamp(fpress));
+ $('#cta').style.transform=`scale(${1-.03*clamp(fpress)})`;
+ const m=ex(seg(t,3.65,.75));const rec=$('#rec');rec.style.opacity=t>3.65?1:0;
+ const top=748-60-(748-60-0)*m; // 버튼 위치 → 전체
+ rec.style.left=20*(1-m)+'px';rec.style.right=20*(1-m)+'px';rec.style.bottom=96*(1-m)+'px';rec.style.height=(60+(844-60)*m)+'px';rec.style.borderRadius=(30*(1-m)+0*m)+'px';
+ const ri=eo(seg(t,4.15,.5));$('#recin').style.opacity=ri;$('#recin').style.transform=`translateY(${(1-ri)*20}px)`;
+ const rt=Math.max(0,t-4.2);odoSet($('#odo2'),rt*0.22);$('#el').textContent='00:'+String(Math.floor(rt*7)).padStart(2,'0');$('#spd').textContent=Math.round(clamp(rt/1.5)*42+Math.sin(rt*3)*3);
+ const tp=clamp(rt/4.5);$('#trail').style.strokeDashoffset=TL*(1-tp);const hp=$('#trail').getPointAtLength(TL*Math.max(tp,.001));$('#head').setAttribute('cx',hp.x);$('#head').setAttribute('cy',hp.y);
+ const pp=(t*1.2)%1;$('#pulse').style.setProperty('--s',1+pp*1.6);$('#pulse').style.setProperty('--o',1-pp);
+}
+</script></body></html>

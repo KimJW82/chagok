@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="paper">#FBFAFE</color>
-    <color name="brand">#5937FF</color>
-    <color name="purple">#8738FF</color>
-    <color name="pink">#F751D7</color>
-    <color name="accent">#F751D7</color>
-    <color name="road">#1E1737</color>
+    <!-- design/tokens.css 와 같은 값 -->
+    <color name="paper">#EEECE7</color>
+    <color name="night">#171614</color>
+    <color name="ink">#1F1E1B</color>
+    <!-- 알림 강조색(TrackingService 가 R.color.brand 를 씀) -->
+    <color name="brand">#E8692E</color>
+    <color name="accent">#E8692E</color>
 </resources>

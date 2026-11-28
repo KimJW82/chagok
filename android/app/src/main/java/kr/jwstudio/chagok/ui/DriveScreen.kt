@@ -6,24 +6,21 @@ import android.content.pm.PackageManager
 import android.location.LocationManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.AnimatedVisibilityScope
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionLayout
-import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,40 +31,32 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.BusinessCenter
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Commute
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.ShoppingBag
-import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -79,40 +68,59 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.PathMeasure
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import kr.jwstudio.chagok.data.Graph
 import kr.jwstudio.chagok.data.Purpose
-import kr.jwstudio.chagok.data.Repository
 import kr.jwstudio.chagok.data.TripEntity
 import kr.jwstudio.chagok.data.VehicleEntity
+import kr.jwstudio.chagok.geo.Polyline as PolyCodec
 import kr.jwstudio.chagok.tracking.TrackingService
 import java.time.LocalDate
 import java.time.YearMonth
+import kotlin.math.roundToInt
 
 fun hasLocationPermission(ctx: Context) =
     ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
@@ -130,34 +138,19 @@ fun locationEnabled(ctx: Context): Boolean {
 @Composable
 private fun rememberNow(active: Boolean): Long {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(active) {
-        while (active) { now = System.currentTimeMillis(); delay(1_000) }
-    }
+    LaunchedEffect(active) { while (active) { now = System.currentTimeMillis(); delay(1_000) } }
     return now
 }
 
-/** 미터 → km (0.1 km 단위 내림, 계기판처럼) */
-private fun kmFloor(m: Long): Double = Math.floorDiv(m, 100L) / 10.0
+private fun kmOf(m: Long): Double = Math.floorDiv(m, 100L) / 10.0
 
-/** 공유 요소 전환에 필요한 두 범위. 모션 제거면 null → 그냥 바뀜 */
-@OptIn(ExperimentalSharedTransitionApi::class)
-private class SharedScopes(val st: SharedTransitionScope?, val av: AnimatedVisibilityScope?)
-
-@OptIn(ExperimentalSharedTransitionApi::class)
+/** 저장된 경로(없으면 null) */
 @Composable
-private fun Modifier.shared(s: SharedScopes, key: String, element: Boolean = false): Modifier {
-    val st = s.st ?: return this
-    val av = s.av ?: return this
-    return with(st) {
-        if (element) this@shared.sharedElement(rememberSharedContentState(key), av)
-        else this@shared.sharedBounds(
-            rememberSharedContentState(key), av,
-            resizeMode = SharedTransitionScope.ResizeMode.ScaleToBounds(),
-        )
-    }
+fun rememberRoutePoints(t: TripEntity?): List<Pair<Double, Double>>? {
+    val r = t?.route
+    return remember(r) { r?.let { runCatching { PolyCodec.decode(it) }.getOrNull()?.takeIf { p -> p.size >= 2 } } }
 }
 
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun DriveScreen(vm: AppViewModel) {
     val ctx = LocalContext.current
@@ -180,14 +173,34 @@ fun DriveScreen(vm: AppViewModel) {
         permOk = hasLocationPermission(ctx); fineOk = hasFineLocation(ctx)
     }
 
-    val recording = trip != null
-    // 종료 직후 사라지는 주행 모드 화면이 빈 값으로 깜빡이지 않도록 마지막 운행을 잡아 둔다
-    val lastTrip = remember { mutableStateOf<TripEntity?>(null) }
-    if (trip != null) lastTrip.value = trip
     val vehicle = vehicles.firstOrNull { it.id == (trip?.vehicleId ?: session.selectedVehicleId) } ?: vehicles.firstOrNull()
     var pickVehicle by remember { mutableStateOf(false) }
     val still = reduceMotion()
     val buzz = rememberHaptic()
+
+    // ---- '준비됐어요' (혼자 쓰기 설정 직후 첫 진입 1회) ----
+    var ready by remember {
+        mutableStateOf(IntroGate.justSetUp && !still).also { if (it.value) { IntroGate.justSetUp = false; IntroGate.open.value = false } }
+    }
+    val firstArrival = remember { ready }
+
+    // ---- 기록 화면 펼침: 시작 버튼 자리에서 화면 전체로 ----
+    var ctaRect by remember { mutableStateOf<Rect?>(null) }
+    val expand = remember { Animatable(if (trip != null) 1f else 0f) }
+    val lastTrip = remember { mutableStateOf<TripEntity?>(null) }
+    if (trip != null) lastTrip.value = trip
+    val recording = trip != null
+    LaunchedEffect(recording) {
+        if (recording) {
+            if (still) expand.snapTo(1f)
+            else {
+                // 기록 화면을 처음 그리는 비용이 펼침 첫 프레임을 잡아먹지 않게 두 프레임 뒤에 시작
+                androidx.compose.runtime.withFrameMillis { }; androidx.compose.runtime.withFrameMillis { }
+                expand.animateTo(1f, tween(620, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
+            }
+        }
+        else { if (still) expand.snapTo(0f) else expand.animateTo(0f, tween(420, easing = BrandEase)) }
+    }
 
     val onStart: () -> Unit = {
         val v = vehicle
@@ -198,256 +211,424 @@ fun DriveScreen(vm: AppViewModel) {
         }
     }
 
-    SharedTransitionLayout(Modifier.fillMaxSize()) {
-        AnimatedContent(
-            targetState = recording,
-            transitionSpec = {
-                if (still) EnterTransition.None togetherWith ExitTransition.None
-                else fadeIn(tween(240)) togetherWith fadeOut(tween(160))
+    Box(Modifier.fillMaxSize()) {
+        DriveIdle(
+            vm, vehicle, trips ?: emptyList(), unsynced, firstArrival,
+            canPick = vehicles.size + (if (session.isLocal) 1 else 0) > 1,
+            onPick = { pickVehicle = true }, onStart = onStart, onCta = { ctaRect = it },
+            attention = {
+                when {
+                    consent.active == null -> AttentionBox("위치정보 동의가 필요합니다", "동의를 철회해서 지금은 운행을 기록할 수 없습니다.", "동의하기") { vm.go(Route.Consent) }
+                    !permOk -> AttentionBox("위치 권한이 꺼져 있습니다", "운행 거리를 재려면 위치 권한이 필요합니다.", "권한 허용") { permLauncher.launch(locationPermissions()) }
+                    !fineOk -> AttentionBox("정확한 위치가 꺼져 있습니다", "대략적인 위치로는 거리가 크게 틀릴 수 있습니다.", "켜기") { permLauncher.launch(locationPermissions()) }
+                }
+                if (permOk && !gpsOn) AttentionBox("휴대폰 위치(GPS)가 꺼져 있습니다", "빠른 설정에서 위치를 켜 주세요.", "점검") { vm.go(Route.Health) }
             },
-            label = "driveMode",
-        ) { rec ->
-            val scopes = SharedScopes(if (still) null else this@SharedTransitionLayout, if (still) null else this@AnimatedContent)
-            val t = trip ?: lastTrip.value
-            if (rec && t != null) {
-                DriveMode(vm, t, vehicle, fix, scopes)
-            } else {
-                DriveIdle(
-                    vm, vehicle, trips ?: emptyList(), unsynced, scopes,
-                    canPick = vehicles.size + (if (session.isLocal) 1 else 0) > 1,
-                    onPick = { pickVehicle = true }, onStart = onStart,
-                    attention = {
-                        when {
-                            consent.active == null -> AttentionBox("위치정보 동의가 필요합니다", "동의를 철회해서 지금은 운행을 기록할 수 없습니다.",
-                                "동의하기") { vm.go(Route.Consent) }
-                            !permOk -> AttentionBox("위치 권한이 꺼져 있습니다", "운행 거리를 재려면 위치 권한이 필요합니다.",
-                                "권한 허용") { permLauncher.launch(locationPermissions()) }
-                            !fineOk -> AttentionBox("정확한 위치가 꺼져 있습니다", "대략적인 위치로는 거리가 크게 틀릴 수 있습니다.",
-                                "정확한 위치 켜기") { permLauncher.launch(locationPermissions()) }
-                        }
-                        if (permOk && !gpsOn) AttentionBox("휴대폰 위치(GPS)가 꺼져 있습니다", "빠른 설정에서 위치를 켜 주세요.", "앱 상태 점검") { vm.go(Route.Health) }
-                    },
-                )
-            }
+        )
+        val shownTrip = trip ?: lastTrip.value
+        if (shownTrip != null && (recording || expand.value > 0.001f)) {
+            RecordScreen(vm, shownTrip, vehicle, fix, expand = { expand.value }, from = ctaRect, live = recording)
         }
     }
 
+    if (ready) ReadyCurtain(line = session.userName.takeIf { it.isNotBlank() }?.let { "$it 님, 준비됐어요" } ?: "준비됐어요", onDone = { ready = false })
     if (pickVehicle) VehiclePickerSheet(vm, onDismiss = { pickVehicle = false })
 }
 
 // ---------------------------------------------------------------------
-// 대기: 방향표지 + 주행거리계 히어로
+// 운행 탭(대기) — 시안 A4
 // ---------------------------------------------------------------------
 
 @Composable
 private fun DriveIdle(
-    vm: AppViewModel, vehicle: VehicleEntity?, trips: List<TripEntity>, unsynced: Int, scopes: SharedScopes,
-    canPick: Boolean, onPick: () -> Unit, onStart: () -> Unit, attention: @Composable () -> Unit,
+    vm: AppViewModel, vehicle: VehicleEntity?, trips: List<TripEntity>, unsynced: Int, firstArrival: Boolean,
+    canPick: Boolean, onPick: () -> Unit, onStart: () -> Unit, onCta: (Rect) -> Unit, attention: @Composable () -> Unit,
 ) {
     val session by vm.session.collectAsStateWithLifecycle()
     val c = LocalChagok.current
-    val buzz = rememberHaptic()
     val today = LocalDate.now()
     val month = YearMonth.now()
     val mine = trips.filter { it.endedAt != null && (vehicle == null || it.vehicleId == vehicle.id) }
-    val todayN = mine.count { dayKey(it.startedAt) == today }
-    val monthM = mine.filter { YearMonth.from(dayKey(it.startedAt)) == month }.sumOf { it.distanceM }
-    val unset = trips.count { it.endedAt != null && it.purposeEnum == Purpose.UNSET }
+    val monthList = Stats.inMonth(mine, month)
+    val monthM = monthList.sumOf { it.distanceM }
+    val ratio = Stats.businessRatio(monthList)
+    val days = Stats.lastDays(mine, today)
+    val labels = rememberWeekLabels(days.map { it.first }, today)
+    val delta = Stats.monthToDateDelta(mine, today)
+    val todayList = mine.filter { dayKey(it.startedAt) == today }.sortedBy { it.startedAt }
     val last = mine.maxByOrNull { it.startedAt }
+    val noTrips = mine.isEmpty()
 
-    Column(Modifier.fillMaxSize()) {
+    // 등장 연출: 이 프로세스에서 처음 열 때만(자주 여는 화면은 두 번째부터 생략)
+    val play = remember { !IntroGate.drivePlayed }
+    val fromCurtain = remember { !IntroGate.open.value }
+    LaunchedEffect(Unit) { IntroGate.drivePlayed = true }
+    val t = rememberTimeline(play, 4800)
+    val still = reduceMotion()
+    val nav = WindowInsets.navigationBars
+
+    Box(Modifier.fillMaxSize()) {
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).statusBarsPadding().padding(horizontal = 20.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding()
+                .padding(start = 20.dp, end = 20.dp, top = 6.dp),
         ) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-                Wordmark(Modifier.weight(1f).semantics { heading() })
-                if (session.isServer && unsynced > 0) {
-                    Icon(Icons.Rounded.CloudOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("미전송 ${unsynced}건", style = MaterialTheme.typography.bodyMedium.merge(Tnum),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-
-            // ---- 방향표지: 차량 + 오늘·이번 달 (이정표처럼 이름 왼쪽, 거리 오른쪽) ----
-            SignPanel(Modifier.fillMaxWidth(), onClick = if (canPick) onPick else null) {
-                if (vehicle != null) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        LicensePlate(vehicle.plate, vehicle.ownership == "corporate", Modifier.shared(scopes, "plate", element = true))
-                        Spacer(Modifier.width(12.dp))
-                        Text(vehicle.model, style = MaterialTheme.typography.titleMedium, color = Color.White,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                        if (canPick) Icon(Icons.Rounded.ExpandMore, "차량 바꾸기", tint = Color.White)
-                    }
-                    Spacer(Modifier.height(14.dp))
-                    SignLine("오늘", todayN.toString(), "건")
-                    SignLine("이번 달", fmtKm(monthM), "km")
-                } else {
-                    Text(if (session.isServer) "배정된 차량이 없습니다" else "차량을 먼저 등록해 주세요",
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), color = Color.White)
-                    Spacer(Modifier.height(4.dp))
-                    Text(if (session.isServer) "관리자에게 차량 배정을 요청해 주세요." else "설정 > 차량에서 추가합니다.",
-                        style = MaterialTheme.typography.bodyMedium, color = Color.White)
-                    if (session.isLocal) TextButton(onClick = { vm.go(Route.Vehicles) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("차량 등록", color = Color.White, style = MaterialTheme.typography.labelLarge)
-                    }
-                }
-            }
-
-            // ---- 히어로: 차량 계기판 ----
-            if (vehicle != null) {
-                Spacer(Modifier.height(32.dp))
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    OdometerDrum(vehicle.odometerKm, Modifier.shared(scopes, "odo"), intDigits = 6, decimals = 1, cellHeight = 64.dp)
-                    Spacer(Modifier.height(10.dp))
-                    Text("계기판 누적 km", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-
-            Spacer(Modifier.height(28.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                attention()
-                if (unset > 0) {
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.yellow)
-                            .clickable(role = Role.Button) { buzz(HapticFeedbackType.SegmentTick); vm.showUnsetRecords() }
-                            .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Icons.Rounded.EditNote, null, tint = Palette.OnAccent)
-                        Spacer(Modifier.width(12.dp))
-                        Text("목적을 안 고른 운행 ${unset}건", style = MaterialTheme.typography.titleMedium.merge(Tnum),
-                            color = Palette.OnAccent, modifier = Modifier.weight(1f))
-                        Text("고르기", style = MaterialTheme.typography.labelLarge, color = Palette.OnAccent)
-                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Palette.OnAccent)
-                    }
-                }
-                if (last != null) {
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { vm.go(Route.Trip(last.id)) }
-                            .heightIn(min = 56.dp).padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Icons.Rounded.History, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(Places.route(last.startAddr, last.endAddr) ?: "마지막 운행", style = MaterialTheme.typography.titleSmall,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text("마지막 운행, ${fmtRelDay(last.startedAt)} ${fmtTime(last.startedAt)}", style = MaterialTheme.typography.bodySmall.merge(Tnum),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
+            // ---- 헤더 ----
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 16.dp).rise(t, 0f, 500f, 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("${month.monthValue}월 운행", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+                    if (vehicle != null) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PlateChip(vehicle.plate)
                         Spacer(Modifier.width(8.dp))
-                        Text("${fmtKm(last.distanceM)} km", style = MaterialTheme.typography.titleMedium.merge(Tnum))
+                        Text(listOf(vehicle.model, if (vehicle.ownership == "corporate") "법인" else "개인").filter { it.isNotBlank() }.joinToString(" · "),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp), color = c.sub, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                if (session.isServer && unsynced > 0) {
+                    Icon(Icons.Rounded.CloudOff, null, tint = c.sub, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("미전송 $unsynced", style = MaterialTheme.typography.labelSmall.merge(Tnum), color = c.sub)
+                    Spacer(Modifier.width(10.dp))
+                }
+                if (canPick) Box(
+                    Modifier.size(48.dp).padding(3.dp).softCard(21.dp, elevation = 6.dp)
+                        .clickable(role = Role.Button, onClick = onPick).semantics { contentDescription = "차량 바꾸기" },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Rounded.SwapHoriz, null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(20.dp)) }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { attention() }
+
+            // ---- 어두운 히어로 ----
+            HeroSurface(
+                Modifier.fillMaxWidth().padding(top = 0.dp)
+                    .onGloballyPositioned { IntroGate.heroRect.value = it.boundsInWindow() }
+                    .graphicsLayer {
+                        if (!fromCurtain) {
+                            val h = easeOutExpo(seg(t.value, 50f, 700f))
+                            alpha = clamp01(h * 1.5f); translationY = (1f - h) * 24.dp.toPx()
+                        }
+                    }
+                    .glossOnce(t, 1700f),
+            ) {
+                HeroFx(t, moving = !still, modifier = Modifier.matchParentSize())
+                if (vehicle == null) {
+                    Column(Modifier.padding(18.dp)) {
+                        Kick("시작 전")
+                        Spacer(Modifier.height(10.dp))
+                        Text(if (session.isServer) "배정된 차량이 없습니다" else "차량을 먼저 등록해 주세요",
+                            style = MaterialTheme.typography.headlineSmall, color = Color.White)
+                        Text(if (session.isServer) "관리자에게 차량 배정을 요청해 주세요." else "설정 > 차량에서 추가합니다.",
+                            style = MaterialTheme.typography.bodyMedium, color = Palette.HeroSub)
+                        if (session.isLocal) TextButton(onClick = { vm.go(Route.Vehicles) }, modifier = Modifier.heightIn(min = 48.dp),
+                            contentPadding = PaddingValues(0.dp)) { Text("차량 등록", color = Palette.OrangeCream, style = MaterialTheme.typography.labelLarge) }
+                    }
+                } else {
+                    Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 16.dp)) {
+                        Row(verticalAlignment = Alignment.Top) {
+                            Column(Modifier.weight(1f)) {
+                                Kick(if (noTrips) "계기판 누적" else "${month.monthValue}월 운행", modifier = Modifier.rise(t, 200f, 500f, 6.dp))
+                                Spacer(Modifier.height(8.dp))
+                                Row(verticalAlignment = Alignment.Bottom) {
+                                    val big = MaterialTheme.typography.displayLarge.copy(color = Color.White, fontSize = (if (noTrips) 36 else 46).sp)
+                                    // 계기판 누적 ↔ 이번 달 km 는 다른 숫자: 굴러서 바뀌지 않게 새로 그린다
+                                    androidx.compose.runtime.key(noTrips) {
+                                        RollingNumber(
+                                            if (noTrips) vehicle.odometerKm else kmOf(monthM), big, Color.White,
+                                            from = if (play || firstArrival) 0.0 else null, delayMs = if (play) 300 else 0, durationMs = if (firstArrival) 1500 else 1300,
+                                            unit = "킬로미터",
+                                        )
+                                    }
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("km", style = MaterialTheme.typography.titleLarge, color = Palette.HeroMuted, modifier = Modifier.padding(bottom = 6.dp))
+                                }
+                                Text(
+                                    when {
+                                        noTrips -> "첫 운행부터 여기 쌓여요"
+                                        monthList.isEmpty() -> "이번 달 첫 운행을 기다리고 있어요"
+                                        delta != null -> "${monthList.size}건 · 지난달보다 ${if (delta >= 0) "+" else "−"}${fmtKm(kotlin.math.abs(delta))}km"
+                                        else -> "${monthList.size}건 · 오늘 ${todayList.size}건"
+                                    },
+                                    style = MaterialTheme.typography.bodyMedium.merge(Tnum).copy(fontSize = 13.sp), color = Palette.HeroSub,
+                                    modifier = Modifier.padding(top = 4.dp).rise(t, 1300f, 500f, 6.dp),
+                                )
+                            }
+                            Spacer(Modifier.width(8.dp))
+                            val target = when {
+                                noTrips -> 1f
+                                ratio != null -> ratio / 100f
+                                else -> 0f
+                            }
+                            val ringStart = if (firstArrival) 300f else 450f
+                            HeroRing(
+                                fill = { target * easeOut3(seg(t.value, ringStart, 1300f)) },
+                                value = when {
+                                    noTrips -> "완료"
+                                    ratio != null -> "${(ratio * easeOut3(seg(t.value, ringStart, 1300f))).roundToInt()}%"
+                                    else -> "—"
+                                },
+                                label = if (noTrips) "준비" else "업무비율",
+                            )
+                        }
+                        Spacer(Modifier.height(14.dp))
+                        WeekBars(days.map { it.second }, labels, todayIndex = days.lastIndex,
+                            rise = { i -> springy(seg(t.value, 550f + i * 40f * (1f - i / 14f), 900f), 6f, 10f + (days[i].second / 1000f).coerceAtMost(70f) / 12f) })
                     }
                 }
             }
-            Spacer(Modifier.height(16.dp))
+
+            // ---- 마지막 운행 ----
+            if (last != null) {
+                val pts = rememberRoutePoints(last)
+                Row(
+                    Modifier.padding(top = 10.dp).fillMaxWidth().rise(t, 350f, 550f, 12.dp)
+                        .sharedTrip(last.id).softCard(18.dp).glossOnce(t, 1850f)
+                        .clickable(role = Role.Button) { vm.go(Route.Trip(last.id)) }
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    MiniRoute(pts, draw = { easeOut3(seg(t.value, 700f, 1600f)) }, pulse = { pulseTwice(t.value, 2300f) },
+                        modifier = Modifier.size(width = 108.dp, height = 60.dp),
+                        track = MaterialTheme.colorScheme.outlineVariant, line = c.accent, dotRing = c.card)
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(if (dayKey(last.startedAt) == today) "오늘 마지막 운행" else "마지막 운행 · ${fmtRelDay(last.startedAt)}",
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp), color = Palette.Muted)
+                        Text(Places.route(last.startAddr, last.endAddr) ?: "주소 없음", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
+                        Row(Modifier.padding(top = 2.dp)) {
+                            Text("${fmtTime(last.startedAt)} · ${fmtKm(last.distanceM)}km", style = MaterialTheme.typography.bodySmall.merge(Tnum).copy(fontSize = 12.5.sp), color = Palette.Muted)
+                            if (last.purposeEnum == Purpose.UNSET) Text(" · 목적 미선택", style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp), color = c.tagInk)
+                        }
+                    }
+                }
+            }
+
+            // ---- 오늘 ----
+            Row(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp, top = 20.dp, bottom = 6.dp).rise(t, 450f, 500f, 10.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("오늘", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
+                Text("전체 보기", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium, fontSize = 13.sp), color = Palette.Muted,
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { vm.tab = Tab.RECORDS }
+                        .heightIn(min = 40.dp).padding(horizontal = 4.dp, vertical = 10.dp))
+            }
+            if (todayList.isEmpty()) {
+                Text(if (noTrips) "아직 기록이 없어요. 아래 '운행 시작'을 누르면 첫 기록이 쌓입니다." else "오늘은 아직 운행이 없어요.",
+                    style = MaterialTheme.typography.bodyMedium, color = c.sub, modifier = Modifier.padding(horizontal = 2.dp, vertical = 10.dp).rise(t, 500f))
+            }
+            todayList.forEachIndexed { i, tr ->
+                TripLine(tr, modifier = Modifier.rise(t, 500f + listOf(0f, 50f, 90f).getOrElse(i) { 110f }).let { m -> if (tr.id == last?.id) m else m.sharedTrip(tr.id, 0.dp) }) {
+                    vm.go(Route.Trip(tr.id))
+                }
+            }
+            Spacer(Modifier.height(190.dp))
         }
 
-        Box(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
-            MorphButton(
-                "운행 시작", onStart, Modifier.shared(scopes, "primary"),
-                enabled = vehicle != null, icon = Icons.Rounded.PlayArrow, rest = 32.dp,
-            )
+        // 목록이 버튼 뒤로 지나갈 때 글자가 겹쳐 보이지 않게 바탕색으로 흐려 준다
+        val bg = MaterialTheme.colorScheme.background
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(230.dp)
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to bg.copy(alpha = 0f), 0.35f to bg.copy(alpha = 0.92f), 1f to bg)))
+        // ---- 운행 시작(차콜 알약, 주황 점 빛 + 한 번 반짝) ----
+        Box(
+            Modifier.align(Alignment.BottomCenter).windowInsetsPadding(nav)
+                .padding(start = 20.dp, end = 20.dp, bottom = 88.dp).rise(t, 550f, 600f, 20.dp)
+                .onGloballyPositioned { onCta(it.boundsInWindow()) },
+        ) {
+            MorphButton("운행 시작", onStart, enabled = vehicle != null, dot = true, dotColor = Palette.Orange.let { if (c.dark) Palette.Orange else it },
+                gloss = t to 2000f)
         }
     }
 }
 
+/** 운행 한 줄(시간 · 출발→도착 + 태그 · km) */
+@Composable
+fun TripLine(t: TripEntity, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val c = LocalChagok.current
+    Column(modifier.background(MaterialTheme.colorScheme.background).clickable(role = Role.Button, onClick = onClick)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 2.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(fmtTime(t.startedAt), style = MaterialTheme.typography.bodyMedium.merge(Tnum).copy(fontSize = 13.sp), color = Palette.Muted,
+                modifier = Modifier.widthIn(min = 52.dp).padding(end = 8.dp))
+            RouteText(t, Modifier.weight(1f))
+            Spacer(Modifier.width(8.dp))
+            Text(fmtKm(t.distanceM), style = MaterialTheme.typography.titleMedium.merge(Tnum).copy(fontWeight = FontWeight.Bold), maxLines = 1)
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
+
+/** 풍덕천동 → 역삼동 [업무] */
+@Composable
+fun RouteText(t: TripEntity, modifier: Modifier = Modifier) {
+    val a = Places.short(t.startAddr); val b = Places.short(t.endAddr)
+    androidx.compose.foundation.layout.FlowRow(modifier, verticalArrangement = Arrangement.Center, itemVerticalAlignment = Alignment.CenterVertically) {
+        Text(
+            when {
+                t.endedAt == null -> "운행 중"
+                a != null && b != null && a != b -> "$a → $b"
+                a != null && b != null -> "$a 안에서"
+                a != null -> "$a 출발"
+                b != null -> "$b 도착"
+                else -> "주소 없음"
+            },
+            style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp), maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.width(8.dp))
+        if (t.endedAt != null) PurposeTag(t.purposeEnum, Modifier.padding(vertical = 2.dp))
+    }
+}
+
 // ---------------------------------------------------------------------
-// 기록 중: 주행 모드 (테마와 관계없이 아스팔트)
+// 기록 중 — 차콜 화면(시안 A1/A4). 시작 버튼 자리에서 펼쳐진다.
 // ---------------------------------------------------------------------
 
 @Composable
-private fun DriveMode(vm: AppViewModel, t: TripEntity, vehicle: VehicleEntity?, fix: kr.jwstudio.chagok.geo.GeoPoint?, scopes: SharedScopes) {
+private fun RecordScreen(vm: AppViewModel, t: TripEntity, vehicle: VehicleEntity?, fix: kr.jwstudio.chagok.geo.GeoPoint?,
+                         expand: () -> Float, from: Rect?, live: Boolean) {
     val paused = t.isPaused
-    val now = rememberNow(true)
+    val now = rememberNow(live)
     val elapsed = (if (paused) (t.pausedAt ?: now) else now) - t.startedAt - t.pausedMs
     val still = reduceMotion()
-    val buzz = rememberHaptic()
+    val density = LocalDensity.current
+    val inner = remember { Animatable(if (expand() >= 1f) 1f else 0f) }
+    LaunchedEffect(live) {
+        if (live) { if (inner.value < 1f) { if (!still) delay(260); inner.animateTo(1f, if (still) tween(0) else tween(420, easing = BrandEase)) } }
+        else inner.animateTo(0f, tween(if (still) 0 else 160))
+    }
+    val km = kmOf(t.distanceM)
 
-    Box(Modifier.fillMaxSize().background(Palette.Road)) {
-        LaneMarkings(moving = !paused && !still, modifier = Modifier.fillMaxSize())
+    Box(
+        Modifier.fillMaxSize()
+            .graphicsLayer {
+                val m = expand()
+                val r = from
+                if (r != null && m < 1f) {
+                    // 버튼 사각형 → 화면 전체 (모서리 30 → 0)
+                    val l = r.left * (1 - m); val tp = r.top * (1 - m)
+                    val rr = size.width + (r.right - size.width) * (1 - m); val b = size.height + (r.bottom - size.height) * (1 - m)
+                    clip = true
+                    shape = object : androidx.compose.ui.graphics.Shape {
+                        override fun createOutline(size: Size, layoutDirection: androidx.compose.ui.unit.LayoutDirection, density: androidx.compose.ui.unit.Density) =
+                            androidx.compose.ui.graphics.Outline.Rounded(androidx.compose.ui.geometry.RoundRect(l, tp, rr, b, CornerRadius(30.dp.toPx() * (1 - m))))
+                    }
+                } else if (r == null) alpha = m
+            }
+            .background(Palette.Night)
+            .clickable(enabled = false) { },
+    ) {
+        Canvas(Modifier.fillMaxSize()) { drawRect(Palette.heroBrush(size.width, size.height * 0.7f)) }
+        val tl = rememberTimeline(true, 1, key = "rec", waitIntro = false)
+        HeroFx(tl, moving = !paused && !still, modifier = Modifier.fillMaxSize(), flowCount = 3, cometCount = 0)
         Column(
-            Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 28.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp)
+                .graphicsLayer { alpha = inner.value; translationY = (1f - inner.value) * 20.dp.toPx() },
         ) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (vehicle != null) LicensePlate(vehicle.plate, vehicle.ownership == "corporate", Modifier.shared(scopes, "plate", element = true))
-                Spacer(Modifier.weight(1f))
-                val pill by animateColorAsState(if (paused) Palette.Road2 else Palette.Accent, label = "pill")
-                Box(Modifier.clip(CircleShape).background(pill).padding(horizontal = 14.dp, vertical = 8.dp)) {
-                    Text(
-                        if (paused) "일시정지" else "기록 중",
-                        style = MaterialTheme.typography.labelLarge, color = if (paused) Color.White else Palette.OnAccent, maxLines = 1,
-                    )
-                }
-            }
-
-            Spacer(Modifier.weight(1f))
-            OdometerDrum(
-                kmFloor(t.distanceM), Modifier.shared(scopes, "odo"), intDigits = 3, decimals = 1, cellHeight = 108.dp,
-                dim = paused, onWholeChange = { buzz(HapticFeedbackType.SegmentTick) },
-            )
-            Spacer(Modifier.height(12.dp))
-            Text("이번 운행 km", style = MaterialTheme.typography.titleMedium, color = Palette.DSub)
-            Spacer(Modifier.height(28.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                DriveStat(if (elapsed < 60_000) "방금" else fmtDuration(elapsed), "경과")
-                DriveStat(fmtTime(t.startedAt), "출발")
-                DriveStat(gpsLabel(paused, fix, now), "GPS")
-            }
-            AnimatedVisibility(paused, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-                Text("일시정지 — 위치를 모으지 않습니다", style = MaterialTheme.typography.titleMedium, color = Palette.DAccent,
-                    textAlign = TextAlign.Center, modifier = Modifier.padding(top = 20.dp))
-            }
-            Spacer(Modifier.weight(1f))
-
-            // 글꼴이 크면(130%) 두 버튼을 위아래로: 한 줄에 두면 '일시정지'가 두 줄로 깨진다
-            val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
-            val pauseBtn: @Composable (Modifier) -> Unit = { m ->
-                MorphButton(
-                    if (paused) "다시 시작" else "일시정지",
-                    { if (paused) vm.repo.resumeTrip() else vm.repo.pauseTrip() },
-                    m, content = Color.White, outlined = true, height = if (stacked) 56.dp else 64.dp,
-                    icon = if (paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, haptic = HapticFeedbackType.ToggleOn,
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                RecDot(paused = paused, moving = !still)
+                Spacer(Modifier.width(10.dp))
+                val start = Places.short(t.startAddr)
+                Text(
+                    if (paused) "일시정지 · 위치를 모으지 않아요" else "기록 중" + (start?.let { " · ${it}에서 출발" } ?: ""),
+                    style = MaterialTheme.typography.bodyMedium, color = Color(0xFFC9C4BA), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
                 )
+                if (vehicle != null) PlateChip(vehicle.plate, onDark = true)
+            }
+            Spacer(Modifier.height(18.dp))
+            val dim by animateFloatAsState(if (paused) 0.55f else 1f, tween(if (still) 0 else 220), label = "dim")
+            Row(Modifier.graphicsLayer { alpha = dim }, verticalAlignment = Alignment.Bottom) {
+                val scale = minOf(1f, 1.15f / density.fontScale)
+                RollingNumber(km, MaterialTheme.typography.displayLarge.copy(fontSize = (84 * scale).sp, letterSpacing = (-4).sp, lineHeight = (90 * scale).sp),
+                    Color.White, durationMs = 700, unit = "킬로미터")
+                Spacer(Modifier.width(6.dp))
+                Text("km", style = MaterialTheme.typography.headlineMedium, color = Palette.Muted, modifier = Modifier.padding(bottom = 12.dp))
+            }
+            Row(Modifier.padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(26.dp)) {
+                RecMeta("경과", fmtClock(elapsed))
+                RecMeta("속도", if (paused || fix == null || now - fix.timeMs > 20_000) "—" else "${((fix.speedMps ?: 0f) * 3.6f).roundToInt()}")
+                RecMeta("GPS", gpsLabel(paused, fix, now))
+            }
+            // 진행 표시선: 10 km마다 한 바퀴 채워지는 주황 선(실제 경로 모양 아님)
+            val prog by animateFloatAsState(((km % 10.0) / 10.0).toFloat(), tween(if (still) 0 else 700, easing = BrandEase), label = "trail")
+            Canvas(Modifier.fillMaxWidth().height(250.dp).padding(top = 40.dp)) {
+                val w = size.width; val h = size.height
+                val path = Path().apply {
+                    moveTo(w * 0.03f, h * 0.81f)
+                    cubicTo(w * 0.17f, h * 0.81f, w * 0.2f, h * 0.25f, w * 0.37f, h * 0.34f)
+                    cubicTo(w * 0.54f, h * 0.43f, w * 0.6f, h * 0.88f, w * 0.71f, h * 0.56f)
+                    cubicTo(w * 0.8f, h * 0.3f, w * 0.91f, h * 0.13f, w * 0.97f, h * 0.15f)
+                }
+                drawPath(path, Color(0xFF33312C), style = Stroke(4.dp.toPx(), cap = StrokeCap.Round,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 10.dp.toPx()))))
+                val pm = PathMeasure().apply { setPath(path, false) }
+                val p = (prog * inner.value).coerceIn(0.002f, 1f)
+                val seg = Path(); pm.getSegment(0f, pm.length * p, seg, true)
+                val col = if (paused) Palette.HeroMuted else Palette.OrangeBright
+                glowPath(seg, col, 4.dp.toPx(), glow = 7.dp.toPx(), strength = if (paused) 0.3f else 1f)
+                val head = pm.getPosition(pm.length * p)
+                drawCircle(Palette.Night, 9.dp.toPx(), head)
+                drawCircle(col, 6.dp.toPx(), head)
+            }
+            Text("선이 끝까지 차면 10 km", style = MaterialTheme.typography.bodySmall, color = Palette.HeroMuted, modifier = Modifier.padding(top = 4.dp))
+            Spacer(Modifier.weight(1f))
+
+            val stacked = density.fontScale > 1.15f
+            val pauseBtn: @Composable (Modifier) -> Unit = { m ->
+                Row(
+                    m.heightIn(min = 60.dp).clip(RoundedCornerShape(30.dp)).border(BorderStroke(1.5.dp, Color.White.copy(alpha = 0.28f)), RoundedCornerShape(30.dp))
+                        .clickable(role = Role.Button, enabled = live) { if (paused) vm.repo.resumeTrip() else vm.repo.pauseTrip() }
+                        .padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(if (paused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, null, tint = Color.White, modifier = Modifier.size(22.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (paused) "다시 시작" else "일시정지", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = Color.White, maxLines = 1)
+                }
             }
             val stopBtn: @Composable (Modifier) -> Unit = { m ->
-                MorphButton(
-                    "운행 종료", { vm.repo.stopTrip() }, m.shared(scopes, "primary"),
-                    container = Palette.Accent, content = Palette.OnAccent, icon = Icons.Rounded.Stop, rest = 20.dp,
-                    haptic = HapticFeedbackType.Confirm,
-                )
+                Box(m) {
+                    MorphButton("운행 종료", { if (live) vm.repo.stopTrip() }, container = Palette.OrangeBright, content = Palette.Night,
+                        haptic = HapticFeedbackType.Confirm, glow = Palette.OrangeBright)
+                }
             }
             if (stacked) {
-                Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    stopBtn(Modifier)
-                    pauseBtn(Modifier)
+                Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    stopBtn(Modifier.fillMaxWidth()); pauseBtn(Modifier.fillMaxWidth())
                 }
             } else {
-                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                Row(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
-                    pauseBtn(Modifier.weight(0.42f))
-                    stopBtn(Modifier.weight(0.58f))
+                    pauseBtn(Modifier.weight(0.42f)); stopBtn(Modifier.weight(0.58f))
                 }
             }
         }
     }
 }
 
+/** 기록 중 점: 주황 빛 + 퍼지는 고리(무한 — 예외적으로 허용). 일시정지면 회색으로 멈춘다 */
 @Composable
-private fun DriveStat(value: String, label: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 4.dp)) {
-        Text(value, style = MaterialTheme.typography.titleLarge.merge(Tnum).copy(fontWeight = FontWeight.ExtraBold), color = Color.White, maxLines = 1)
-        Text(label, style = MaterialTheme.typography.bodySmall, color = Palette.DSub)
+private fun RecDot(paused: Boolean, moving: Boolean) {
+    val p = if (moving && !paused) {
+        val inf = rememberInfiniteTransition(label = "rec")
+        inf.animateFloat(0f, 1f, infiniteRepeatable(tween(1200, easing = LinearEasing), RepeatMode.Restart), label = "pulse").value
+    } else 0f
+    Canvas(Modifier.size(22.dp)) {
+        val col = if (paused) Palette.HeroMuted else Palette.OrangeBright
+        if (!paused && moving) drawCircle(col.copy(alpha = 1f - p), 5.dp.toPx() + 6.dp.toPx() * (1f + p * 0.6f) * 0.9f, center, style = Stroke(2.dp.toPx()))
+        if (paused) drawCircle(col, 5.dp.toPx(), center) else glowDot(center, 5.dp.toPx(), col)
+    }
+}
+
+@Composable
+private fun RecMeta(label: String, value: String) {
+    Column {
+        Text(label, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = Palette.Muted)
+        Text(value, style = MaterialTheme.typography.headlineSmall.merge(Tnum), color = Color.White, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
 private fun gpsLabel(paused: Boolean, fix: kr.jwstudio.chagok.geo.GeoPoint?, now: Long): String = when {
     paused -> "멈춤"
     fix == null || now - fix.timeMs > 20_000 -> "찾는 중"
-    fix.accuracyM <= 20f -> "좋음"
+    fix.accuracyM <= 20f -> "양호"
     fix.accuracyM <= 50f -> "보통"
     else -> "약함"
 }
@@ -457,18 +638,21 @@ private fun gpsLabel(paused: Boolean, fix: kr.jwstudio.chagok.geo.GeoPoint?, now
 private fun VehiclePickerSheet(vm: AppViewModel, onDismiss: () -> Unit) {
     val vehicles by vm.vehicles.collectAsStateWithLifecycle()
     val session by vm.session.collectAsStateWithLifecycle()
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = LocalChagok.current.card) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text("차량 고르기", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            Text("차량 고르기", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             vehicles.forEach { v ->
                 Row(
                     Modifier.fillMaxWidth().clickable(role = Role.RadioButton) { vm.repo.selectVehicle(v.id); onDismiss() }
-                        .heightIn(min = 64.dp).padding(horizontal = 16.dp),
+                        .heightIn(min = 60.dp).padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(selected = v.id == session.selectedVehicleId, onClick = null)
                     Spacer(Modifier.width(12.dp))
-                    Box(Modifier.weight(1f)) { PlateChip(v.plate, v.model, onClick = null, corporate = v.ownership == "corporate") }
+                    PlateChip(v.plate)
+                    Spacer(Modifier.width(10.dp))
+                    Text(v.model, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             if (session.isLocal) {
@@ -477,65 +661,6 @@ private fun VehiclePickerSheet(vm: AppViewModel, onDismiss: () -> Unit) {
                 }
             }
         }
-    }
-}
-
-// ---------------------------------------------------------------------
-// 목적 고르기: 2×2 큰 타일
-// ---------------------------------------------------------------------
-
-fun purposeIcon(p: Purpose): ImageVector = when (p) {
-    Purpose.BUSINESS -> Icons.Rounded.BusinessCenter
-    Purpose.COMMUTE -> Icons.Rounded.Commute
-    Purpose.PERSONAL -> Icons.Rounded.ShoppingBag
-    Purpose.UNSET -> Icons.Rounded.Schedule
-}
-
-private fun purposeHint(p: Purpose): String = when (p) {
-    Purpose.BUSINESS -> "거래처·현장 방문"
-    Purpose.COMMUTE -> "집과 회사 사이"
-    Purpose.PERSONAL -> "개인 용무"
-    Purpose.UNSET -> "나중에 고르기"
-}
-
-/** 목적 4개를 2×2 큰 타일로. 고르면 목적 색으로 채워지고 모서리가 둥글어진다 */
-@Composable
-fun PurposePicker(value: Purpose, onChange: (Purpose) -> Unit) {
-    val rows = listOf(listOf(Purpose.BUSINESS, Purpose.COMMUTE), listOf(Purpose.PERSONAL, Purpose.UNSET))
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        rows.forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { p -> PurposeTile(p, value == p, Modifier.weight(1f)) { onChange(p) } }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PurposeTile(p: Purpose, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val buzz = rememberHaptic()
-    val (fill, ink) = purposeFill(p)
-    val bg by animateColorAsState(if (selected) fill else MaterialTheme.colorScheme.surfaceContainerLow, spring(stiffness = 700f), label = "tileBg")
-    val fg by animateColorAsState(if (selected) ink else MaterialTheme.colorScheme.onSurface, spring(stiffness = 700f), label = "tileFg")
-    val corner by animateDpAsState(if (selected) 24.dp else 14.dp, spring(dampingRatio = 0.7f, stiffness = 500f), label = "tileCorner")
-    val shape = RoundedCornerShape(corner)
-    Column(
-        modifier
-            .clip(shape)
-            .background(bg)
-            .border(if (selected) BorderStroke(0.dp, Color.Transparent) else BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant), shape)
-            .clickable(role = Role.RadioButton) { buzz(HapticFeedbackType.SegmentTick); onClick() }
-            .heightIn(min = 96.dp)
-            .padding(14.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(purposeIcon(p), null, tint = if (selected) fg else purposeDot(p), modifier = Modifier.size(26.dp))
-            Spacer(Modifier.weight(1f))
-            if (selected) Icon(Icons.Rounded.CheckCircle, "선택됨", tint = fg, modifier = Modifier.size(20.dp))
-        }
-        Spacer(Modifier.height(10.dp))
-        Text(p.label, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold), color = fg, maxLines = 1)
-        Text(purposeHint(p), style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = if (selected) 1f else 0.75f), maxLines = 2)
     }
 }
 
@@ -549,21 +674,19 @@ fun OdoFields(start: String, onStart: (String) -> Unit, end: String, onEnd: (Str
     fun clean(s: String) = s.filter { it.isDigit() || it == '.' }.take(9)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(start, { onStart(clean(it)) }, label = { Text("주행 전 계기판 (km)") }, singleLine = true,
-            textStyle = MaterialTheme.typography.bodyLarge.merge(Tnum), modifier = Modifier.fillMaxWidth(),
+            textStyle = MaterialTheme.typography.bodyLarge.merge(Tnum), modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
         val s = start.toDoubleOrNull(); val e = end.toDoubleOrNull()
         val warn = s != null && e != null && e < s
         OutlinedTextField(end, { onEnd(clean(it)) }, label = { Text("주행 후 계기판 (km)") }, singleLine = true,
-            textStyle = MaterialTheme.typography.bodyLarge.merge(Tnum), modifier = Modifier.fillMaxWidth(),
+            textStyle = MaterialTheme.typography.bodyLarge.merge(Tnum), modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
             isError = warn,
             supportingText = {
-                Text(
-                    when {
-                        warn -> "주행 후 값이 주행 전보다 작습니다."
-                        s != null && e != null -> "계기판 차이 ${fmtOdo(e - s)} km · GPS ${fmtKm(gpsM)} km"
-                        else -> "GPS 거리로 채운 제안값입니다. 계기판을 보고 고쳐 주세요."
-                    }
-                )
+                Text(when {
+                    warn -> "주행 후 값이 주행 전보다 작습니다."
+                    s != null && e != null -> "계기판 차이 ${fmtOdo(e - s)} km · GPS ${fmtKm(gpsM)} km"
+                    else -> "GPS 거리로 채운 제안값입니다. 계기판을 보고 고쳐 주세요."
+                })
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
     }
@@ -584,14 +707,15 @@ fun OdoConfirm(start: String, onStart: (String) -> Unit, end: String, onEnd: (St
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (!manual) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                OdometerDrum(e ?: s ?: 0.0, intDigits = 6, decimals = 1, cellHeight = 48.dp)
+                OdometerDrum(e ?: s ?: 0.0, intDigits = 6, decimals = 1, cellHeight = 46.dp)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(-1.0 to "−1", -0.1 to "−0.1", 0.1 to "+0.1", 1.0 to "+1").forEach { (d, label) ->
                     OutlinedButton(
                         onClick = { step(d) }, modifier = Modifier.weight(1f).heightIn(min = 52.dp),
-                        shape = RoundedCornerShape(14.dp), contentPadding = PaddingValues(horizontal = 4.dp),
-                    ) { Text(label, style = MaterialTheme.typography.titleMedium.merge(Tnum), maxLines = 1) }
+                        shape = RoundedCornerShape(26.dp), contentPadding = PaddingValues(horizontal = 4.dp),
+                        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)),
+                    ) { Text(label, style = MaterialTheme.typography.titleMedium.merge(Tnum), maxLines = 1, color = MaterialTheme.colorScheme.onSurface) }
                 }
             }
             val warn = s != null && e != null && e < s
@@ -606,73 +730,8 @@ fun OdoConfirm(start: String, onStart: (String) -> Unit, end: String, onEnd: (St
             )
         }
         AnimatedVisibility(manual) { OdoFields(start, onStart, end, onEnd, gpsM) }
-        TextButton(onClick = { manual = !manual }, modifier = Modifier.heightIn(min = 48.dp),
-            contentPadding = PaddingValues(horizontal = 0.dp)) {
-            Text(if (manual) "드럼으로 맞추기" else "출발·도착 직접 입력", style = MaterialTheme.typography.labelLarge)
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun EndTripSheet(vm: AppViewModel, t: TripEntity) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val scope = rememberCoroutineScope()
-    var purpose by rememberSaveable(t.id) { mutableStateOf(t.purposeEnum) }
-    var memo by rememberSaveable(t.id) { mutableStateOf(t.memo) }
-    var odoStart by rememberSaveable(t.id) { mutableStateOf(t.odoStartKm?.let { fmtPlain(it) } ?: "") }
-    var odoEnd by rememberSaveable(t.id) {
-        mutableStateOf((t.odoEndKm ?: Repository.suggestOdoEnd(t.odoStartKm, t.distanceM))?.let { fmtPlain(it) } ?: "")
-    }
-    val buzz = rememberHaptic()
-    // 시트가 길어도 상태 표시줄을 덮지 않게: 화면 높이 - 상태 표시줄 - 손잡이 자리
-    val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val maxSheet = LocalConfiguration.current.screenHeightDp.dp - topInset - 56.dp
-    fun close(after: suspend () -> Unit) {
-        // 저장은 ViewModel 범위에서(시트가 닫히며 사라져도 끝까지)
-        vm.launch { after() }
-        scope.launch { runCatching { state.hide() } }
-    }
-    ModalBottomSheet(
-        onDismissRequest = { vm.launch { vm.repo.dismissReview(t.id) } },
-        sheetState = state,
-        contentWindowInsets = { WindowInsets(0) },
-    ) {
-        Column(
-            Modifier.fillMaxWidth().heightIn(max = maxSheet).imePadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text("운행을 마쳤어요", style = MaterialTheme.typography.headlineSmall)
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(fmtKm(t.distanceM), style = MaterialTheme.typography.displayMedium.merge(Tnum))
-                Spacer(Modifier.width(4.dp))
-                Text("km", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 6.dp))
-                Spacer(Modifier.weight(1f))
-                Text("${fmtTime(t.startedAt)}–${fmtTime(t.endedAt ?: t.startedAt)}\n${fmtDuration((t.endedAt ?: t.startedAt) - t.startedAt - t.pausedMs)}",
-                    style = MaterialTheme.typography.bodyMedium.merge(Tnum), color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.End, modifier = Modifier.padding(bottom = 6.dp))
-            }
-            Text(Places.route(t.startAddr, t.endAddr) ?: routeLine(t), style = MaterialTheme.typography.titleMedium,
-                maxLines = 2, overflow = TextOverflow.Ellipsis)
-
-            Text("어떤 운행이었나요?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
-            PurposePicker(purpose) { purpose = it }
-
-            Text("계기판 확인", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
-            OdoConfirm(odoStart, { odoStart = it }, odoEnd, { odoEnd = it }, t.distanceM)
-
-            OutlinedTextField(memo, { memo = it.take(200) }, label = { Text("방문처·메모 (선택)") },
-                modifier = Modifier.fillMaxWidth(), maxLines = 3, shape = RoundedCornerShape(14.dp))
-            Spacer(Modifier.height(4.dp))
-            BigButton("저장", {
-                buzz(HapticFeedbackType.Confirm)
-                close { vm.repo.saveTripEdits(t.id, purpose, memo, odoStart.toDoubleOrNull(), odoEnd.toDoubleOrNull()); vm.say("저장했어요") }
-            })
-            TextButton(onClick = { close { vm.repo.dismissReview(t.id) } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text("나중에 할게요", style = MaterialTheme.typography.labelLarge)
-            }
-            Spacer(Modifier.height(8.dp))
+        TextButton(onClick = { manual = !manual }, modifier = Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 0.dp)) {
+            Text(if (manual) "드럼으로 맞추기" else "출발·도착 직접 입력", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
         }
     }
 }

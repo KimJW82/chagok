@@ -2,16 +2,22 @@ package kr.jwstudio.chagok
 
 import android.app.Application
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kr.jwstudio.chagok.data.Graph
 import kr.jwstudio.chagok.tracking.TrackingService
-import kr.jwstudio.chagok.ui.AppRoot
+import kr.jwstudio.chagok.ui.ChagokRoot
 import kr.jwstudio.chagok.ui.ChagokTheme
+import kr.jwstudio.chagok.ui.IntroGate
+import kr.jwstudio.chagok.ui.SplashSync
 import org.osmdroid.config.Configuration
 import java.io.File
 
@@ -32,16 +38,27 @@ class ChagokApp : Application() {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
-        // 스플래시 퇴장: 마크가 살짝 커지며 위로 빠지고, 배경은 첫 화면(밤 도로)으로 녹아든다
-        splash.setOnExitAnimationListener { v ->
-            val icon = v.iconView
-            icon.animate().scaleX(0.6f).scaleY(0.6f).alpha(0f)
-                .setDuration(220).setInterpolator(android.view.animation.PathInterpolator(0.4f, 0f, 1f, 1f)).start()
-            v.view.animate().alpha(0f).setStartDelay(80).setDuration(260).withEndAction { v.remove() }.start()
+        // 인트로는 콜드 스타트 1회만, '애니메이션 제거'면 생략
+        val still = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        val intro = savedInstanceState == null && !introShown && !still
+        if (intro) { introShown = true; IntroGate.open.value = false }
+        // 시스템 스플래시 → Compose 인트로: 아이콘 위치와 AVD 시작 시각을 넘기고, 인트로가 같은 장면을 그린 뒤 걷는다(깜빡임 없음)
+        splash.setOnExitAnimationListener { p ->
+            if (intro) {
+                runCatching {
+                    val icon = p.iconView
+                    val loc = IntArray(2); icon.getLocationInWindow(loc)
+                    SplashSync.iconRect = Rect(Offset(loc[0].toFloat(), loc[1].toFloat()), Size(icon.width.toFloat(), icon.height.toFloat()))
+                    SplashSync.startUptime = p.iconAnimationStartMillis
+                }
+                SplashSync.ready.value = true
+                val root = window.decorView
+                root.postOnAnimation { root.postOnAnimation { p.remove() } }
+            } else p.remove()
         }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { ChagokTheme { AppRoot() } }
+        setContent { ChagokTheme { ChagokRoot(showIntro = intro) } }
     }
 
     override fun onResume() {
@@ -49,4 +66,6 @@ class MainActivity : ComponentActivity() {
         // 앱이 죽었다 살아났는데 기록 중 운행이 남아 있으면 이어서 기록
         lifecycleScope.launch { runCatching { Graph.repo.ensureServiceForActiveTrip() } }
     }
+
+    companion object { private var introShown = false }
 }

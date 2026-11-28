@@ -13,14 +13,14 @@ L, D = css_vars(light), css_vars(dark)
 kt_colors = {k: "#" + v[2:].lower() for k, v in re.findall(r"val (\w+) = Color\(0x([0-9A-Fa-f]{8})\)", kt)}
 
 pairs = {  # Kotlin 이름 : (라이트/다크, CSS 변수)
-    "Brand": (L, "--cg-brand"), "BrandTint": (L, "--cg-brand-tint"), "Accent": (L, "--cg-accent"), "Purple": (L, "--cg-purple"), "Aqua": (L, "--cg-aqua"),
-    "OnAccent": (L, "--cg-on-accent"), "Asphalt": (L, "--cg-ink"), "RoadGray": (L, "--cg-ink-2"),
-    "Line": (L, "--cg-line"), "Paper": (L, "--cg-paper"), "Surface": (L, "--cg-surface"),
-    "StopRed": (L, "--cg-red"), "Slate": (L, "--cg-slate"), "CommuteBlue": (L, "--cg-blue"),
-    "DBg": (D, "--cg-paper"), "DSurface": (D, "--cg-surface"), "DText": (D, "--cg-ink"),
-    "DSub": (D, "--cg-ink-2"), "DPrimary": (D, "--cg-brand"), "DAccent": (D, "--cg-accent"), "DLine": (D, "--cg-line"),
-    "Road": (L, "--cg-road"), "Road2": (L, "--cg-road-2"), "DrumGap": (L, "--cg-drum-gap"),
-    "PlateCorp": (L, "--cg-plate-corp"), "CommuteDeep": (L, "--cg-commute-deep"),
+    "Bone": (L, "--cg-paper"), "Card": (L, "--cg-surface"), "Ink": (L, "--cg-ink"), "Sub": (L, "--cg-ink-2"),
+    "Muted": (L, "--cg-muted"), "Line": (L, "--cg-line"), "Track": (L, "--cg-track"), "Orange": (L, "--cg-accent"),
+    "OrangeBright": (L, "--cg-orange-bright"), "OrangeCream": (L, "--cg-orange-cream"),
+    "TagBg": (L, "--cg-tag-bg"), "TagInk": (L, "--cg-tag-ink"), "Danger": (L, "--cg-red"), "PersonalTone": (L, "--cg-slate"),
+    "Hero1": (L, "--cg-hero-1"), "Hero2": (L, "--cg-hero-2"), "Night": (L, "--cg-night"), "HeroLine": (L, "--cg-hero-line"),
+    "HeroSub": (L, "--cg-hero-sub"), "HeroMuted": (L, "--cg-hero-muted"), "DrumGap": (L, "--cg-drum-gap"), "PlateCorp": (L, "--cg-plate-corp"),
+    "DBg": (D, "--cg-paper"), "DSurface": (D, "--cg-surface"), "DText": (D, "--cg-ink"), "DSub": (D, "--cg-ink-2"),
+    "DLine": (D, "--cg-line"), "DTrack": (D, "--cg-track"), "DOrange": (D, "--cg-accent"),
 }
 bad = [(k, kt_colors.get(k), src.get(var), var) for k, (src, var) in pairs.items() if kt_colors.get(k) != src.get(var)]
 for k, a, b, var in bad:

@@ -6,10 +6,10 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <!-- 시작 화면: 흰 바탕 + 보라 원 안에서 기록 3줄(흰·흰·핑크)이 차례로 쌓인다 -->
-    <style name="Theme.Chagok.Starting" parent="Theme.SplashScreen.IconBackground">
-        <item name="windowSplashScreenBackground">@color/paper</item>
-        <item name="windowSplashScreenIconBackgroundColor">@color/brand</item>
+    <!-- 시작 화면: 차콜 바탕, 아이콘 바탕 없음. 기록 3줄(흰·흰·주황)이 아래부터 차곡차곡 떨어져 쌓인다.
+         이어서 Compose 인트로(ui/Intro.kt)가 같은 위치·같은 시간축에서 이어받는다. -->
+    <style name="Theme.Chagok.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/night</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_mark_anim</item>
         <item name="windowSplashScreenAnimationDuration">700</item>
         <item name="postSplashScreenTheme">@style/Theme.Chagok</item>

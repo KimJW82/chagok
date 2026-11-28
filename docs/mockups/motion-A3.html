@@ -1,0 +1,112 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=390"><title>A3 주간 막대</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;position:relative;font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased;background:#EEECE7;color:#1F1E1B}
+.num{font-variant-numeric:tabular-nums}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:15px;font-weight:600;position:relative;z-index:2}
+.wrap{padding:6px 20px 0;position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px}
+.h1{font-size:24px;font-weight:700;letter-spacing:-.7px}
+.plate{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#77736B;margin-top:4px}
+.plate b{font-weight:700;color:#1F1E1B;background:#fff;border-radius:6px;padding:2px 7px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.icon{width:42px;height:42px;border-radius:50%;background:#F6F5F1;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.06),0 6px 14px rgba(0,0,0,.06);display:grid;place-items:center;color:#55524C;font-size:18px}
+.card{background:#F7F6F2;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(40,35,25,.07);padding:18px;position:relative;overflow:hidden}
+.k{font-size:12.5px;color:#8A867D;letter-spacing:.3px}
+.big{font-size:46px;font-weight:700;letter-spacing:-1.8px;line-height:1.05;display:flex;align-items:baseline}
+.big small{font-size:18px;font-weight:600;color:#8A867D;letter-spacing:0;margin-left:4px}
+.sec{display:flex;justify-content:space-between;margin:20px 2px 6px;font-size:18px;font-weight:600;letter-spacing:-.4px}.sec span{font-size:13px;color:#8A867D;font-weight:500}
+.trip{display:flex;align-items:center;padding:12px 2px;border-bottom:1px solid #E2DFD8;font-size:15px;position:relative;background:#EEECE7}
+.trip .t{width:52px;color:#8A867D;font-size:13px}.trip .r{flex:1}.trip .r i{font-style:normal;color:#B3AFA6;margin:0 4px}
+.tag{font-size:11.5px;padding:3px 8px;border-radius:99px;background:#E7E4DD;color:#55524C;margin-left:8px;display:inline-block}.tag.u{background:#FBE3D6;color:#B4471A}
+.km{font-weight:700;width:58px;text-align:right}
+.cta{position:absolute;left:20px;right:20px;bottom:96px;height:60px;border-radius:30px;background:#1F1E1B;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px rgba(0,0,0,.22);z-index:5}
+.cta .p{width:10px;height:10px;border-radius:50%;background:#E8692E}
+.nav{position:absolute;left:20px;right:20px;bottom:22px;height:60px;border-radius:30px;background:#F7F6F2;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(40,35,25,.10);display:flex;justify-content:space-around;align-items:center;font-size:12px;color:#8A867D;z-index:5}
+.nav .on{background:#1F1E1B;color:#fff;border-radius:22px;padding:10px 18px;font-weight:600}
+.odo{display:inline-flex;overflow:hidden;height:1.05em}.odo .c{display:inline-block;height:1.05em;overflow:hidden;position:relative;width:.6em;text-align:center}
+.odo .c span{display:block;height:1.05em;line-height:1.05em}.odo .dot{width:.28em;text-align:center}
+.finger{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(31,30,27,.18);border:2px solid rgba(255,255,255,.8);z-index:60;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+
+.hero{padding:18px 18px 14px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;background:#FBE3D6;color:#B4471A;border-radius:99px;padding:4px 9px;margin-left:10px;align-self:center}
+.bars{display:flex;align-items:flex-end;gap:10px;height:118px;margin-top:16px;position:relative}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar .b{width:100%;border-radius:8px 8px 4px 4px;background:#DCD8CF;transform-origin:bottom;position:relative}
+.bar .b.today{background:#1F1E1B}
+.bar .b .biz{position:absolute;left:0;right:0;bottom:0;border-radius:inherit;background:#E8692E;opacity:0}
+.bar span{font-size:11.5px;color:#8A867D}
+.tip{position:absolute;background:#1F1E1B;color:#fff;font-size:12px;font-weight:600;padding:6px 9px;border-radius:9px;white-space:nowrap;opacity:0;z-index:3}
+.tip:after{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;background:#1F1E1B;transform:translateY(-50%) rotate(45deg)}
+.split{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:14px;gap:2px}.split i{display:block;height:100%;transform-origin:left}
+.lg{display:flex;gap:14px;margin-top:7px;font-size:12px;color:#77736B}.lg b{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px}
+.under{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding-right:4px}
+.under .pc{height:34px;padding:0 12px;border-radius:17px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#E7E4DD;color:#55524C}
+.under .pc.b{background:#1F1E1B;color:#fff}
+.trip .front{display:flex;align-items:center;width:100%;background:#EEECE7;position:relative;z-index:1}
+#u{padding:0;border-bottom:1px solid #E2DFD8}#u .front{padding:12px 2px}
+.hint{font-size:12px;color:#B4471A;margin:6px 2px 0;display:flex;gap:6px;align-items:center}
+</style></head><body><div class="sb num"><span>9:41</span><span>●●● ▮</span></div>
+<div class="wrap"><div class="top" id="top"><div><div class="h1">11월 운행</div><div class="plate"><b class="num">12가 3456</b>쏘렌토 · 법인</div></div><div class="icon">⌕</div></div>
+<div class="card hero" id="hero"><div class="k">이번 주 주행</div><div class="big num" style="margin-top:6px"><span class="odo" id="odo"></span><small>km</small><span class="chip" id="chip">▲ 38km</span></div>
+<div class="bars" id="bars"></div>
+<div class="split" id="split"><i style="width:78%;background:#E8692E"></i><i style="width:14%;background:#1F1E1B"></i><i style="width:8%;background:#CFCAC0"></i></div>
+<div class="lg"><span><b style="background:#E8692E"></b>업무 78%</span><span><b style="background:#1F1E1B"></b>출퇴근 14%</span><span><b style="background:#CFCAC0"></b>비업무 8%</span></div>
+<div class="tip" id="tip"></div></div>
+<div class="sec" id="sec">오늘<span>전체 보기</span></div><div id="list">
+<div class="trip"><span class="t num">09:12</span><span class="r">풍덕천동<i>→</i>역삼동<span class="tag">업무</span></span><span class="km num">12.4</span></div>
+<div class="trip"><span class="t num">13:40</span><span class="r">역삼동<i>→</i>판교동<span class="tag">업무</span></span><span class="km num">18.9</span></div>
+<div class="trip" id="u"><div class="under"><span class="pc b">업무</span><span class="pc">출퇴근</span><span class="pc">비업무</span></div><div class="front" id="front"><span class="t num">18:05</span><span class="r">판교동<i>→</i>풍덕천동<span class="tag u">미선택</span></span><span class="km num">9.7</span></div></div>
+<div class="hint" id="hint">← 밀어서 목적 고르기</div></div></div>
+<div class="cta" id="cta"><span class="p"></span>운행 시작</div>
+<div class="nav" id="nav"><span class="on">운행</span><span>기록</span><span>리포트</span><span>설정</span></div><div class="finger"></div><div class="grain"></div><script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,d)=>clamp((t-a)/d);
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const ex=x=>{x=clamp(x);return x>=1?1:1-Math.pow(2,-10*x)};
+const sp=(x,k=7,w=11)=>{x=clamp(x);return x>=1?1:1-Math.exp(-k*x)*Math.cos(w*x)};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function rise(el,p,dy=14){el.style.opacity=clamp(p*1.4);el.style.transform=`translateY(${(1-p)*dy}px)`}
+// 기계식 숫자: 값 v, 형식 '000.0'
+function odoBuild(el,fmt){el.innerHTML='';el._cells=[];for(const ch of fmt){if(ch=='.'||ch==','){const d=document.createElement('span');d.className='dot';d.textContent=ch;el.appendChild(d);continue}
+ const c=document.createElement('span');c.className='c';const s=document.createElement('div');s.innerHTML=[0,1,2,3,4,5,6,7,8,9,0].map(n=>`<span>${n}</span>`).join('');c.appendChild(s);el.appendChild(c);el._cells.push(s)}
+ el._dec=(fmt.split('.')[1]||'').length}
+function odoSet(el,v){const n=el._cells.length;const base=v*Math.pow(10,el._dec);for(let i=0;i<n;i++){const p=Math.pow(10,n-1-i);const q=base/p;let d=Math.floor(q)%10;let f=0;
+ if(i==n-1){f=q-Math.floor(q)}else{const lower=(base%p)/p;f=clamp((lower-0.9)*10)}
+ const lead=(Math.floor(q)==0&&i<n-1-el._dec);el._cells[i].style.transform=`translateY(${-(d+f)*1.05}em)`;el._cells[i].parentNode.style.opacity=lead?.28:1}}
+function finger(x,y,show,press){const f=$('.finger');f.style.left=x+'px';f.style.top=y+'px';f.style.opacity=show;f.style.transform=`translate(-50%,-50%) scale(${1-.25*press})`}
+let T0=null;window.CAPTURE=false;
+function loop(ts){if(window.CAPTURE)return;if(T0===null)T0=ts;let t=((ts-T0)/1000)%DUR;render(t);requestAnimationFrame(loop)}
+window.addEventListener('load',()=>{init();requestAnimationFrame(loop)});
+
+const DUR=9;const W=[38,64,22,71,55,0,41.0],D=['월','화','수','목','금','토','오늘'],BZ=[.9,.8,1,.7,.95,0,.76];
+function init(){odoBuild($('#odo'),'000.0');$('#bars').innerHTML=W.map((w,i)=>`<div class="bar"><div class="b ${i==6?'today':''}" style="height:${Math.max(4,w/71*96)}px"><div class="biz" style="height:${BZ[i]*100}%"></div></div><span>${D[i]}</span></div>`).join('')}
+function render(t){
+ rise($('#top'),eo(seg(t,0,.5)),8);
+ const h=ex(seg(t,.05,.7));$('#hero').style.opacity=clamp(h*1.5);$('#hero').style.transform=`translateY(${(1-h)*24}px)`;
+ odoSet($('#odo'),291.0*eo(seg(t,.25,1.5)));
+ const c=sp(seg(t,1.3,.6));$('#chip').style.transform=`scale(${c})`;$('#chip').style.opacity=clamp(c);
+ // 막대: 높이에 따라 다른 스프링, 큰 막대가 조금 늦게 정착
+ $$('.bar .b').forEach((b,i)=>{const p=sp(seg(t,.35+i*.045*(1-i/14),.9),6,10+W[i]/12);b.style.transform=`scaleY(${p})`;b.querySelector('.biz').style.opacity=eo(seg(t,1.4+i*.03,.5))});
+ $$('#split i').forEach((s,i)=>{s.style.transform=`scaleX(${ex(seg(t,1.0+i*.08,.6))})`});
+ // 막대 탭 → 툴팁
+ const bars=$$('.bar .b'),hb=$('#hero').getBoundingClientRect();
+ const tapB=seg(t,2.4,.2)*(1-seg(t,2.85,.15)),prB=clamp(seg(t,2.6,.08)-seg(t,2.68,.1));
+ const bb=bars[3].getBoundingClientRect();
+ const tipOn=ex(seg(t,2.66,.3))*(1-eo(seg(t,3.6,.25)));$('#tip').innerHTML='목 · 71.0km<br><span style="color:#E8692E">업무 70%</span>';
+ $('#tip').style.left=(bb.right-hb.left+10)+'px';$('#tip').style.top=(bb.top-hb.top+18)+'px';$('#tip').style.opacity=tipOn;$('#tip').style.transform=`translateX(${(1-tipOn)*-8}px)`;
+ bars.forEach((b,i)=>{if(i!=6)b.style.background=(i==3&&tipOn>.05)?'#B9B4A9':'#DCD8CF'});
+ rise($('#sec'),eo(seg(t,.45,.5)),10);$$('#list > .trip').forEach((r,i)=>rise(r,eo(seg(t,.5+[0,.05,.09][i],.5)),10));rise($('#hint'),eo(seg(t,1.2,.5)),4);
+ rise($('#cta'),eo(seg(t,.55,.6)),20);rise($('#nav'),eo(seg(t,.55,.6)),20);
+ // 행 밀기: 손가락 따라가다 놓으면 고무줄처럼 열린 자리에 멈춤 → 업무 탭 → 닫히며 저장
+ const fr=$('#front'),ub=$('#u').getBoundingClientRect();
+ const drag=eo(seg(t,4.0,.55));const release=sp(seg(t,4.55,.5),8,14);let x=-drag*250;if(t>4.55)x=-250+(250-232)*release; const close=ex(seg(t,5.55,.4));if(t>5.55)x=-232*(1-close);
+ fr.style.transform=`translateX(${x}px)`;
+ const fx=t<4.6? ub.left+300-drag*250 : (t<5.6? ub.left+180 : ub.left+180);
+ const fShow=seg(t,3.8,.2)*(1-seg(t,4.55,.1))+seg(t,5.1,.15)*(1-seg(t,5.55,.15));
+ const pr=clamp(seg(t,5.3,.08)-seg(t,5.38,.12))+ (t>3.95&&t<4.55?1:0);
+ finger(t<4.7?fx:ub.left+190,ub.top+ub.height/2,fShow,clamp(pr));
+ const done=t>5.6;const tag=$('#front .tag');tag.textContent=done?'업무':'미선택';tag.className='tag'+(done?'':' u');
+ $('#hint').style.visibility=done?'hidden':'visible';
+ if(!done&&t<3.9)tag.style.boxShadow=`0 0 0 ${3+3*Math.sin(t*4)}px rgba(232,105,46,${.12+.08*Math.sin(t*4)})`;else tag.style.boxShadow='none';
+ const tb=bars[6].querySelector('.biz');tb.style.height=(done? (76+24*eo(seg(t,5.7,.6))) : 76)+'%';
+}
+</script></body></html>

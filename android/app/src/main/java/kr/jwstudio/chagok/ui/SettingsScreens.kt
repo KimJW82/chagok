@@ -118,8 +118,7 @@ fun SettingsScreen(vm: AppViewModel) {
     val active by vm.activeTrip.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())) {
-        Text("설정", style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp).semantics { heading() })
+        ScreenTitle("설정", Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
 
         SectionTitle("내 정보")
         Panel {
@@ -178,7 +177,7 @@ fun SettingsScreen(vm: AppViewModel) {
         }
         if (active != null) Text("운행 중에는 할 수 없습니다.", style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 24.dp))
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(120.dp)) // 떠 있는 내비 자리
     }
 
     if (confirmReset) AlertDialog(
@@ -268,7 +267,7 @@ fun ConsentsScreen(vm: AppViewModel) {
         if (consent.active != null) {
             OutlinedButton(
                 onClick = { confirm = true }, enabled = active == null && !busy,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(30.dp),
             ) { Text(if (busy) "처리하는 중…" else "동의 철회", color = if (active == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant) }
         } else {
             BigButton("다시 동의하기", { vm.go(Route.Consent) })
@@ -287,7 +286,7 @@ fun ConsentsScreen(vm: AppViewModel) {
                 InfoRow("동의 일시", fmtDateTime(c.agreedAt), numeric = true)
                 PanelDivider()
                 InfoRow("상태", c.withdrawnAt?.let { "철회함 · ${fmtDateTime(it)}" } ?: "유효",
-                    valueColor = if (c.withdrawnAt == null) LocalChagok.current.good else MaterialTheme.colorScheme.onSurfaceVariant)
+                    valueColor = if (c.withdrawnAt == null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
                 if (session.isServer) {
                     PanelDivider()
                     InfoRow("서버 기록", if (c.serverRecorded) "완료" else "대기 (연결되면 보냅니다)")
@@ -349,7 +348,7 @@ fun NoticesScreen(vm: AppViewModel) {
                     if (i > 0) PanelDivider()
                     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
                         Box(Modifier.padding(top = 7.dp).size(8.dp).clip(CircleShape)
-                            .background(if (n.readAt == null) LocalChagok.current.yellow else MaterialTheme.colorScheme.outlineVariant))
+                            .background(if (n.readAt == null) LocalChagok.current.accent else MaterialTheme.colorScheme.outlineVariant))
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(n.message, style = MaterialTheme.typography.bodyLarge)
@@ -462,7 +461,7 @@ fun ServerScreen(vm: AppViewModel) {
                     scope.launch {
                         result = ping(Repository.normalizeUrl(url)); busy = false
                     }
-                }, enabled = !busy && url.isNotBlank(), modifier = Modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(10.dp)) {
+                }, enabled = !busy && url.isNotBlank(), modifier = Modifier.heightIn(min = 48.dp), shape = RoundedCornerShape(24.dp)) {
                     Text(if (busy) "확인 중…" else "연결 확인")
                 }
                 TextButton(onClick = { url = BuildConfig.DEFAULT_SERVER; result = null }, modifier = Modifier.heightIn(min = 48.dp)) { Text("기본값") }
@@ -504,7 +503,11 @@ fun VehiclesScreen(vm: AppViewModel) {
                 if (i > 0) PanelDivider()
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        PlateChip(v.plate, v.model, onClick = null)
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 40.dp)) {
+                            PlateChip(v.plate)
+                            Spacer(Modifier.width(10.dp))
+                            Text(v.model, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                        }
                         Text("${if (v.ownership == "personal") "개인" else "법인"} 차량 · 계기판 ${fmtOdo(v.odometerKm)} km",
                             style = MaterialTheme.typography.bodyMedium.merge(Tnum), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
