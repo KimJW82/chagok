@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 16 Live Update(기록 중 알림을 잠금화면·상태 표시줄 칩으로). 일반 권한, 사용자에게 묻지 않음 -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- 라이브러리가 끌어올 수 있는 권한을 명시적으로 막는다 -->
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
@@ -25,6 +27,7 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="${cleartext}"
         android:theme="@style/Theme.Chagok"
+        android:enableOnBackInvokedCallback="true"
         tools:targetApi="36">
 
         <activity
@@ -32,7 +35,8 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.Chagok">
+            android:theme="@style/Theme.Chagok"
+        android:enableOnBackInvokedCallback="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

@@ -70,93 +70,55 @@ fun reduceMotion(): Boolean {
     }
 }
 
-/**
- * 시그니처: 주행거리계. 자릿수마다 세로로 굴러 올라간다(120ms, 감속).
- */
+/** 번호판 모양 차량 칩: 실제 번호판 + 차종 */
 @Composable
-fun Odometer(text: String, unit: String = "km", modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurface) {
-    val still = reduceMotion()
-    val style = MaterialTheme.typography.displayLarge.copy(color = color)
-    Row(
-        modifier.semantics(mergeDescendants = true) { contentDescription = "$text $unit" },
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        text.forEachIndexed { i, ch ->
-            // 오른쪽 끝에서부터 같은 자리끼리 비교되도록 key = 뒤에서의 위치
-            val place = text.length - i
-            if (ch.isDigit()) {
-                androidx.compose.runtime.key(place) {
-                    AnimatedContent(
-                        targetState = ch,
-                        transitionSpec = {
-                            if (still) (slideInVertically(tween(0)) { 0 } togetherWith slideOutVertically(tween(0)) { 0 })
-                            else (slideInVertically(tween(120, easing = FastOutSlowInEasing)) { h -> h } togetherWith
-                                slideOutVertically(tween(120, easing = FastOutSlowInEasing)) { h -> -h })
-                        },
-                        modifier = Modifier.clip(RoundedCornerShape(0.dp)),
-                        label = "digit",
-                    ) { d -> Text(d.toString(), style = style, maxLines = 1) }
-                }
-            } else {
-                Text(ch.toString(), style = style, maxLines = 1)
-            }
-        }
-        Spacer(Modifier.width(6.dp))
-        Text(
-            unit, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(bottom = 8.dp),
-        )
-    }
-}
-
-/** 번호판 모양 차량 칩: 흰 바탕, 굵은 숫자, 테두리 */
-@Composable
-fun PlateChip(plate: String, model: String?, onClick: (() -> Unit)?, trailing: @Composable (() -> Unit)? = null) {
-    val shape = RoundedCornerShape(10.dp)
+fun PlateChip(plate: String, model: String?, onClick: (() -> Unit)?, corporate: Boolean = false,
+              modelColor: Color = MaterialTheme.colorScheme.onSurfaceVariant, trailing: @Composable (() -> Unit)? = null) {
     Row(
         Modifier
-            .clip(shape)
+            .clip(RoundedCornerShape(10.dp))
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .defaultMinSize(minHeight = 48.dp)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier
-                .background(Color.White, RoundedCornerShape(8.dp))
-                .border(BorderStroke(2.dp, Palette.Asphalt), RoundedCornerShape(8.dp))
-                .padding(horizontal = 12.dp, vertical = 6.dp)
-        ) {
-            Text(plate, style = MaterialTheme.typography.titleLarge.merge(Tnum).copy(fontWeight = FontWeight.ExtraBold),
-                color = Palette.Asphalt, maxLines = 1)
-        }
+        LicensePlate(plate, corporate)
         if (!model.isNullOrBlank()) {
-            Spacer(Modifier.width(10.dp))
-            Text(model, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Spacer(Modifier.width(12.dp))
+            Text(model, style = MaterialTheme.typography.titleMedium, color = modelColor,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
         }
         trailing?.invoke()
     }
 }
 
-/** 운행목적 칩(표시용). 미선택은 노랑 테두리 + 먹색 글자 */
+/** 목적 색: 점·막대용 */
+@Composable
+fun purposeDot(p: Purpose): Color {
+    val c = LocalChagok.current
+    return when (p) {
+        Purpose.BUSINESS -> c.business
+        Purpose.COMMUTE -> c.commute
+        Purpose.PERSONAL -> c.personal
+        Purpose.UNSET -> c.yellow
+    }
+}
+
+/** 목적 색: 채운 면(흰 글자 4.5:1 이상) + 그 위 글자색 */
+fun purposeFill(p: Purpose): Pair<Color, Color> = when (p) {
+    Purpose.BUSINESS -> Palette.SignGreen to Color.White
+    Purpose.COMMUTE -> Palette.CommuteDeep to Color.White
+    Purpose.PERSONAL -> Palette.RoadGray to Color.White
+    Purpose.UNSET -> Palette.LaneYellow to Palette.OnYellow
+}
+
+/** 운행목적 표시: 작은 색 점 + 라벨 */
 @Composable
 fun PurposeTag(p: Purpose) {
-    val c = LocalChagok.current
-    val (bg, fg, border) = when (p) {
-        Purpose.BUSINESS -> Triple(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer, null)
-        Purpose.COMMUTE -> Triple(c.commute.copy(alpha = 0.14f), MaterialTheme.colorScheme.onSurface, null)
-        Purpose.PERSONAL -> Triple(c.personal.copy(alpha = 0.16f), MaterialTheme.colorScheme.onSurface, null)
-        Purpose.UNSET -> Triple(c.yellow.copy(alpha = 0.18f), MaterialTheme.colorScheme.onSurface, c.yellow)
-    }
-    Box(
-        Modifier
-            .clip(CircleShape)
-            .background(bg)
-            .then(if (border != null) Modifier.border(1.5.dp, border, CircleShape) else Modifier)
-            .padding(horizontal = 10.dp, vertical = 3.dp)
-    ) {
-        Text(p.label, style = MaterialTheme.typography.labelSmall, color = fg, maxLines = 1)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(8.dp).clip(CircleShape).background(purposeDot(p)))
+        Spacer(Modifier.width(6.dp))
+        Text(p.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
     }
 }
 
@@ -247,32 +209,13 @@ fun StatusDot(state: Int, size: Dp = 10.dp) {
     Box(Modifier.size(size).clip(CircleShape).background(c))
 }
 
-/** 큰 주 버튼(전폭, 높이 64dp). 눌리면 살짝 들어갔다 스프링으로 복귀 */
+/** 큰 주 버튼(전폭, 높이 64dp). 알약 모양, 누르면 모서리가 각지며 스프링으로 돌아온다 */
 @Composable
 fun BigButton(
     text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     container: Color = MaterialTheme.colorScheme.primary, content: Color = MaterialTheme.colorScheme.onPrimary,
     enabled: Boolean = true, icon: ImageVector? = null,
-) {
-    val src = remember { MutableInteractionSource() }
-    val pressed by src.collectIsPressedAsState()
-    val still = reduceMotion()
-    val scale by animateFloatAsState(
-        if (pressed && !still) 0.97f else 1f,
-        spring(dampingRatio = 0.7f, stiffness = 600f), label = "press",
-    )
-    androidx.compose.material3.Button(
-        onClick = onClick, enabled = enabled, interactionSource = src,
-        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp)
-            .graphicsLayer { scaleX = scale; scaleY = scale },
-        shape = RoundedCornerShape(10.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 12.dp),
-    ) {
-        if (icon != null) { Icon(icon, null, Modifier.size(24.dp)); Spacer(Modifier.width(10.dp)) }
-        Text(text, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-    }
-}
+) = MorphButton(text, onClick, modifier, container, content, enabled, icon)
 
 /** 노랑 강조 안내 상자(확인 필요) — 한쪽 막대 없이 전체 테두리 */
 @Composable

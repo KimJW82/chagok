@@ -3,7 +3,20 @@ package kr.jwstudio.chagok.ui
 import android.graphics.Color as AColor
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.text.font.FontWeight
+import java.time.YearMonth
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +33,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -72,11 +86,15 @@ import org.osmdroid.views.overlay.Polyline
 
 private enum class RecFilter { ALL, UNSET, FLAGGED }
 
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun RecordsScreen(vm: AppViewModel) {
     val trips by vm.trips.collectAsStateWithLifecycle()
     val vehicles by vm.vehicles.collectAsStateWithLifecycle()
     var filter by rememberSaveable { mutableStateOf(RecFilter.ALL) }
+    LaunchedEffect(vm.recordsUnsetRequest) {
+        if (vm.recordsUnsetRequest) { filter = RecFilter.UNSET; vm.recordsUnsetRequest = false }
+    }
     val all = trips ?: emptyList()
     val unsetN = all.count { it.endedAt != null && it.purposeEnum == Purpose.UNSET }
     val flaggedN = all.count { it.flagList.any { f -> f != "unset_purpose" } }
@@ -86,101 +104,213 @@ fun RecordsScreen(vm: AppViewModel) {
         RecFilter.FLAGGED -> all.filter { it.flagList.any { f -> f != "unset_purpose" } }
     }
     val groups = shown.groupBy { dayKey(it.startedAt) }
-    val plates = vehicles.associate { it.id to it.plate }
+    val plates = if (vehicles.size > 1) vehicles.associate { it.id to it.plate } else emptyMap()
     val c = LocalChagok.current
 
-    Column(Modifier.fillMaxSize()) {
-        Text("기록", style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.statusBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp).semantics { heading() })
-        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            item {
-                FilterChip(filter == RecFilter.ALL, { filter = RecFilter.ALL }, label = { Text("전체 ${all.size}") },
-                    modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp))
-            }
-            item {
-                FilterChip(filter == RecFilter.UNSET, { filter = RecFilter.UNSET }, label = { Text("미선택 $unsetN") },
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = c.yellow, selectedLabelColor = Palette.OnYellow),
-                    border = FilterChipDefaults.filterChipBorder(true, filter == RecFilter.UNSET,
-                        borderColor = if (unsetN > 0) c.yellow else MaterialTheme.colorScheme.outline),
-                    modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp))
-            }
-            if (flaggedN > 0) item {
-                FilterChip(filter == RecFilter.FLAGGED, { filter = RecFilter.FLAGGED }, label = { Text("확인 필요 $flaggedN") },
-                    modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp))
-            }
-        }
-        if (trips != null && shown.isEmpty()) {
-            Column(Modifier.fillMaxWidth().padding(24.dp)) {
-                Text(if (filter == RecFilter.ALL) "아직 운행 기록이 없어요" else "해당하는 운행이 없어요", style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(4.dp))
-                Text(if (filter == RecFilter.ALL) "운행 탭에서 '운행 시작'을 누르면 여기에 날짜별로 쌓입니다." else "다른 필터를 눌러 보세요.",
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+            item(key = "title") {
+                Text("기록", style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 8.dp).semantics { heading() })
+            }
+            item(key = "month") { MonthStrip(all) }
+            item(key = "filters") {
+                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        FilterChip(filter == RecFilter.ALL, { filter = RecFilter.ALL }, label = { Text("전체 ${all.size}") },
+                            shape = CircleShape, modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp))
+                    }
+                    item {
+                        FilterChip(filter == RecFilter.UNSET, { filter = RecFilter.UNSET }, label = { Text("미선택 $unsetN") },
+                            shape = CircleShape,
+                            colors = FilterChipDefaults.filterChipColors(selectedContainerColor = c.yellow, selectedLabelColor = Palette.OnYellow),
+                            border = FilterChipDefaults.filterChipBorder(true, filter == RecFilter.UNSET,
+                                borderColor = if (unsetN > 0) c.yellow else MaterialTheme.colorScheme.outline),
+                            modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp))
+                    }
+                    if (flaggedN > 0) item {
+                        FilterChip(filter == RecFilter.FLAGGED, { filter = RecFilter.FLAGGED }, label = { Text("확인 필요 $flaggedN") },
+                            shape = CircleShape, modifier = Modifier.heightIn(min = 48.dp).padding(vertical = 4.dp))
+                    }
+                }
+            }
+            if (trips != null && shown.isEmpty()) item(key = "empty") {
+                Column(Modifier.fillMaxWidth().padding(24.dp)) {
+                    Text(if (filter == RecFilter.ALL) "아직 운행 기록이 없어요" else "해당하는 운행이 없어요", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(4.dp))
+                    Text(if (filter == RecFilter.ALL) "운행 탭에서 '운행 시작'을 누르면 여기에 날짜별로 쌓입니다." else "다른 필터를 눌러 보세요.",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             groups.forEach { (day, list) ->
-                item(key = "h$day") {
+                stickyHeader(key = "h$day") {
                     Row(
                         Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
-                            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 6.dp),
+                            .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(fmtDateLong(list.first().startedAt), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                        Text("${list.size}건 · ${fmtKm(list.sumOf { it.distanceM })} km",
+                        Text(fmtDateLong(list.first().startedAt), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
+                            modifier = Modifier.weight(1f))
+                        Text("${list.size}건  ${fmtKm(list.sumOf { it.distanceM })} km",
                             style = MaterialTheme.typography.bodySmall.merge(Tnum), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 }
                 items(list, key = { it.id }) { t ->
-                    TripRow(t, plates[t.vehicleId], showSync = vm.session.value.isServer) { vm.go(Route.Trip(t.id)) }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(start = 20.dp))
+                    TripRow(vm, t, plates[t.vehicleId], showSync = vm.session.value.isServer) { vm.go(Route.Trip(t.id)) }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(start = 88.dp))
                 }
             }
         }
     }
 }
 
+/** 이번 달 요약: 총 km, 목적별 비율 막대 하나, 업무사용비율 */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TripRow(t: TripEntity, plate: String?, showSync: Boolean, onClick: () -> Unit) {
-    val c = LocalChagok.current
-    Row(
-        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).heightIn(min = 72.dp)
-            .padding(horizontal = 20.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun MonthStrip(all: List<TripEntity>) {
+    val month = YearMonth.now()
+    val list = all.filter { it.endedAt != null && YearMonth.from(dayKey(it.startedAt)) == month }
+    val total = list.sumOf { it.distanceM }
+    val order = listOf(Purpose.BUSINESS, Purpose.COMMUTE, Purpose.PERSONAL, Purpose.UNSET)
+    val by = order.associateWith { p -> list.filter { it.purposeEnum == p }.sumOf { it.distanceM } }
+    val work = (by[Purpose.BUSINESS] ?: 0) + (by[Purpose.COMMUTE] ?: 0)
+    val ratio = if (total > 0) Math.round(work * 100.0 / total).toInt() else null
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
+            .padding(horizontal = 18.dp, vertical = 16.dp),
     ) {
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    if (t.endedAt == null) "${fmtTime(t.startedAt)} – 기록 중" else "${fmtTime(t.startedAt)} – ${fmtTime(t.endedAt)}",
-                    style = MaterialTheme.typography.titleMedium.merge(Tnum),
-                )
-                if (plate != null) {
-                    Spacer(Modifier.width(8.dp))
-                    Text(plate, style = MaterialTheme.typography.bodySmall.merge(Tnum), color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        Row(verticalAlignment = Alignment.Bottom) {
+            Column(Modifier.weight(1f)) {
+                Text("${month.monthValue}월 ${list.size}건", style = MaterialTheme.typography.titleSmall.merge(Tnum),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(fmtKm(total), style = MaterialTheme.typography.displayMedium.merge(Tnum), maxLines = 1)
+                    Spacer(Modifier.width(4.dp))
+                    Text("km", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 5.dp))
                 }
             }
-            Spacer(Modifier.height(2.dp))
-            Text(if (t.endedAt == null) "운행 중입니다" else routeLine(t), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Spacer(Modifier.height(6.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (t.endedAt == null) {
-                    Box(Modifier.clip(RoundedCornerShape(999.dp)).background(c.yellow).padding(horizontal = 10.dp, vertical = 3.dp)) {
+            Column(horizontalAlignment = Alignment.End) {
+                Text("업무사용비율", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(ratio?.let { "$it%" } ?: "—", style = MaterialTheme.typography.headlineMedium.merge(Tnum),
+                    color = MaterialTheme.colorScheme.primary)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        // 목적별 가로 막대 하나
+        Row(Modifier.fillMaxWidth().height(12.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            order.forEach { p ->
+                val m = by[p] ?: 0
+                if (m > 0) Box(Modifier.weight(m.toFloat()).fillMaxHeight().background(purposeDot(p)))
+            }
+        }
+        if (total > 0) {
+            Spacer(Modifier.height(10.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                order.forEach { p ->
+                    val m = by[p] ?: 0
+                    if (m > 0) Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(purposeDot(p)))
+                        Spacer(Modifier.width(6.dp))
+                        Text("${p.label} ${Math.round(m * 100.0 / total)}%", style = MaterialTheme.typography.bodySmall.merge(Tnum),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TripRow(vm: AppViewModel, t: TripEntity, plate: String?, showSync: Boolean, onClick: () -> Unit) {
+    val c = LocalChagok.current
+    val recording = t.endedAt == null
+    Row(
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).heightIn(min = 76.dp)
+            .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        // 시간 열
+        Column(Modifier.widthIn(min = 56.dp)) {
+            Text(fmtTime(t.startedAt), style = MaterialTheme.typography.titleMedium.merge(Tnum), maxLines = 1)
+            Text(if (recording) "기록 중" else fmtTime(t.endedAt!!), style = MaterialTheme.typography.bodySmall.merge(Tnum),
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(if (recording) "운행 중입니다" else Places.route(t.startAddr, t.endAddr) ?: "주소 없음",
+                style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.height(4.dp))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.Center) {
+                when {
+                    recording -> Box(Modifier.clip(CircleShape).background(c.yellow).padding(horizontal = 10.dp, vertical = 3.dp)) {
                         Text("기록 중", style = MaterialTheme.typography.labelSmall, color = Palette.OnYellow)
                     }
-                } else PurposeTag(t.purposeEnum)
-                if (t.flagList.any { it != "unset_purpose" }) {
-                    Icon(Icons.Rounded.WarningAmber, null, tint = c.yellow, modifier = Modifier.size(18.dp))
-                    Text("확인 필요", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    t.purposeEnum == Purpose.UNSET -> PickPurposeButton(vm, t)
+                    else -> Box(Modifier.heightIn(min = 24.dp), contentAlignment = Alignment.CenterStart) { PurposeTag(t.purposeEnum) }
                 }
-                if (showSync && t.endedAt != null && !t.synced) {
+                if (t.flagList.any { it != "unset_purpose" }) Row(Modifier.heightIn(min = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.WarningAmber, null, tint = c.yellow, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("확인 필요", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (showSync && !recording && !t.synced) Row(Modifier.heightIn(min = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.CloudOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
-                    Text("미전송", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(4.dp))
+                    Text("미전송", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (plate != null) Box(Modifier.heightIn(min = 24.dp), contentAlignment = Alignment.CenterStart) {
+                    Text(plate, style = MaterialTheme.typography.labelMedium.merge(Tnum), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
         Spacer(Modifier.width(12.dp))
-        Text("${fmtKm(t.distanceM)} km", style = MaterialTheme.typography.titleLarge.merge(Tnum))
+        Column(horizontalAlignment = Alignment.End) {
+            Text(fmtKm(t.distanceM), style = MaterialTheme.typography.titleLarge.merge(Tnum).copy(fontWeight = FontWeight.ExtraBold), maxLines = 1)
+            Text("km", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** 미선택 행 안의 작은 노랑 버튼 → 목적 4개 메뉴 한 번에 */
+@Composable
+private fun PickPurposeButton(vm: AppViewModel, t: TripEntity) {
+    var open by remember { mutableStateOf(false) }
+    val buzz = rememberHaptic()
+    Box {
+        Box(
+            Modifier.heightIn(min = 48.dp).clip(CircleShape).clickable(role = Role.Button) { open = true },
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Row(
+                Modifier.clip(CircleShape).background(LocalChagok.current.yellow).padding(start = 12.dp, end = 8.dp, top = 5.dp, bottom = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("목적 선택", style = MaterialTheme.typography.labelMedium, color = Palette.OnYellow)
+                Icon(Icons.Rounded.ArrowDropDown, null, tint = Palette.OnYellow, modifier = Modifier.size(18.dp))
+            }
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = RoundedCornerShape(16.dp)) {
+            listOf(Purpose.BUSINESS, Purpose.COMMUTE, Purpose.PERSONAL, Purpose.UNSET).forEach { p ->
+                DropdownMenuItem(
+                    text = { Text(p.label, style = MaterialTheme.typography.bodyLarge) },
+                    leadingIcon = { Icon(purposeIcon(p), null, tint = purposeDot(p)) },
+                    trailingIcon = if (p == t.purposeEnum) ({ Icon(Icons.Rounded.Check, "지금 값") }) else null,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    onClick = {
+                        open = false
+                        if (p != t.purposeEnum) {
+                            buzz(HapticFeedbackType.Confirm)
+                            vm.launch { vm.repo.saveTripEdits(t.id, p, t.memo, t.odoStartKm, t.odoEndKm); vm.say("목적을 '${p.label}'(으)로 저장했어요") }
+                        }
+                    },
+                )
+            }
+        }
     }
 }
 
@@ -223,9 +353,15 @@ fun TripDetailScreen(vm: AppViewModel, id: String) {
             RouteMap(route, Modifier.fillMaxWidth().height(260.dp))
             Spacer(Modifier.height(16.dp))
             Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.Bottom) {
-                Text("${fmtKm(t.distanceM)} km", style = MaterialTheme.typography.headlineLarge.merge(Tnum))
-                Spacer(Modifier.width(12.dp))
-                PurposeTag(t.purposeEnum)
+                Text(fmtKm(t.distanceM), style = MaterialTheme.typography.displayMedium.merge(Tnum))
+                Spacer(Modifier.width(4.dp))
+                Text("km", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 6.dp))
+                Spacer(Modifier.width(16.dp))
+                Box(Modifier.padding(bottom = 10.dp)) { PurposeTag(t.purposeEnum) }
+            }
+            Places.route(t.startAddr, t.endAddr)?.let {
+                Text(it, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp))
             }
             Spacer(Modifier.height(12.dp))
             Panel {
@@ -257,9 +393,10 @@ fun TripDetailScreen(vm: AppViewModel, id: String) {
                 Box(Modifier.padding(horizontal = 20.dp)) { PurposePicker(purpose) { purpose = it } }
                 SectionTitle("방문처·메모")
                 OutlinedTextField(memo, { memo = it.take(200) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp), maxLines = 3,
+                    shape = RoundedCornerShape(14.dp),
                     placeholder = { Text("예: 거래처 방문(판교)") })
                 SectionTitle("계기판")
-                Box(Modifier.padding(horizontal = 20.dp)) { OdoFields(odoStart, { odoStart = it }, odoEnd, { odoEnd = it }, t.distanceM) }
+                Box(Modifier.padding(horizontal = 20.dp)) { OdoConfirm(odoStart, { odoStart = it }, odoEnd, { odoEnd = it }, t.distanceM) }
                 Spacer(Modifier.height(16.dp))
             }
         }

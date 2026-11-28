@@ -31,6 +31,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.activity.BackEventCompat
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
@@ -48,13 +58,13 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
     val dark = LocalChagok.current.dark
     val view = LocalView.current
 
-    // 상태 표시줄 아이콘: 기록 중 노랑 띠 위에서는 어두운 아이콘
-    val yellowTop = active != null && session.mode != Mode.NONE && vm.stack.last() == Route.Main && vm.tab == Tab.DRIVE
+    // 주행 모드(기록 중 운행 탭)는 테마와 관계없이 아스팔트 → 시스템 막대 아이콘은 밝게
+    val driveMode = active != null && session.mode != Mode.NONE && vm.stack.last() == Route.Main && vm.tab == Tab.DRIVE
     SideEffect {
         val w = (view.context as? Activity)?.window ?: return@SideEffect
         WindowCompat.getInsetsController(w, view).apply {
-            isAppearanceLightStatusBars = yellowTop || !dark
-            isAppearanceLightNavigationBars = !dark
+            isAppearanceLightStatusBars = !driveMode && !dark
+            isAppearanceLightNavigationBars = !driveMode && !dark
         }
     }
 
@@ -64,7 +74,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
             !consent.loaded -> Box(Modifier.fillMaxSize())
             consent.neverAsked -> ConsentScreen(vm, onDone = {})
             !session.permissionsAsked -> PermissionScreen(onDone = { markPermissionsAsked() })
-            else -> MainArea(vm)
+            else -> MainArea(vm, driveMode)
         }
     }
 }
@@ -72,9 +82,18 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
 private fun markPermissionsAsked() = kr.jwstudio.chagok.data.Graph.prefs.update { copy(permissionsAsked = true) }
 
 @Composable
-private fun MainArea(vm: AppViewModel) {
+private fun MainArea(vm: AppViewModel, driveMode: Boolean) {
     val route = vm.stack.last()
-    BackHandler(enabled = vm.stack.size > 1) { vm.back() }
+    // 예측형 뒤로가기: 손가락을 따라 화면이 살짝 작아지며 물러난다(놓으면 뒤로, 취소하면 제자리)
+    var backProgress by remember { mutableFloatStateOf(0f) }
+    var backEdgeLeft by remember { mutableStateOf(true) }
+    PredictiveBackHandler(enabled = vm.stack.size > 1) { events ->
+        try {
+            events.collect { backProgress = it.progress; backEdgeLeft = it.swipeEdge == BackEventCompat.EDGE_LEFT }
+            vm.back()
+        } finally { backProgress = 0f }
+    }
+    val still = reduceMotion()
     BackHandler(enabled = vm.stack.size == 1 && vm.tab != Tab.DRIVE) { vm.tab = Tab.DRIVE }
 
     val snack = remember { SnackbarHostState() }
@@ -91,8 +110,15 @@ private fun MainArea(vm: AppViewModel) {
         contentWindowInsets = WindowInsets(0),
         bottomBar = {
             if (route == Route.Main) {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    val colors = NavigationBarItemDefaults.colors(
+                // 주행 모드로 바뀔 때 화면 전환(240ms)과 같은 박자로 색이 바뀐다
+                val navBg by androidx.compose.animation.animateColorAsState(
+                    if (driveMode) Palette.Road else MaterialTheme.colorScheme.surfaceContainerLow,
+                    androidx.compose.animation.core.tween(if (still) 0 else 240), label = "navBg")
+                NavigationBar(containerColor = navBg) {
+                    val colors = if (driveMode) NavigationBarItemDefaults.colors(
+                        indicatorColor = Palette.Road2, selectedIconColor = Color.White, selectedTextColor = Color.White,
+                        unselectedIconColor = Palette.DSub, unselectedTextColor = Palette.DSub,
+                    ) else NavigationBarItemDefaults.colors(
                         indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                         selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         selectedTextColor = MaterialTheme.colorScheme.onSurface,
@@ -122,7 +148,17 @@ private fun MainArea(vm: AppViewModel) {
             }
         },
     ) { pad ->
-        Box(Modifier.padding(pad).fillMaxSize()) {
+        val density = LocalDensity.current
+        Box(
+            Modifier.padding(pad).fillMaxSize().graphicsLayer {
+                if (!still && backProgress > 0f) {
+                    val p = backProgress
+                    scaleX = 1f - 0.1f * p; scaleY = 1f - 0.1f * p
+                    translationX = with(density) { (if (backEdgeLeft) 1 else -1) * 24.dp.toPx() } * p
+                    shape = RoundedCornerShape(32.dp * p); clip = true
+                }
+            },
+        ) {
             AnimatedContent(
                 targetState = route,
                 transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },

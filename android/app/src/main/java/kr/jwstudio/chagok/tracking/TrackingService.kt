@@ -14,6 +14,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import androidx.core.graphics.drawable.IconCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
@@ -289,13 +290,17 @@ class TrackingService : LifecycleService() {
             PendingIntent.FLAG_IMMUTABLE)
         val paused = t?.isPaused == true
         val km = fmtKm(acc.totalM)
-        val title = if (paused) "일시정지 중 · 위치를 모으지 않아요" else "기록 중 $km km"
         val mins = t?.let { ((System.currentTimeMillis() - it.startedAt - it.pausedMs) / 60_000).coerceAtLeast(0) }
+        val title = when {
+            paused -> "일시정지 중 · 위치를 모으지 않아요"
+            mins == null || mins < 1 -> "기록 중 $km km"
+            else -> "기록 중 $km km · ${mins}분"
+        }
         val text = when {
             t == null -> "운행 기록 준비 중"
             paused -> "지금까지 $km km. 다시 시작하면 이어서 기록해요."
             mins == null || mins < 1 -> "방금 운행을 시작했어요. 끝나면 '운행 종료'를 눌러 주세요."
-            else -> "${mins}분째 운행 중. 끝나면 '운행 종료'를 눌러 주세요."
+            else -> "끝나면 '운행 종료'를 눌러 주세요."
         }
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_tracking)
@@ -313,6 +318,22 @@ class TrackingService : LifecycleService() {
                     if (paused) addAction(0, "다시 시작", pending(ACTION_RESUME, 2))
                     else addAction(0, "일시정지", pending(ACTION_PAUSE, 3))
                     addAction(0, "운행 종료", pending(ACTION_STOP, 1))
+                    // Android 16 Live Update: 잠금화면·상태 표시줄 칩에 '12.4 km'. 표시만 바꾸고 기록 로직은 그대로.
+                    if (Build.VERSION.SDK_INT >= 36) {
+                        // 막대는 주행거리계의 10 km 한 바퀴: 다음 10 km 눈금까지 채워 간다
+                        val lap = 10_000L
+                        val max = ((acc.totalM / lap) + 1) * lap
+                        setStyle(
+                            NotificationCompat.ProgressStyle()
+                                .addProgressSegment(NotificationCompat.ProgressStyle.Segment(max.toInt())
+                                    .setColor(ContextCompat.getColor(this@TrackingService, R.color.sign_green)))
+                                .setProgress(acc.totalM.coerceAtMost(max).toInt())
+                                .setStyledByProgress(true)
+                                .setProgressTrackerIcon(IconCompat.createWithResource(this@TrackingService, R.drawable.ic_stat_tracking))
+                        )
+                        setRequestPromotedOngoing(!paused)
+                        setShortCriticalText(if (paused) "일시정지" else "$km km")
+                    }
                 }
             }
             .build()

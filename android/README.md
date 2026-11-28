@@ -11,7 +11,7 @@ Windows(git-bash) 기준. Android SDK `C:\Android\Sdk`, JDK 21 `C:\Android\jdk-2
 cd android
 export JAVA_HOME=C:/Android/jdk-21 ANDROID_HOME=C:/Android/Sdk
 ./gradlew.bat assembleDebug          # → app/build/outputs/apk/debug/app-debug.apk
-./gradlew.bat testDebugUnitTest      # 거리·필터·polyline·단순화·계기판 제안 단위 테스트(22개)
+./gradlew.bat testDebugUnitTest      # 거리·필터·polyline·단순화·계기판 제안·주소 줄이기 단위 테스트(25개)
 cp app/build/outputs/apk/debug/app-debug.apk out/chagok-debug.apk
 ```
 

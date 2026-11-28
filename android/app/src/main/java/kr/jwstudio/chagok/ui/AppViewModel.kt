@@ -66,6 +66,10 @@ class AppViewModel : ViewModel() {
     fun back(): Boolean = if (stack.size > 1) { stack.removeAt(stack.lastIndex); true } else false
     fun resetNavigation() { stack.clear(); stack.add(Route.Main); tab = Tab.DRIVE }
 
+    /** 운행 탭의 노랑 알림 줄 → 기록 탭을 '미선택' 필터로 연다 */
+    var recordsUnsetRequest by mutableStateOf(false)
+    fun showUnsetRecords() { recordsUnsetRequest = true; tab = Tab.RECORDS }
+
     // ---------- 한 줄 알림(스낵바) ----------
     var message by mutableStateOf<String?>(null)
     fun say(m: String) { message = m }

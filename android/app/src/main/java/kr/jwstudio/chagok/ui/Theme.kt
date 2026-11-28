@@ -52,6 +52,13 @@ object Palette {
     val DPrimary = Color(0xFF4FC08F)
     val DYellow = Color(0xFFFFC72C)
     val DLine = Color(0xFF2C322F)
+
+    // 도로·계기판 소재 (v2) — 테마와 관계없이 같은 값
+    val Road = Color(0xFF15181B)
+    val Road2 = Color(0xFF23282D)
+    val DrumGap = Color(0xFF0B0D0F)
+    val PlateCorp = Color(0xFFC5D84F)
+    val CommuteDeep = Color(0xFF2F6F8D)
 }
 
 /** Material 역할에 없는 브랜드 색 */
@@ -130,11 +137,11 @@ private fun ts(size: Int, w: FontWeight, lh: Float = 1.45f) =
         lineBreak = KoreanBreak, localeList = LocaleList("ko-KR"))
 
 private val Type = Typography(
-    displayLarge = ts(48, FontWeight.ExtraBold, 1.15f).copy(fontFeatureSettings = "tnum"),
-    displayMedium = ts(32, FontWeight.ExtraBold, 1.2f),
-    displaySmall = ts(24, FontWeight.ExtraBold, 1.25f),
-    headlineLarge = ts(32, FontWeight.ExtraBold, 1.2f),
-    headlineMedium = ts(24, FontWeight.ExtraBold, 1.3f),
+    displayLarge = ts(48, FontWeight.ExtraBold, 1.15f).copy(fontFeatureSettings = "tnum", letterSpacing = (-1).sp),
+    displayMedium = ts(32, FontWeight.ExtraBold, 1.2f).copy(letterSpacing = (-0.6).sp),
+    displaySmall = ts(24, FontWeight.ExtraBold, 1.25f).copy(letterSpacing = (-0.4).sp),
+    headlineLarge = ts(32, FontWeight.ExtraBold, 1.2f).copy(letterSpacing = (-0.6).sp),
+    headlineMedium = ts(24, FontWeight.ExtraBold, 1.3f).copy(letterSpacing = (-0.4).sp),
     headlineSmall = ts(20, FontWeight.ExtraBold, 1.35f),
     titleLarge = ts(20, FontWeight.SemiBold, 1.35f),
     titleMedium = ts(16, FontWeight.SemiBold),
@@ -201,3 +208,13 @@ fun fmtTime(ms: Long): String = DateTimeFormatter.ofPattern("HH:mm").format(Inst
 fun fmtDateLong(ms: Long): String = DateTimeFormatter.ofPattern("M월 d일 (E)", Locale.KOREAN).format(Instant.ofEpochMilli(ms).atZone(KST))
 fun fmtDateTime(ms: Long): String = DateTimeFormatter.ofPattern("yyyy년 M월 d일 HH:mm", Locale.KOREAN).format(Instant.ofEpochMilli(ms).atZone(KST))
 fun dayKey(ms: Long) = Instant.ofEpochMilli(ms).atZone(KST).toLocalDate()
+
+/** 오늘 / 어제 / 11월 26일 */
+fun fmtRelDay(ms: Long): String {
+    val d = dayKey(ms); val today = java.time.LocalDate.now()
+    return when (d) {
+        today -> "오늘"
+        today.minusDays(1) -> "어제"
+        else -> DateTimeFormatter.ofPattern("M월 d일", Locale.KOREAN).format(d)
+    }
+}

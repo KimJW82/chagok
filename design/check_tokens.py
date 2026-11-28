@@ -19,6 +19,8 @@ pairs = {  # Kotlin 이름 : (라이트/다크, CSS 변수)
     "StopRed": (L, "--cg-red"), "Slate": (L, "--cg-slate"), "CommuteBlue": (L, "--cg-purpose-commute"),
     "DBg": (D, "--cg-paper"), "DSurface": (D, "--cg-surface"), "DText": (D, "--cg-ink"),
     "DSub": (D, "--cg-ink-2"), "DPrimary": (D, "--cg-green"), "DYellow": (D, "--cg-yellow"), "DLine": (D, "--cg-line"),
+    "Road": (L, "--cg-road"), "Road2": (L, "--cg-road-2"), "DrumGap": (L, "--cg-drum-gap"),
+    "PlateCorp": (L, "--cg-plate-corp"), "CommuteDeep": (L, "--cg-commute-deep"),
 }
 bad = [(k, kt_colors.get(k), src.get(var), var) for k, (src, var) in pairs.items() if kt_colors.get(k) != src.get(var)]
 for k, a, b, var in bad:

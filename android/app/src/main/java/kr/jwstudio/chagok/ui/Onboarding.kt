@@ -5,6 +5,31 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.rounded.North
+import androidx.compose.material.icons.rounded.NorthEast
+import androidx.compose.material.icons.rounded.TurnRight
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -82,65 +107,62 @@ fun StartFlow(vm: AppViewModel) {
     }
 }
 
-/** 쌓인 기록 3줄(앱 아이콘과 같은 모양) */
-@Composable
-private fun StackMark() {
-    val c = LocalChagok.current
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(Modifier.width(64.dp).height(12.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.primary))
-        Box(Modifier.width(48.dp).height(12.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.primary))
-        Box(Modifier.width(28.dp).height(12.dp).clip(RoundedCornerShape(4.dp)).background(c.yellow))
-    }
-}
-
 @Composable
 private fun WelcomeScreen(vm: AppViewModel, onJoin: () -> Unit, onLogin: () -> Unit, onLocal: () -> Unit) {
     val session by vm.session.collectAsStateWithLifecycle()
     var editUrl by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+        // 선택지는 엄지가 닿는 아래쪽에. 글꼴이 커져 넘치면 스크롤
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(horizontal = 20.dp),
         ) {
-            Spacer(Modifier.height(56.dp))
-            StackMark()
-            Spacer(Modifier.height(24.dp))
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(48.dp))
+            Wordmark(large = true)
+            Spacer(Modifier.height(14.dp))
             Text("업무용 차량 운행을 버튼 한 번으로 기록하고, 국세청 운행기록부로 남깁니다.",
                 style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(40.dp))
-            Text("회사에서 초대 코드를 받았다면", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text("관리자가 보낸 6자리 코드로 가입하면 회사 차량이 바로 보입니다.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(24.dp))
-            Text("혼자 쓰는 개인사업자라면", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text("서버 없이 이 폰에만 기록합니다. 차량은 직접 등록합니다.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(36.dp))
+            Spacer(Modifier.weight(1f))
+            Text("어디로 갈까요?", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(12.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SignChoice(true, Icons.Rounded.North, "초대 코드로 가입", "회사에서 받은 6자리 코드", onJoin)
+                SignChoice(false, Icons.Rounded.NorthEast, "이미 가입했어요", "이메일로 로그인", onLogin)
+                SignChoice(false, Icons.Rounded.TurnRight, "서버 없이 혼자 쓰기", "개인사업자 · 이 폰에만 저장", onLocal)
+            }
+            Spacer(Modifier.height(16.dp))
         }
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            BigButton("초대 코드로 가입", onJoin)
-            OutlinedButton(onClick = onLogin, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp), shape = RoundedCornerShape(10.dp)) {
-                Text("이미 가입했어요 · 로그인", style = MaterialTheme.typography.labelLarge)
-            }
-            TextButton(onClick = onLocal, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text("서버 없이 혼자 쓰기", style = MaterialTheme.typography.labelLarge)
-            }
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) { editUrl = true }
-                    .heightIn(min = 48.dp).padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
-            ) {
-                Text("서버 ${session.serverUrl} · 바꾸기", style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
-            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).clip(RoundedCornerShape(10.dp))
+                .clickable(role = Role.Button) { editUrl = true }.heightIn(min = 48.dp).padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
+        ) {
+            Text("서버 ${session.serverUrl} · 바꾸기", style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
         }
     }
     if (editUrl) ServerUrlDialog(session.serverUrl, onDismiss = { editUrl = false }) { url ->
         kr.jwstudio.chagok.data.Graph.prefs.update { copy(serverUrl = Repository.normalizeUrl(url)) }
         editUrl = false
+    }
+}
+
+/** 방향표지 모양 선택지: 이름 왼쪽, 큰 방향 화살표 오른쪽 */
+@Composable
+private fun SignChoice(filled: Boolean, arrow: ImageVector, title: String, sub: String, onClick: () -> Unit) {
+    val ink = if (filled) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.primary
+    SignPanel(Modifier.fillMaxWidth(), filled = filled, onClick = onClick,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), color = ink)
+                Text(sub, style = MaterialTheme.typography.bodyMedium, color = if (filled) ink else MaterialTheme.colorScheme.onSurface)
+            }
+            Spacer(Modifier.width(12.dp))
+            Icon(arrow, null, tint = ink, modifier = Modifier.size(40.dp))
+        }
     }
 }
 
@@ -279,22 +301,181 @@ fun VehicleFields(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
 }
 
+/** 혼자 쓰기 설정: 한 화면에 하나씩 묻는다 (이름 → 차량 → 계기판 → 완료) */
 @Composable
 private fun LocalSetupScreen(vm: AppViewModel, onBack: () -> Unit) {
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    var forward by remember { mutableStateOf(true) }
     var name by rememberSaveable { mutableStateOf("") }
     var plate by rememberSaveable { mutableStateOf("") }
     var model by rememberSaveable { mutableStateOf("") }
     var own by rememberSaveable { mutableStateOf("personal") }
     var odo by rememberSaveable { mutableStateOf("") }
-    val valid = plate.isNotBlank() && odo.toDoubleOrNull() != null
-    FormScaffold("혼자 쓰기", onBack, bottom = {
-        BigButton("시작하기", { vm.launch { vm.repo.startLocal(name, plate, model, own, odo.toDouble()) } }, enabled = valid)
-    }) {
-        Text("기록은 이 폰에만 저장되고 어디에도 보내지 않습니다. 앱을 지우면 기록도 지워집니다.",
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        OutlinedTextField(name, { name = it }, label = { Text("이름 (운행기록부 '사용자'에 들어갑니다)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        Text("첫 차량", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
-        VehicleFields(plate, { plate = it }, model, { model = it }, own, { own = it }, odo, { odo = it })
+    var busy by remember { mutableStateOf(false) }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val still = reduceMotion()
+    val total = 4
+    fun go(to: Int) { forward = to > step; if (to == 2 || to == 3) keyboard?.hide(); step = to }
+    BackHandler(enabled = step > 0) { go(step - 1) }
+
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(end = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = { if (step == 0) onBack() else go(step - 1) }) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "뒤로")
+            }
+            StepProgress(step, total, Modifier.weight(1f))
+            Spacer(Modifier.width(12.dp))
+            Text("${step + 1}/$total", style = MaterialTheme.typography.labelLarge.merge(Tnum), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        AnimatedContent(
+            targetState = step,
+            transitionSpec = {
+                if (still) fadeIn(tween(120)) togetherWith fadeOut(tween(90))
+                else {
+                    val dir = if (forward) 1 else -1
+                    (slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { it / 5 * dir } + fadeIn(tween(200))) togetherWith
+                        (slideOutHorizontally(tween(200, easing = FastOutSlowInEasing)) { -it / 6 * dir } + fadeOut(tween(140)))
+                }
+            },
+            modifier = Modifier.weight(1f), label = "setupStep",
+        ) { s ->
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
+                Spacer(Modifier.height(16.dp))
+                when (s) {
+                    0 -> {
+                        StepTitle("운행기록부에 들어갈\n이름을 알려 주세요", "국세청 서식의 '사용자' 칸에 들어갑니다. 나중에 바꿀 수 있어요.")
+                        val fr = remember { FocusRequester() }
+                        OutlinedTextField(name, { name = it.take(30) }, singleLine = true, placeholder = { Text("예: 박서준") },
+                            textStyle = MaterialTheme.typography.headlineSmall, shape = RoundedCornerShape(14.dp),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onNext = { go(1) }),
+                            modifier = Modifier.fillMaxWidth().focusRequester(fr))
+                        LaunchedEffect(Unit) { runCatching { fr.requestFocus() } }
+                    }
+                    1 -> {
+                        StepTitle("어떤 차를 운행하나요?", "번호판에 적힌 그대로 넣어 주세요.")
+                        LicensePlate(plate, own == "corporate", Modifier.fillMaxWidth(), large = true, placeholder = "12가 3456")
+                        Spacer(Modifier.height(20.dp))
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            OutlinedTextField(plate, { plate = it.take(12) }, label = { Text("차량 번호") }, singleLine = true,
+                                modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
+                                textStyle = MaterialTheme.typography.titleLarge.merge(Tnum),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next))
+                            OutlinedTextField(model, { model = it.take(30) }, label = { Text("차종 (예: 쏘나타)") }, singleLine = true,
+                                modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keyboard?.hide() }))
+                            OwnershipPicker(own) { own = it }
+                        }
+                    }
+                    2 -> {
+                        StepTitle("지금 계기판\n누적거리는요?", "운행기록부의 '주행 전 계기판 거리'가 여기서 이어집니다.")
+                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            OdometerDrum(odo.toDoubleOrNull() ?: 0.0, intDigits = 6, decimals = 1, cellHeight = 60.dp)
+                            Spacer(Modifier.height(8.dp))
+                            Text(if (odo.isBlank()) "아래 숫자를 눌러 넣어 주세요" else "$odo km",
+                                style = MaterialTheme.typography.bodyMedium.merge(Tnum), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(Modifier.height(20.dp))
+                        OdoKeypad(odo) { odo = it }
+                    }
+                    else -> {
+                        StepTitle("준비됐어요", "기록은 이 폰에만 저장되고 어디에도 보내지 않습니다. 앱을 지우면 기록도 지워집니다.")
+                        SignPanel(Modifier.fillMaxWidth()) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                LicensePlate(plate, own == "corporate")
+                                Spacer(Modifier.width(12.dp))
+                                Text(model.ifBlank { if (own == "corporate") "법인 차량" else "개인 차량" }, style = MaterialTheme.typography.titleMedium,
+                                    color = androidx.compose.ui.graphics.Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                            Spacer(Modifier.height(12.dp))
+                            SignLine("운전자", name.ifBlank { "—" }, "")
+                            SignLine("계기판", fmtOdo(odo.toDoubleOrNull()), "km")
+                        }
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+            }
+        }
+        Box(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
+            when (step) {
+                0 -> MorphButton(if (name.isBlank()) "건너뛰기" else "다음", { go(1) })
+                1 -> MorphButton("다음", { go(2) }, enabled = plate.isNotBlank())
+                2 -> MorphButton("다음", { go(3) }, enabled = odo.toDoubleOrNull() != null)
+                else -> MorphButton(if (busy) "준비하는 중…" else "시작하기", {
+                    busy = true
+                    vm.launch(onError = { vm.say(it); busy = false }) { vm.repo.startLocal(name, plate, model, own, odo.toDouble()) }
+                }, enabled = !busy && plate.isNotBlank() && odo.toDoubleOrNull() != null,
+                    haptic = androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StepTitle(title: String, sub: String) {
+    Text(title, style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
+    Spacer(Modifier.height(8.dp))
+    Text(sub, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Spacer(Modifier.height(24.dp))
+}
+
+/** 단계 진행 표시: 칸 n개, 지난 칸·지금 칸은 초록 */
+@Composable
+private fun StepProgress(step: Int, total: Int, modifier: Modifier = Modifier) {
+    Row(modifier.semantics(mergeDescendants = true) { contentDescription = "${total}단계 중 ${step + 1}단계" },
+        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        repeat(total) { i ->
+            val col by androidx.compose.animation.animateColorAsState(
+                if (i <= step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant, tween(220), label = "seg")
+            Box(Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)).background(col))
+        }
+    }
+}
+
+/** 계기판 입력용 숫자 키패드 (정수 6자리 + 소수 1자리) */
+@Composable
+private fun OdoKeypad(value: String, onChange: (String) -> Unit) {
+    val buzz = rememberHaptic()
+    fun press(k: String) {
+        buzz(androidx.compose.ui.hapticfeedback.HapticFeedbackType.SegmentFrequentTick)
+        val v = when (k) {
+            "del" -> value.dropLast(1)
+            "." -> if (value.contains('.')) value else (value.ifEmpty { "0" } + ".")
+            else -> {
+                val dot = value.indexOf('.')
+                when {
+                    dot >= 0 && value.length - dot > 1 -> value            // 소수 1자리까지
+                    dot < 0 && value.length >= 6 -> value                 // 정수 6자리까지
+                    value == "0" -> k
+                    else -> value + k
+                }
+            }
+        }
+        onChange(v)
+    }
+    val keys = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf(".", "0", "del"))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        keys.forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { k ->
+                    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                    val pressed by src.collectIsPressedAsState()
+                    val bg by androidx.compose.animation.animateColorAsState(
+                        if (pressed) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+                        tween(if (pressed) 60 else 180), label = "key")
+                    Box(
+                        Modifier.weight(1f).heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(bg)
+                            .clickable(interactionSource = src, indication = null, role = Role.Button) { press(k) }
+                            .semantics { contentDescription = when (k) { "del" -> "지우기"; "." -> "소수점"; else -> k } },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (k == "del") Icon(Icons.AutoMirrored.Rounded.Backspace, null)
+                        else Text(k, style = MaterialTheme.typography.headlineSmall.merge(Tnum))
+                    }
+                }
+            }
+        }
     }
 }
 
