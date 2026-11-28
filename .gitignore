@@ -17,3 +17,6 @@ local.properties
 *.keystore
 android/out/
 .astro/
+
+# 남의 앱 참고 영상(저작권) — 로컬에만
+docs/mockups/ref60/
