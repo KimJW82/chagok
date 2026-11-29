@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>차곡 — 아이콘·스플래시 시안 v2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+:root{--bone:#EEECE7;--card:#F7F6F2;--ink:#1F1E1B;--sub:#77736B;--line:#E2DFD8;--or:#E8692E;--orb:#FF7A3D;--night:#171614}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);font-family:Pretendard,'Noto Sans KR',sans-serif;color:var(--ink);padding:40px 48px;width:1560px}
+h1{font-size:28px;margin:0 0 8px;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:0 0 28px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.col h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.col h2 .tag{font-size:11px;background:var(--ink);color:#fff;border-radius:20px;padding:3px 8px;margin-left:6px;vertical-align:3px}
+.col p.d{color:var(--sub);font-size:13.5px;margin:0 0 14px;line-height:1.5;min-height:40px}
+.phone{width:300px;height:620px;border-radius:40px;background:var(--night);position:relative;overflow:hidden;
+ box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 2px rgba(40,30,20,.12),0 24px 48px -16px rgba(40,30,20,.35)}
+.phone svg{position:absolute;inset:0}
+.replay{margin:12px 0 16px;font:600 13px Pretendard;border:0;background:var(--card);border-radius:20px;padding:8px 14px;cursor:pointer;
+ box-shadow:0 1px 2px rgba(40,30,20,.12)}
+.icons{display:flex;gap:18px;align-items:flex-end;background:var(--card);border-radius:18px;padding:16px 18px;
+ box-shadow:0 1px 2px rgba(40,30,20,.1),0 12px 24px -16px rgba(40,30,20,.25)}
+.icons figure{margin:0;text-align:center;font-size:11px;color:var(--sub)}
+.icons figure svg{display:block;margin:0 auto 6px}
+.note{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.note div{background:var(--card);border-radius:18px;padding:16px 18px;font-size:13.5px;line-height:1.6;color:#3a3833}
+.note b{color:var(--ink)}
+</style></head>
+<body>
+<h1>차곡 — 아이콘 · 스플래시 시안 v2</h1>
+<p class="lead">기존 '세 줄'은 평면이라 단조로웠습니다. 드라이브온처럼 입체(30° 아이소메트릭)로 "기록이 차곡차곡 쌓인다"를 형상화했습니다. 색은 승인된 A4(차콜 · 뼈색 · 주황). 각 화면은 실제 길이(약 1.6초)로 움직입니다.</p>
+<div class="cols">
+ <div class="col"><h2>A. 쌓이는 장부<span class="tag">추천</span></h2>
+  <p class="d">운행 기록 판 세 장이 위에서 떨어져 차곡차곡 쌓이고, 맨 위 주황 판에 오늘의 경로가 빛나며 그려집니다.</p>
+  <div class="phone"><svg id="pA" viewBox="0 0 300 620"></svg></div>
+  <button class="replay" onclick="play('A')">↻ 다시 보기</button>
+  <div class="icons" id="iA"></div></div>
+ <div class="col"><h2>B. 길 끝에 쌓이는 기록</h2>
+  <p class="d">입체 도로 위로 주황 경로가 달려가고, 도착한 자리에 기록 판이 톡톡 쌓입니다. 운전 앱이라는 게 바로 읽힙니다.</p>
+  <div class="phone"><svg id="pB" viewBox="0 0 300 620"></svg></div>
+  <button class="replay" onclick="play('B')">↻ 다시 보기</button>
+  <div class="icons" id="iB"></div></div>
+ <div class="col"><h2>C. 도장 찍는 운행일지</h2>
+  <p class="d">장부 한 장에 운행 줄이 차례로 채워지고, 마지막에 주황 '차곡' 도장이 쾅 찍힙니다. 세무·장부 느낌이 강합니다.</p>
+  <div class="phone"><svg id="pC" viewBox="0 0 300 620"></svg></div>
+  <button class="replay" onclick="play('C')">↻ 다시 보기</button>
+  <div class="icons" id="iC"></div></div>
+</div>
+<div class="note">
+ <div><b>왜 A를 추천하나</b><br>앱 이름(차곡차곡)과 하는 일(운행 기록)을 한 그림에 담고, 48px로 줄여도 '쌓인 판 + 주황'이 또렷합니다. 앱 안의 어두운 히어로 카드·경로선과도 그대로 이어집니다.</div>
+ <div><b>모션 규칙</b><br>안드로이드 기본 스플래시(최대 1초)는 판이 쌓이는 장면까지, 이어지는 앱 인트로에서 경로·글자가 나옵니다. 탭하면 건너뛰고, '애니메이션 제거' 설정이면 마지막 장면만.</div>
+ <div><b>빛은 한 곳만</b><br>빛(글로우)은 경로선·끝점에만 씁니다. 글자·판 테두리에는 빛을 넣지 않아 'AI 티'를 피합니다(Unslop 기준).</div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#34312C"/><stop offset=".55" stop-color="#22211E"/><stop offset="1" stop-color="#171614"/></radialGradient>
+ <radialGradient id="ink" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#E8692E" stop-opacity=".0"/><stop offset="1" stop-color="#E8692E" stop-opacity=".0"/></radialGradient>
+</defs></svg>
+<script>
+const C30=Math.cos(Math.PI/6);
+const P=(x,y,z)=>[(x-y)*C30,(x+y)*0.5-z];
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const poly=(a,f,ex='')=>`<polygon points="${pts(a)}" fill="${f}" ${ex}/>`;
+const BONE=['#F2F0EB','#CFCBC2','#B6B1A6'], ORANGE=['#FF7A3D','#D65F27','#B44C1C'], DARK=['#4A463F','#2E2B27','#23211D'];
+function box(x,y,z,w,d,h,c){
+  const t=[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const l=[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const r=[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)];
+  return poly(l,c[1])+poly(r,c[2])+poly(t,c[0]);
+}
+// 윗면 평면 좌표계(local x,y) → 아이소 화면
+const topM=z=>`matrix(${C30},0.5,${-C30},0.5,0,${-z})`;
+const clamp=v=>Math.max(0,Math.min(1,v));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const eo=p=>1-Math.pow(1-p,4);              // 브랜드 감속
+const back=p=>{const s=1.6;p-=1;return p*p*((s+1)*p+s)+1};
+function drop(p){ if(p<=0)return 1; if(p<.62){const q=p/.62;return 1-q*q;} const q=(p-.62)/.38; return -Math.sin(q*Math.PI)*.05*(1-q); }
+function bezier(p0,p1,p2,p3,n){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]])}return o}
+function routeD(a){return 'M'+a.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}
+function partial(a,f){const n=Math.max(1,Math.round((a.length-1)*f));return a.slice(0,n+1)}
+const _m=document.createElementNS('http://www.w3.org/2000/svg','svg');_m.setAttribute('style','position:absolute;left:-9999px');document.body.appendChild(_m);
+const _bb={};
+function fitT(key,scene,cx,cy,maxW,maxH){
+  if(!_bb[key]){_m.innerHTML='<g>'+scene(9999,{icon:key.endsWith('i')})+'</g>';_bb[key]=_m.firstChild.getBBox();}
+  const b=_bb[key];const k=Math.min(maxW/b.width,maxH/b.height);
+  return `translate(${(cx-(b.x+b.width/2)*k).toFixed(1)},${(cy-(b.y+b.height/2)*k).toFixed(1)}) scale(${k.toFixed(3)})`;
+}
+const bgRect='<rect width="300" height="620" fill="url(#bg)"/>';
+function word(t,a,y,size=30,sub=true){
+  const p=eo(prog(t,a,420));
+  return `<g opacity="${p}" transform="translate(0,${(1-p)*14})">
+   <text x="150" y="${y}" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="${size}" letter-spacing="-1" fill="#EEECE7">차곡</text>
+   ${sub?`<text x="150" y="${y+22}" text-anchor="middle" font-family="Pretendard" font-weight="600" font-size="12" fill="#8A867D" letter-spacing=".5">업무용 차량 운행일지</text>`:''}</g>`;
+}
+
+// ---------- A ----------
+const A_ROUTE=bezier([8,70],[40,70],[50,18],[82,30],40).concat(bezier([82,30],[100,37],[104,58],[116,52],20).slice(1));
+function sceneA(t,{icon=false}={}){
+  const W=124,D=82,H=15,G=3;
+  let s='';
+  const layers=[BONE,BONE,ORANGE];
+  layers.forEach((c,i)=>{
+    const p=icon?1:prog(t,120+i*170,520);
+    const z=i*(H+G)+drop(p)*260;
+    const op=icon?1:clamp(p*4);
+    s+=`<g opacity="${op}">${box(0,0,z,W,D,H,c)}</g>`;
+  });
+  const topZ=2*(H+G)+H;
+  const rp=icon?1:eo(prog(t,780,520));
+  if(rp>0){
+    const seg=partial(A_ROUTE,rp), end=seg[seg.length-1];
+    const pulse=icon?0:Math.sin(clamp((t-1300)/600)*Math.PI*2)*clamp(1-(t-1300)/600);
+    s+=`<g transform="${topM(topZ)}">
+      <path d="${routeD(A_ROUTE)}" fill="none" stroke="#C4531F" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/>
+      <path d="${routeD(seg)}" fill="none" stroke="#FFF3E9" stroke-width="${icon?5:3.6}" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+      <circle cx="${end[0]}" cy="${end[1]}" r="${(icon?6:5)+Math.max(0,pulse)*2.5}" fill="#FFFFFF" filter="url(#glow)"/>
+      <circle cx="8" cy="70" r="${icon?4:3}" fill="#1F1E1B"/></g>`;
+  }
+  return s;
+}
+function phoneA(t){return bgRect+`<g transform="${fitT('A',sceneA,150,270,190,190)}">${sceneA(t)}</g>`+word(t,950,420);}
+
+// ---------- B ----------
+const B_ROUTE=bezier([6,58],[60,58],[80,30],[120,30],30).concat(bezier([120,30],[150,30],[160,44],[176,44],18).slice(1));
+function sceneB(t,{icon=false}={}){
+  const W=182,D=92,H=10; let s='';
+  const tp=icon?1:eo(prog(t,0,420));
+  s+=`<g opacity="${tp}" transform="translate(0,${(1-tp)*30})">${box(0,0,0,W,D,H,DARK)}
+    <g transform="${topM(H)}">
+     <path d="${routeD(B_ROUTE)}" fill="none" stroke="#4A4741" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="${routeD(B_ROUTE)}" fill="none" stroke="#8A867D" stroke-width="1.6" stroke-dasharray="6 7"/>
+    </g></g>`;
+  const rp=icon?1:eo(prog(t,380,620));
+  const seg=partial(B_ROUTE,rp), end=seg[seg.length-1];
+  if(rp>0) s+=`<g transform="${topM(H)}"><path d="${routeD(seg)}" fill="none" stroke="#FF7A3D" stroke-width="${icon?6:4.5}" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+     ${rp<1?`<circle cx="${end[0]}" cy="${end[1]}" r="4.5" fill="#fff" filter="url(#glow)"/>`:''}</g>`;
+  // 도착 지점에 기록 판 쌓기
+  const ex=176-14,ey=44-14; const cols=[BONE,BONE,ORANGE];
+  cols.forEach((c,i)=>{const p=icon?1:prog(t,980+i*130,420); if(p<=0)return;
+    s+=box(ex,ey,H+i*7+drop(p)*120,28,28,6,c);});
+  return s;
+}
+function phoneB(t){return bgRect+`<g transform="${fitT('B',sceneB,150,280,230,190)}">${sceneB(t)}</g>`+word(t,1200,420);}
+
+// ---------- C ----------
+function sceneC(t,{icon=false}={}){
+  const W=118,D=150,H=6; let s='';
+  const cp=icon?1:eo(prog(t,0,450));
+  s+=`<g opacity="${cp}" transform="translate(0,${(1-cp)*24})">${box(0,0,0,W,D,H,BONE)}`;
+  s+=`<g transform="${topM(H)}">`;
+  // 장부 줄
+  const rows=icon?3:4;
+  for(let i=0;i<rows;i++){
+    const p=icon?1:eo(prog(t,380+i*150,380)); const y=24+i*(icon?36:28);
+    s+=`<line x1="12" y1="${y}" x2="${12+(W-24)*p}" y2="${y}" stroke="#C9C4BA" stroke-width="${icon?3:1.4}"/>`;
+    if(!icon&&p>0) s+=`<rect x="14" y="${y-12}" width="${30*p}" height="6" rx="2" fill="#8A867D" opacity=".55"/><rect x="${W-46}" y="${y-12}" width="${30*p}" height="6" rx="2" fill="#1F1E1B" opacity=".75"/>`;
+  }
+  // 도장
+  const sp=icon?1:prog(t,1000,360);
+  if(sp>0){
+    const e=icon?1:back(sp); const sc=icon?1:2.6-1.6*e; const rot=icon?-14:-34+20*e; const op=icon?1:clamp(sp*3);
+    s+=`<g transform="translate(${W*0.58},${D*0.66}) rotate(${rot}) scale(${sc})" opacity="${op}">
+      <circle r="${icon?30:26}" fill="none" stroke="#E8692E" stroke-width="${icon?6:4}"/>
+      <circle r="${icon?22:19}" fill="#E8692E" opacity=".14"/>
+      ${icon?'':`<text y="6" text-anchor="middle" font-family="Pretendard" font-weight="800" font-size="16" fill="#E8692E" letter-spacing="-.5">차곡</text>`}
+      ${icon?`<path d="M-12 1 L-3 10 L13 -9" fill="none" stroke="#E8692E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+    </g>`;
+  }
+  s+='</g></g>';
+  // 도장 충격파
+  if(!icon){const q=prog(t,1200,350); if(q>0&&q<1){const c=P(W*0.58,D*0.66,H); s+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${30+q*40}" ry="${15+q*20}" fill="none" stroke="#FF7A3D" stroke-width="2" opacity="${(1-q)*.7}"/>`}}
+  return s;
+}
+function phoneC(t){
+  const shake=(t>1200&&t<1300)?Math.sin(t)*1.6:0;
+  return bgRect+`<g transform="translate(${shake},0)"><g transform="${fitT('C',sceneC,150,265,210,210)}">${sceneC(t)}</g></g>`+word(t,1250,420);
+}
+
+// ---------- 아이콘 ----------
+let KEY='A';function iconSVG(scene,{size=72,shape='sq',mono=false,tx=54,ty=58,sc=0.42}={}){
+  const r=shape==='sq'?24:54;
+  const inner=scene(9999,{icon:true});
+  const body=mono?inner.replace(/fill="#[0-9A-Fa-f]{6}"/g,'fill="#fff"').replace(/stroke="#[0-9A-Fa-f]{6}"/g,'stroke="#1F1E1B"').replace(/filter="url\(#glow\)"/g,''):inner;
+  const bg=mono?'#1F1E1B':'url(#bg)';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 108 108"><defs><clipPath id="c${shape}${size}${mono}"><rect width="108" height="108" rx="${r}"/></clipPath></defs>
+   <g clip-path="url(#c${shape}${size}${mono})"><rect width="108" height="108" fill="${bg}"/><g transform="${fitT(KEY+'i',scene,54,54,shape==='sq'?70:62,shape==='sq'?70:62)}">${body}</g></g></svg>`;
+}
+const ICONCFG={A:{scene:sceneA,tx:54,ty:62,sc:.5},B:{scene:sceneB,tx:54,ty:58,sc:.36},C:{scene:sceneC,tx:54,ty:40,sc:.46}};
+function icons(k){KEY=k;const c=ICONCFG[k];const o={tx:c.tx,ty:c.ty,sc:c.sc};
+  document.getElementById('i'+k).innerHTML=
+   `<figure>${iconSVG(c.scene,{...o,size:84})}앱 아이콘</figure>
+    <figure>${iconSVG(c.scene,{...o,size:84,shape:'ci'})}원형 마스크</figure>
+    <figure>${iconSVG(c.scene,{...o,size:48})}48px</figure>
+    <figure>${iconSVG(c.scene,{...o,size:48,mono:true})}테마 아이콘</figure>`;}
+
+const R={A:phoneA,B:phoneB,C:phoneC}; let start={}, frozen=null;
+function draw(k,t){document.getElementById('p'+k).innerHTML=R[k](t)}
+function play(k){start[k]=performance.now()}
+function loop(now){for(const k in R){const t=frozen!=null?frozen:Math.min(1800,now-(start[k]??now));draw(k,t)}requestAnimationFrame(loop)}
+window.setT=t=>{frozen=t;for(const k in R)draw(k,t)};
+['A','B','C'].forEach(k=>{icons(k);play(k)});requestAnimationFrame(loop);
+</script></body></html>
