@@ -1,0 +1,14 @@
+﻿topic,count(of 980 low reviews),by app
+Subscription/billing/price,345,MileIQ 117; Everlance 70; Driversnote 63; TripLog 52; motolog 43
+Missed / not auto-detecting trips,145,Everlance 50; TripLog 38; MileIQ 29; Driversnote 17; motolog 11
+Bugs/crashes/slow,122,TripLog 37; Driversnote 33; Everlance 22; motolog 17; MileIQ 13
+Customer support unresponsive,104,TripLog 35; Everlance 21; motolog 21; MileIQ 15; Driversnote 12
+Free-tier limit / paywall,67,Driversnote 24; TripLog 14; motolog 13; Everlance 10; MileIQ 6
+Battery drain,60,Driversnote 41; TripLog 7; Everlance 5; motolog 5; MileIQ 2
+Login/sync/data loss,60,TripLog 18; motolog 14; Everlance 12; Driversnote 8; MileIQ 8
+"Phantom/wrong trips (passenger, walking, splits)",56,Everlance 16; TripLog 14; MileIQ 12; Driversnote 9; motolog 5
+Manual classify burden / UX,50,Everlance 21; motolog 9; TripLog 8; Driversnote 6; MileIQ 6
+Reports/export problems,42,TripLog 11; motolog 10; Driversnote 8; MileIQ 8; Everlance 5
+Persistent notification / privacy,39,TripLog 14; Everlance 12; MileIQ 6; Driversnote 4; motolog 3
+Inaccurate distance / GPS,19,MileIQ 8; Everlance 5; TripLog 4; Driversnote 2
+Ads,10,Driversnote 3; TripLog 3; Everlance 2; MileIQ 1; motolog 1

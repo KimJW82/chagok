@@ -1,0 +1,1622 @@
+[
+{
+"score": 1,
+"at": "2026-07-15",
+"text": "Not good instructions. Does not record every trip. Does not differentiate personal vs business.",
+"thumbs": 0,
+"ver": "4.2.11",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2026-01-17",
+"text": "ZERO SUPPORT! ZERO SUPPORT! I purchased the app and encountered issues with some of its functions. I have contacted the developer twice so far for guidance and assistance in educating me, whether I am making a mistake or if what I am experiencing are app glitches. So far I have ZERO SUPPORT, or even any kind of acknowledgment email from them. I would understand if I was a free-loader where they dont want to be bothered, but I paid money for the app. Very bad first impression.",
+"thumbs": 1,
+"ver": "4.1.7",
+"reply": true,
+"reply_text": "Hello again.\n\nPlease check your inbox - I replied to your first email 19 hours ago.\n\nI suspect that you have Battery Saver enabled on your device - the way it works is that it restricts many device services and blocks apps from execution (even the ones excluded from Battery Optimisation).\n\nLooking f"
+},
+{
+"score": 1,
+"at": "2025-12-16",
+"text": "Vehicle management is poorly done, it automatically select the first vehicle in autostart even you choosen a different vehicle before",
+"thumbs": 0,
+"ver": "4.1.6",
+"reply": true,
+"reply_text": "Hello Sumit,\n\nThank you for taking time to submit your feedback.\n\nThe vehicle for autostart is being selected based on you Autostart configuration - each vehicle has its own autostart mode selection and settings.\n\nPlease contact me directly at greg@motolog.app so I can assist you.\n\nKind regards,\nGre"
+},
+{
+"score": 1,
+"at": "2025-12-03",
+"text": "Can't get it to automatically log whether connected to Bluetooth, motion sensing, nothing. Battery optimization is not turned on. At least MileIq actually does that very well",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello,\n\nThank you for taking time to send your feedback.\n\nEven though your review sounds a little bit like a paid ad I am sure I will be able to assist you if you contact me directly at greg@motolog.app.\n\nI am looking forward to hearing from you.\n\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2025-11-27",
+"text": "Removed option for importing cvs files",
+"thumbs": 0,
+"ver": "4.1.2",
+"reply": true,
+"reply_text": "Hey Damjan,\n\nThank you for taking time to leave a review.\n\nI have great news - the CSV import already back.\n\nPlease visit \"More\" -> \"Import\".\n\nHave a great rest of the week!\n\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2025-11-06",
+"text": "Every time I change it from km to mi, it immediately switches back. I am in the US. Km means nothing to me.",
+"thumbs": 2,
+"ver": "4.0.38",
+"reply": true,
+"reply_text": "Hello Embrie,\nThank you for taking time to leave you feedback.\nPlease contact me directly at greg@motolog.app or through Contact option in the app and I will be happy to assist you.\nEach vehicle has its own odometer unit and you can also adjust the units of statistics.\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2025-10-04",
+"text": "App automatically signs me up for a free trial and says it will automatically upgrade me to a premium version in a week. Neither the app nor the website allow me to unsubscribe at all, let alone from the free trial. Neither Google Play nor my card provider have a record of the company contacting them for upcoming payment so I can't unsubscribe through them.",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Jun,\nThank you for contacting me. The app does not signs you up for free trial automatically because it is impossible on Google Play - you have to confirm on Google Play pop up.\nYou can tap “Manage” button on Subscription screen to manage it or do it directly in Google Play Store app. Contact "
+},
+{
+"score": 1,
+"at": "2025-08-16",
+"text": "Initially app worked great, then it started skipping trips. Dev was responding at the start to try and fix it but then just went silent.",
+"thumbs": 0,
+"ver": "4.0.31",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2025-08-12",
+"text": "while this app has a lot of features, the interface is not intuitive at all. the units of measurement indicators don't change to the settings the user makes. terms are vague like mileage and distance representing the same box. it would be simpler just to start a Google sheet.",
+"thumbs": 1,
+"ver": "4.0.31",
+"reply": true,
+"reply_text": "Hello Michael, Thank you for taking time to send your feedback. The main odometer unit can be changed when creating vehicle, all other values respect the distance unit from the settings. Mileage is the value from your vehicle's odometer, distance is the distance from the last refueling. Drop me an e"
+},
+{
+"score": 1,
+"at": "2025-08-05",
+"text": "Absolutely hate, loathe and despise the business model. Free version only has 10 trips per month, useless for a semi-daily commute. I I would be ok with a reasonable one-time payment, but there's no way in hell I'm paying regularly. *10 trips per month. I wrote 3 initially, not sure why, sorry abot the mixup.",
+"thumbs": 1,
+"ver": "4.0.31",
+"reply": true,
+"reply_text": "Hello Viktor,\n\nThank you for updating the review.\n\nTo clarify - Motolog has unlimited number of trips even in the Free Version. Some of the costly features and unlimited length of trips is available if you support app development with a symbolic subscription (~one coffee / quarter).\n\nI am glad that "
+},
+{
+"score": 1,
+"at": "2025-07-23",
+"text": "No full version. Only 10 trips are available for free. Intransparent description. Leading to immediate disqualification.",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Christian,\n\nThank you for giving the app a shot and for taking the time to leave feedback.\n\nThe free tier lets you record up to 10 trips per month so new users can try all core features without committing.\n\nI hope I can earn those stars back if you reconsider using Motolog in the future.\n\nKind"
+},
+{
+"score": 1,
+"at": "2025-07-04",
+"text": "The 4.0 upgrade exponentially increased the complexity of the app. Been using it for years and I've lost track of all my mileage fuel consumption and maintenance records and cost. Once again another example of updating something that didn't need an upgrade",
+"thumbs": 1,
+"ver": "4.0.20",
+"reply": true,
+"reply_text": "Hello Michael,\n\nThank you for sending your feedback.\n\nI am sure your data is there and safe.\n\nPlease give it a little bit to synchronise to your device.\n\nCould you contact me directly at greg@motolog.app or through the app so I can assist you?\n\nWhich part of the app got more complicated? Everything "
+},
+{
+"score": 1,
+"at": "2025-06-29",
+"text": "Welp. Latest update deleted my vehicle and wiped fuel economy data I'd meticulously tracked since 2022. I guess that's that.",
+"thumbs": 1,
+"ver": "4.0.17",
+"reply": true,
+"reply_text": "Hello,\n\nThank you for posting the review.\n\nI am sure your data is safe.\n\nPlease give it a minute to sync to the nee data format and also make sure that you have correct vehicle selected.\n\nYou can contact me directly at greg@motolog.app or with Contact Us option in the app so I can assist you further"
+},
+{
+"score": 1,
+"at": "2025-06-25",
+"text": "My History got deleted on new update",
+"thumbs": 2,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Maynard,\n\nThank you for your review.\n\nYour data is safe.\n\nJust give it a minute or two for sync.\n\nIf you have any questions please contact me directly at greg@motolog.app or through the Contact Us option in the app.\n\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2025-06-22",
+"text": "I've used the paid version of this app for 3 years but now after this latest update I can't find my trips .every time I finish a trip it disappears I go to history but only some trips are showing !! I changed and tweek here and there but still can't find my trips . Why mess with something that was working good ??? if not fixed I'm not renewing my membership 😤",
+"thumbs": 2,
+"ver": "4.0.14",
+"reply": true,
+"reply_text": "Hello,\n\nThank you for writing the review. That definitely does not sound good.\n\nPlease make sure you do not have any filter enabled in the upper right corner of the History screen.\n\nAlso please make sure you have the lastest version installed 4.0.16.\n\nYou can contact me directly at greg@motolog.app."
+},
+{
+"score": 1,
+"at": "2025-06-20",
+"text": "Before this update everything was easy to find and somewhat intuitive. I can't find anything anymore. I hate what's been done.",
+"thumbs": 1,
+"ver": "4.0.13",
+"reply": true,
+"reply_text": "Hello David,\n\nThank you for your feedback. Could you let me know which part is causing troubles for you? With only ‘everything’ it will be impossible for me to adjust. You can contact me at greg@motolog.app.\n\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2025-06-18",
+"text": "I used to love this app. I've used it for a couple years now. this most recent update is horrendous. I drive 40 miles a day in 40 year old cars and I use this app to track the miles and mpg. however now it keeps randomly stopping the trips no matter how short or long and I've had to go back and calculate 100s of miles because I didn't realize it was messing up. please fix this. this app used to be awesome. I pay for pro. this sucks.",
+"thumbs": 5,
+"ver": "4.0.11",
+"reply": true,
+"reply_text": "Hello Chris,\n\nI sincerely apologize of the disruption in your process.\n\nPlease install the newest version 4.0.13.\nIt is my strong belief that this will resolve this issue for you.\n\nI am looking forward to hearing from you once you have a chance to try it out.\n\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2025-06-17",
+"text": "used to be good, they updated it and now it's impossible to use.",
+"thumbs": 1,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2025-06-16",
+"text": "update went horribly wrong. history of oil changes multiple entries with same milage (11x's in 1 instance) please fix or I'll go else where.",
+"thumbs": 1,
+"ver": "4.0.9",
+"reply": true,
+"reply_text": "Hello Allen,\nThank you for taking time to share your feedback.\nSorry to hear you had a bad experience.\nPlease make sure to install the newest version 4.0.13 - it addresses the issue of invalid future reminder suggestions.\nYou can control how many future reminders from the same series is displayed at"
+},
+{
+"score": 1,
+"at": "2025-06-16",
+"text": "Confusing. Suddenly the page is abnormal.",
+"thumbs": 0,
+"ver": "4.0.9",
+"reply": true,
+"reply_text": "Hello,\nThank you for taking time to share your feedback.\nWould be willing to share more details by sending it directly to me at motolog@gswierczynski.pl or through the Contact Us button in the app.\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2025-05-06",
+"text": "unable to have 2 people contribute to a vehicle. this was always possible until recently",
+"thumbs": 0,
+"ver": "3.23.30",
+"reply": true,
+"reply_text": "Hello David. Thank you for taking time to write the review. I would for you to share details on what you mean. Motolog supports multiple users sharing and contributing to multiple vehicles and synchronizes data across devices. Please drop me an email at motolog@gswierczynski.pl. Kind regards, Greg."
+},
+{
+"score": 1,
+"at": "2025-04-16",
+"text": "Using this app's Pro version since couple of years and found extremly useful. But, it stopped tracking and recording after upgrade to Android 15. I tried all the options available in the app but no way.",
+"thumbs": 1,
+"ver": "3.23.68",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2025-02-21",
+"text": "I was very happy with the app until it stopped working. I tried uninstall ingredients and reinstalling, but that did not solve the issue. I purchased the unlimited plan in December 2024 and the app worked great until a couple of weeks ago. Now, it thinks I am a new user even though it shows that I already purchased the plan. If anyone could tell me how to get in touch with the app developer, I would really appreciate it or of you have some idea how to get my account started back to the purchase",
+"thumbs": 1,
+"ver": "3.23.68",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2025-02-19",
+"text": "This app is so confusing to use and there's no help buttons anywhere",
+"thumbs": 0,
+"ver": "3.23.68",
+"reply": true,
+"reply_text": "Hello Natasha. Thank you for taking time to leave feedback. Any chance you could point out which part you found confusing? I will more than happy to look into making it better. Kind regards, Greg."
+},
+{
+"score": 1,
+"at": "2024-09-15",
+"text": "I have tried several time to subscribe but not able to do so.",
+"thumbs": 0,
+"ver": "3.23.30",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2024-08-07",
+"text": "It used to be good. But lost my entire data after reinstall. No need to spend time on this app. Old school note is more reliable..",
+"thumbs": 1,
+"ver": "3.23.30",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2024-07-06",
+"text": "Constant issues with the app.",
+"thumbs": 0,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2024-06-20",
+"text": "Import export option doesn't work, it adds empty data with 00.0 expenses 😑😑😑😑",
+"thumbs": 0,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2024-05-30",
+"text": "I need help updating my email address for the app. contacted customer support a few times now with no response",
+"thumbs": 0,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2024-04-19",
+"text": "Third class customer support and service, no app guidance, wasted my money. Unsubscribing now.",
+"thumbs": 1,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2024-04-04",
+"text": "Lately, I downgraded Pro duo. But after that, the address lookup never worked, and contacted via help around 7 days before and still haven't heard back anything.",
+"thumbs": 2,
+"ver": "3.23.10",
+"reply": true,
+"reply_text": "Hello Rajesh,\n\nThank you very much for your 5-star review!!!\n\nI am pleased that you enjoyed our mileage tracking app.\n\nKind regards,\nGreg"
+},
+{
+"score": 1,
+"at": "2024-02-29",
+"text": "It hasn't saved any of the trips I've had besides the current day. I needed to log those in to another place. Now I don't have record of them even while I'm just using the free trial. I need my recordings of my tripa",
+"thumbs": 0,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2024-01-10",
+"text": "This is a great way to keep track of your cost pre mile and your maintenance because of the reminders tab. But their customer service sucks for their paid Pro service",
+"thumbs": 0,
+"ver": "3.23.10",
+"reply": true,
+"reply_text": "Hello Wayne. Thank you for taking time to leave feedback. I replied to your emails but I didn't get a reply with your the order id. This would allow me to idetify your account you are trying to find. Please get back to me so I can help out. Kind regards, Greg."
+},
+{
+"score": 1,
+"at": "2023-11-05",
+"text": "Autolog feature never works even when trying to use bluetooth mode",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-09-21",
+"text": "You get 10 trips a month for free,uninstall😅😎😅",
+"thumbs": 2,
+"ver": "3.23.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-08-17",
+"text": "Simply could not figure out",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-07-20",
+"text": "Too hit and miss. Been stuck on a trip for 2 days now and I can't \"finish\" it no matter what. :(",
+"thumbs": 1,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-07-15",
+"text": "Been having some issues recently where the app will start to record a trip but just sit there with a notification of 0 distance and will not finish either. I'm down to 1 star as the app will not stop \"recording\" a trip and is now missing other trips. I've tried to force quit but starts up with the broken recording. It has made the app useless. Cleared data and now won't pickup subscription 😡",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-07-08",
+"text": "Exact same issue as the last person. Was working for a whole upgraded to pro and it's completely lost everything and doesn't even work anymore. Message support no response. Garbage app",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-06-18",
+"text": "Worst tracker. False km scale. Not working properly",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-05-27",
+"text": "Absurdly complicated. Just wanted to record trips manually.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-05-22",
+"text": "This app worked 2 times. Afterwords nothing loads. Waste of time",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-03-30",
+"text": "after setting everything it prompts for a purchase ، waste of time",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-02-19",
+"text": "Would be better if it had some instructions.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-01-27",
+"text": "Have never used this app as it never worked! Just got a notification that they took $9.99 from my bank account with absolutely no warning, no email nothing! Tried to call. Was hung up on. No ability to cancel on an app I never remember authorizing to take money. I'm upset!",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-01-07",
+"text": "Can not export to XLS, zero data out. Emailed support ZERO response.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2023-01-03",
+"text": "PLEASE FIX! I AM TRYING TO SEND MY LAST YEARS MILEAGE TO MY EMAIL AND CANT BECAUSE IT WILL. OT GENERATE.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-12-03",
+"text": "Stopped working properly, no response from the developers email. Current subscriber.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-11-18",
+"text": "Seems like a good app but doesn't Auto log trips all the time even though the settings are set to do so. Seemed to get worse when I paid for pro version. Also I still haven't had any replies to multiple emails asking for help. ...Still no reply from emails. I'm done.",
+"thumbs": 3,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-11-15",
+"text": "Labor intensive app. Poor Reminders implementation. Can export CSV files locally or to Google Drive but can't import its own files as exported. The export includes vehicles, refuelings and expenses only. If you create an account, the app can backup to that account, but after reinstalling the app, only Refuelings were restored in the free version. If you create an account, they provide no means to delete that account. I wonder if this is a privacy violation. At least it's totally unacceptable.",
+"thumbs": 7,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-11-14",
+"text": "Would like to know what are the in app purchases",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-11-02",
+"text": "I've emailed the creator several times because I had to uninstall and reinstall the app because it was stuck in a trip and nothing I tried would get it to end that trip. Now I can't even get to the login screen. I haven't been able to use it for over a week, but you better believe they were available to charge my account. Can't be bothered to answer emails of a paying customer. So much for \"priority support\"",
+"thumbs": 127,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-11-02",
+"text": "It will not recognize my PRO subscription, and the support email does not answer. Waste of money and time.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-10-10",
+"text": "I have had it for several weeks now and still can not sign in. I've emailed twice with no response. I think im going to have to delete and attempt to find a different app",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-10-02",
+"text": "Only fills in the description of half the destinations",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-09-28",
+"text": "Keeps reverting to the Free version even though I've paid for the Pro version and makes it appear as though there are actually two versions installed when in reality there is only the one. Not impressed !!!",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-09-26",
+"text": "Don't waste your time on this clunky app",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-09-25",
+"text": "Why do all of the mileage trackers require my location at all times? I don't want to be tracked, unless I start the app and start a trip. I don't want it always going. Who does? None of my other apps require location all the time, even GPS.",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": true,
+"reply_text": "Hi Brandon. I totally understand your privacy concerns. It's just the way Android system works. Without this permission you would have to bring the app to front every time you start a trip (no auto start with phone in a pocket). Motolog records location ONLY when a trip is being registered and does "
+},
+{
+"score": 1,
+"at": "2022-09-12",
+"text": "Doesn't work right, doesn't calculate all your miles together and then it doesn't tell you what your return would be come tax time. Bad App ☹️",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-09-01",
+"text": "Almost 1 month to renew the license/service the app fail, frozen, not response, tracking for 5 days on the row and get frozen, so disappointing.",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-08-03",
+"text": "Nags to leave a rating before you even use the app. The author obviously cares more about this than anything else in the app.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-07-18",
+"text": "Was working great on my old phone. Cannot get to work properly on new phone, email support and no answer Update. After several emails to help and support still no response after 4 months. And still not getting what I paid for. Do not get this app.",
+"thumbs": 3,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-06-06",
+"text": "System works fine, however you can never seem to shut it down. I have been trying to cancel my subscription for 4 months and can't get it shut down.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": true,
+"reply_text": "Hello Joel. You can manage all your subscriptions through the Google Play Store app in the Subscriptions section. Kind regards, Greg"
+},
+{
+"score": 1,
+"at": "2022-06-05",
+"text": "Trip logging with GPS works great, but it can't automatically use this to calculate mileage for fill-ups. This is a huge miss, and makes it more inconvenient than it needs to be to track fuel economy. Got this hoping to track fuel economy in a vintage vehicle without a functioning odometer, and it failed because of this oversight.",
+"thumbs": 12,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-05-20",
+"text": "No manual logging",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-04-10",
+"text": "Very labor intensive to log your trips. Gpa position is accurate to approx 300ft. Added an additional vehicle to track all my movements. The next day my added vehicle was missing from my setup. Unfortunate.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-04-01",
+"text": "Doesn't work",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-03-11",
+"text": "The address displayed after the trips are wrong. This happens many time on my trips. I tried to contact the developer with not answer yet",
+"thumbs": 2,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2022-02-08",
+"text": "Wouldn't allow me to click finish then erased drive?!? No phone number or chat for support!",
+"thumbs": 4,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2021-12-29",
+"text": "You enter in odometer miles. Nothing auto calculated. You enter in miles manually, shows zero. Useless app.",
+"thumbs": 3,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2021-12-11",
+"text": "I cancelled my subscription, but they keep on submitting request for payment",
+"thumbs": 0,
+"ver": "3.22.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2021-12-05",
+"text": "Third class apps waste time waste data shame",
+"thumbs": 0,
+"ver": "3.22.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2021-10-28",
+"text": "It looks good and has some useful functions, so I decide to upgrade to the Pro version (with a free month for English speakers). When I next try to use the app I find that it has lost ALL the data (inc. captured data, input data, and the default data it sets up with). As I can't afford to lose data without warning and don't want to back up after EVERY trip, I cancelled the login, cancelled the subscription and uninstalled the app.",
+"thumbs": 32,
+"ver": "3.22.6",
+"reply": true,
+"reply_text": "Hello Steph, sorry I missed your 2021 review! When upgrading to an account, data safely migrates in the background, which takes a minute or two to appear. I understand the stress this delay caused and appreciate your feedback on making it clearer. Should you ever try the app again, contact me at gre"
+},
+{
+"score": 1,
+"at": "2021-10-22",
+"text": "I can find no option to disable location tracking and enable manual entry, So this app is not an option. Such a basic and simple feature.",
+"thumbs": 14,
+"ver": "3.22.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2021-10-21",
+"text": "Very very bad aaaap",
+"thumbs": 0,
+"ver": "3.22.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2021-09-04",
+"text": "Indian rupee was not found",
+"thumbs": 0,
+"ver": "3.22.5",
+"reply": true,
+"reply_text": "Hello Chandu. Thank you for taking the time to write a review. The currencies displayed are in the ISO format. For Indian rupee its INR. I just checked and it is on the list. Please drop me an email at motolog@gswierczynski.pl and I will be happy to assist you further. Kind regards, Greg."
+},
+{
+"score": 1,
+"at": "2021-05-28",
+"text": "App doesn't log trips",
+"thumbs": 0,
+"ver": "3.21.5",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 1,
+"at": "2021-05-18",
+"text": "You have to pay a monthly or yearly fee for pro version. It's like paying ransom. Why not have a way to buy it once.",
+"thumbs": 3,
+"ver": "3.21.5",
+"reply": true,
+"reply_text": "Hello Kenny,\nThank you for your feedback. I would love to offer an option like this, but each Pro user induces monthly costs (backend server and services, geolocation address resolution etc.). From what other users told me the pricing is very nice compared to other solutions, though. You can drop me"
+},
+{
+"score": 1,
+"at": "2021-03-19",
+"text": "No working at all",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello. Thank you for your feedback. Could you please be a little more specific about what is not working? If you are having trouble with trip tracking please make sure to turn off battery optimisation and putting app to sleep for Motolog. Please contact us at motolog@gswierczynski.pl. Kind regards, "
+},
+{
+"score": 1,
+"at": "2021-03-16",
+"text": "If I lock my phone the app stops working. I don't pause it or stop it just lock my phone and it stops.",
+"thumbs": 1,
+"ver": "3.20.20",
+"reply": true,
+"reply_text": "Hello Hilton, thanks for the feedback. This is your device blocking background app execution. Please make sure to turn off all battery optimisation/app optimisation/putting app to sleep for Motolog. I will appreciate it a lot if you update the rating afterwards. Drop me an email at motolog@gswierczy"
+},
+{
+"score": 2,
+"at": "2025-12-30",
+"text": "There is no option to back up data. All your data is lost when you change your phone, even if you sign in with the same account. It seems like the backup feature is only available for premium users. Many other apps provide basic backup functionality for free users as well, so this is disappointing.",
+"thumbs": 1,
+"ver": "4.1.6",
+"reply": true,
+"reply_text": "Hello Asif,\n\nThank you for taking time to write the review. I hope you will reconsider your rating as it seems you enjoy the free features of Motolog.\n\nMotolog provides full cloud backup. Please make sure you are signed in with the same account on your new device.\n\nContact me at greg@motolog.app so "
+},
+{
+"score": 2,
+"at": "2025-11-26",
+"text": "Consome uma bateria descomunal, uso o app a partir do meu celular. E tenho que manter o celular sempre carregando. Consome praticamente o dobro do Google Maps. ainda tô tentando alternar nos modos de configuracao, mas independentemente vejo isso como um grande problema",
+"thumbs": 0,
+"ver": "4.1.2",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2025-09-20",
+"text": "The owner Greg is not very nice or helpful. I asked to cancel during my free trial. Instead he charged me for a yearly membership. He says he sends out a reminder before the trial ends. This was not the case for me. I have been in contact with him and he refuses to refund me.",
+"thumbs": 0,
+"ver": "4.0.32",
+"reply": true,
+"reply_text": "Dear Aimee. You asked how to cancel and received info how to do that. You ignored it for over a week and Google charged you.\nI suggest not blaming people for your own negligence and especially not sending them threats - they usually do not like that. Still no Google email with sub (both you sent hav"
+},
+{
+"score": 2,
+"at": "2025-07-29",
+"text": "App became stuck in Spanish despite changing the language multiple times",
+"thumbs": 0,
+"ver": "4.0.29",
+"reply": true,
+"reply_text": "Hello Rob,\n\nPlease give it five minutes.\n\nGoogle Play needs to download language pack for the app and then apply it. Sometimes it takes a little bit longer and during that time the system might select unexpected language for the app.\n\nI am looking forward to hearing from you.\n\nYou can contact me dir"
+},
+{
+"score": 2,
+"at": "2025-06-15",
+"text": "all was good until the recent update. lost data on expenses??",
+"thumbs": 1,
+"ver": "4.0.9",
+"reply": true,
+"reply_text": "Hello Dee,\n\nThank you for taking time to write the review.\n\nI am assuming you are using the the free version of Motolog that includes partial synchronization of data.\n\nPlease make sure you are using the latest version of the app and you can also try to reinstall the app for the migration of a free a"
+},
+{
+"score": 2,
+"at": "2025-02-18",
+"text": "Have pro version. Never had to pay. Got notice my free use was up and need to pay monthly. Why? Reversal a ferry selling you program then charging monthly. Rip.",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Albert. Are you sure you are logged in with the same Motolog account you used for acquiring the subscription? I will answer you email soon as well. Kind regards, Greg\n\nEdit: I verified that the payment status of your subscription renewal is Pending for over 4 days - probably that is the reason"
+},
+{
+"score": 2,
+"at": "2024-06-16",
+"text": "App worked for maybe a total of a day until it bricked all data lost that I entered. No field for trim/model extended title. No initial cost factoring. Needs work.",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2024-05-25",
+"text": "The app required all the time location permissions. There is no need for it to track anything when it's not being used.",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2024-02-17",
+"text": "I love the idea of this app but I have issues and I have reached out to support 3 times with no response I want to use the address look up function and it tells me to upgrade to pro. I have paid for a year of pro and I still can not access this function. I have emailed the help and support contact on the app 3 times and no response to date. The first time was in January 2024 and Twice this month. Still no reaponse",
+"thumbs": 1,
+"ver": "3.23.10",
+"reply": true,
+"reply_text": "Hello. Thank you for taking time to write a review. Could you please provide the order/transaction ID in an email message? I tried to identify a message from you in our inbox but to no avail. Kind regards, Greg."
+},
+{
+"score": 2,
+"at": "2023-10-16",
+"text": "Redeemed pro trial with survey. Now I am unable to login",
+"thumbs": 0,
+"ver": "3.23.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2023-10-11",
+"text": "No option kwh electricity consumption for EV car on setting, the option only shown when refueling, so fuel consumption noh calculated",
+"thumbs": 0,
+"ver": "3.23.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2023-06-29",
+"text": "How to get fuel economy if I always fill partial tank? Right now it shows blank",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2023-06-12",
+"text": "It's an 'ok' app but the layout and design is confusing. It offers a lot of features but they are disconnected. All I wanted was a clean interface milage tracker and mpg tracker. All the extra options and graphics got in the way of a clean design and user able interface. I started using a different app due to the design and easy services.",
+"thumbs": 19,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2023-05-31",
+"text": "Used to work well, have the pro version. Now keeps locking up on trips and can't restart. Leaves the app useless",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2023-04-20",
+"text": "I bought the$1.99 plan and I was charged $5.41 what's really going on here",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2023-03-10",
+"text": "Why I can’t install this app in my iPhone? I used to have it in my Galaxy",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2023-03-09",
+"text": "How do I delete obselete vehicle entry? Is there any Motolog instructions that I can refer to? There seem to be no Help file available.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2022-11-06",
+"text": "Let people know of the limitations in the free version before they download it. 2 stars for deception.",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2022-06-02",
+"text": "The app doea not export odometer readings. Without this key piece of data it is worthless. Maybe the paid version does, but if it is there in the spreadsheet, I can't find it",
+"thumbs": 3,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2022-05-23",
+"text": "Have tried to contact developer to fix this problem but they never respond or fix the issue. Will generate a report for my trips using xls or xlsx but the file is blank. Please fix",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2022-02-24",
+"text": "The app is not bad but makes my Pixel 6 Pro and in the past my Pixel 5 very hot (so hot that on a long trip the phone gives a warning). I wrote to the developers about it a while ago but never got an answer.",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2022-02-22",
+"text": "App experiences freeze if the Bluetooth connection was interrupted for whatever reason. It must be removed and installed again in order to make it work. Otherwise the trip timer doesn't stop. Also MPG calculation is wrong. Except for those 2 issues I enjoy using the app. Unfortunately I'm not going to renew my subscription as I can't be asked to be deleting and installing it when something goes wrong over and over again.",
+"thumbs": 13,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2022-02-01",
+"text": "It is not clear to me how to add a second user, I tried yet this user gets messages that max trips have been reached. In addition all her daily trips are recorded as separate trips I stead of one trip with stops. The developer does NOT answer any HELP requests at all.",
+"thumbs": 4,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2021-11-02",
+"text": "There's no lifetime pricing for the app.... With RBI norms becoming strict on auto renewal, it's difficult to remember and recharge every year...... Asking the author on email for a solution yields no response",
+"thumbs": 16,
+"ver": "3.22.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2021-09-27",
+"text": "Tracked my walking but not my driving, way too many ads and requests for reviews and offers etc. Not helpful unfortunately.",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Martina. Thank you for taking time to write a review. Which autostart method did you use. The \"On BT connected\" gives perfect results. You can drop me an email at motolog@gswierczynski.pl and I will be happy to help you further. Kind regards, Greg"
+},
+{
+"score": 2,
+"at": "2021-06-18",
+"text": "This app tracks your trip in km/miles, yet I'm required to manually enter a milage when refuelling? Kind of defeats the purpose of the app doesn't if?",
+"thumbs": 2,
+"ver": "3.21.5",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2021-03-28",
+"text": "I didn't opt for the paid plan so I cannot review full functionality, but I can say that in 3h it consumed 10% from my battery and without even starting the app - only background. So, I uninstall it",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Ivo, Thank you for your feedback. I am sorry to hear your were not happy with the app. Any app using GPS will be draining battery to some extent. I definitely recommend charging phone while trip tracking. Please drop me an email at motolog@gswierczynski.pl and I will be happy to help you furth"
+},
+{
+"score": 2,
+"at": "2021-03-14",
+"text": "Buggy",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2020-11-15",
+"text": "Has lots of errors there not owning up to. Whole app should be in beta phase...",
+"thumbs": 0,
+"ver": "3.20.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2020-11-12",
+"text": "Just one problem. Please add South African Rand as money, we do not work in punds or yen or dollars. And this makes me unable to use rhe app effectively",
+"thumbs": 1,
+"ver": "3.20.10",
+"reply": true,
+"reply_text": "Hello Lida, Thank you for your feedback. South African Rand is available. Please select ZAR - the international ISO code for South African Rand. You can contact me on: motolog@gswierczynski.pl if needed. Kind regards, Greg"
+},
+{
+"score": 2,
+"at": "2020-11-09",
+"text": "Not really free",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 2,
+"at": "2020-06-20",
+"text": "I paid for the pro, now I can't add/delete my vehicles.",
+"thumbs": 0,
+"ver": "3.20.7",
+"reply": true,
+"reply_text": "Hello, Can you provide additional information. PRO Version does not affect ability to add/delete vehicles in any way. Please contact me at motolog@gswierczynski.pl or through the app. I am sure I will be able to help you with whatever problem you are facing. Kind regards, Greg"
+},
+{
+"score": 2,
+"at": "2020-04-06",
+"text": "Not accurate in measuring the kms, doesn't match my odometer",
+"thumbs": 1,
+"ver": "3.20.2",
+"reply": true,
+"reply_text": "Hello Charmaine,\n\nPlease adjust distance coefficient in Trip Settings. Often vehicle odometer does not measure distance identically to device GPS - that is why you can adjust this setting. Contact me on motolog@gswierczynski.pl if you need further assistance.\n\nKind regards,\nGreg"
+},
+{
+"score": 2,
+"at": "2020-02-25",
+"text": "It is not use in India...",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Suryanarayana,\n\nThank you for the review.\n\nUnfortunately I am not sure what you mean.\nPlease drop me an email at: motolog@gswierczynski.pl\nI hope I can help you out and get a positive rating from you.\n\nKind regards,\nGreg"
+},
+{
+"score": 2,
+"at": "2019-09-04",
+"text": "Sorry, but app failed to start trip correctly,. There is no eay to edit trip progress, or entries to correct. ZERO tutorials / instructions / examples, findable anywhere!! Appears to have potential, but no help on how to use it.",
+"thumbs": 35,
+"ver": "3.14.8",
+"reply": true,
+"reply_text": "Remember to turn off Background Restrictions on your device for seamless trip autostart. You can use the \"Support and feedback\" option to get all the support you need directly from the developer...or drop me an email on motolog@gswierczynski.pl :)"
+},
+{
+"score": 2,
+"at": "2019-07-08",
+"text": "I've using and pay yearly basis this app but still have limit in each my trip until 10km since one week ago. Do I lack any information to unlock this limit mileage?",
+"thumbs": 0,
+"ver": "3.9.1",
+"reply": true,
+"reply_text": "EDIT: We think your purchase was not processed and refunded after 3 days. Please check your order status at: https://pay.google.com/\n\nHello Shazril,\n\nPlease contact me through email: motolog@gswierczynski.pl or on facebook: motolog.mobi.\n\nYou can also use support and feedback option in the app.\n\nWe "
+},
+{
+"score": 2,
+"at": "2019-06-24",
+"text": "the app is actually not too bad but the monthly extra payments they want to have to get access to all features are ridicules. I found other apps which provide everything for no costs!",
+"thumbs": 4,
+"ver": "3.9",
+"reply": true,
+"reply_text": "Hi Johannes,\n\nThank you for the review. I am happy that you like the app.\n\nI believe that two coffees a year (or two air fresheners for your ride) is not that much for the software solution that you get.\n\nPlease drop me an email at motolog@gswierczynski.pl if you would like to contribute in other wa"
+},
+{
+"score": 2,
+"at": "2019-05-01",
+"text": "i am unable to import cvs data from drivvo. simply nothing happens when i import.",
+"thumbs": 1,
+"ver": "3.5.6",
+"reply": true,
+"reply_text": "EDIT: The import from Drivvo issue has been resolved.\n\nHello,\n\nThank you for taking time to write the review.\n\nPlease drop me an email at motolog@gswierczynski.pl\n\nI am sure I will be able to help.\n\nKind regards,\nGreg"
+},
+{
+"score": 2,
+"at": "2017-04-15",
+"text": "In android 4.1.2. all statistics are wrong and the chart display freeze the system. Change of units ftom km/l to 100 km/l doesn't work either. All stats of average fuel consumption and fuel economy show zero after 2 reloads. What is wrong?",
+"thumbs": 3,
+"ver": "1.6.2",
+"reply": true,
+"reply_text": "Hi Gabriel,\n\nThank you for your comment.\n\nPlease update to the newest version.\nYou need to have to \"Full\" fill ups for the statistics to be calculated.\n\nKind regards,\nGreg."
+},
+{
+"score": 2,
+"at": "2015-01-31",
+"text": "Errors in synching other bills. Only the fuel synch. Please fix. Uninstalled the app.",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "The free version of the app syncs vehicles and fill ups. You can unlock bills and reminders sync using in-app purchase."
+},
+{
+"score": 2,
+"at": "2013-08-12",
+"text": "Force stops on galaxy s4",
+"thumbs": 0,
+"ver": "1.6.2",
+"reply": true,
+"reply_text": "Hello Brendan,\n\nThank you for your review back in 2013.\n\nWe have made a lot of changes and introduced major new features since then.\n\nObviously you no longer use Galaxy S4, but we are sure MotoLog will be stable on your current device.\n\nIs there any chance you could maybe check out what's new and up"
+},
+{
+"score": 2,
+"at": "2012-11-01",
+"text": "Appears to work nicely.... until I created an account.  Once I logged in, it would sync on-line but would NOT move off the \"Quick Calc\" page.  No other choice but to un-install.  Tried re-installing and logging in but the same problem every time.  Nexus 7.",
+"thumbs": 2,
+"ver": "1.6",
+"reply": true,
+"reply_text": "Hello,\n\nWe are sorry that you encountered problems with data backup feature back in 2012.\n\nMotoLog changed a lot since then. New features include: vehicle route tracking, car expenses and reminders in addition to improved fuel economy calculator.\n\nWe wonder if you would like check out new version an"
+},
+{
+"score": 3,
+"at": "2026-08-27",
+"text": "can seem to get the pro version",
+"thumbs": 0,
+"ver": "4.2.11",
+"reply": true,
+"reply_text": "Hello,\n\nThank you for taking time to leave your feedback.\n\nYou can contact me directly at greg@motolog.app or through the Contact option in the app so I can assist you further.\n\nKind regards,\nGreg"
+},
+{
+"score": 3,
+"at": "2025-08-07",
+"text": "If you need help or have problems with this app, Greg will probably give you a quick response if you email him. He's very helpful. That being said, after the last round of updates-- TWENTY-TWO of them since May 28, 2025-- in my opinion, this app is no better than it was prior to all those updates.",
+"thumbs": 40,
+"ver": "4.0.31",
+"reply": true,
+"reply_text": "Hello Susan,\nI know we already cleared some of the things out over email - I am just catching up on the app review replies.\nI hope that your experience with the app improves and I regain your trust in the app. Meanwhile thank you for being long time user of Motolog.\nKind regards,\nGreg\n"
+},
+{
+"score": 3,
+"at": "2025-06-26",
+"text": "I like it but it doesn't work for me. I have an imported car with KM and I want this to keep track of miles. The only reason I got this was to keep track of gas mileage but that feature requires you to enter the odometer in miles at each fill up. no way that I found to use the recorded distance from trips and it's too complicated to try and convert km to miles each time.",
+"thumbs": 1,
+"ver": "4.0.16",
+"reply": true,
+"reply_text": "Hello and thank you for taking time to write the review.\n\nYou can set up the odometer unit when you create the vehicle.\n\nLater on all the statitistic can be shown with miles (mpg, gal/100miles) and it depends on the units selected in the settings.\n\nPlease contact me directly at greg@motolog.app so I"
+},
+{
+"score": 3,
+"at": "2025-06-13",
+"text": "The application is more than wonderful, but it does not calculate the miles traveled if the application is installed on the car screen (I say the car screen, not the phone)",
+"thumbs": 0,
+"ver": "4.0.9",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2024-11-15",
+"text": "cant update pump prices",
+"thumbs": 0,
+"ver": "3.23.66",
+"reply": true,
+"reply_text": "Hello Louisa, Thank you for your review. What do you mean by update pump prices. You can edit fuel price in refuelling entry at any time. Kind regards, Greg"
+},
+{
+"score": 3,
+"at": "2024-10-02",
+"text": "01/10/2024- This is consuming lots of battery power more hours than I'm driving , 14 hours a day but I drive 2 hours a day. Auto Start is not working even after removing battery optimization. Great app for capturing fuel consumption and distance travelled.",
+"thumbs": 0,
+"ver": "3.23.30",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2024-05-04",
+"text": "3 stars sins its not free",
+"thumbs": 0,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2024-04-03",
+"text": "Unable to get assistance",
+"thumbs": 0,
+"ver": "3.23.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2023-11-19",
+"text": "The app has enormous potential. It seems to have been abandoned. I have sent several emails and have not gotten any response. Would be interested in purchasing this business from the owner. 11-18-2023 Can't get any tech support. I don't know what's wrong with this company. They have returned to update the app but will not respond to emails. I'm gonna have to move on from this app. Shame because it has great potential. Smh",
+"thumbs": 3,
+"ver": "3.23.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2023-10-07",
+"text": "Inexpensive for Pro version but still have not received Verification Email. Someone reached back out from developer's side, but the problem has not been fixed.",
+"thumbs": 0,
+"ver": "3.23.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2023-08-31",
+"text": "Other than the subscription method, the best mileage and fuel tracking app I've ever used. 2023-08-31 update: the mileage tracker is frozen in the recording track position, with an aggregate drive time of 30 days and no update to the mileage. Have to force stop app at night to keep from draining my battery. This combined w no import function for reinstall to fix, I'm moving to a new solution.",
+"thumbs": 9,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2023-08-07",
+"text": "I've been using the pro version for almost 2 years without an issue. Only recently sometimes the app started recording but without distance and GPS info, just duration. It can't be cancelled also. The issue is quite annoying. I notice the last update was in 2021. Could it be the developer has already given up update?",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": true,
+"reply_text": "Hey JL Xu,\nThank you for taking time to write a comment. Currently working on bringing Motolog to the other platform - we'll look into the issue you mentioned."
+},
+{
+"score": 3,
+"at": "2023-07-05",
+"text": "Gps not accurate at all. Drove 10 miles it said i only drove 2.77 miles. Can not shut off auto drive. Couldn't use the start or stop button until 35 minutes after i was done driving. Not impressed at all.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2023-03-30",
+"text": "interface need to be more user-friendly",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2023-03-14",
+"text": "Great app except for the last week. It's not picking up my trips anymore. It will auto start but doesn't detect speed or miles. At the moment I'm writing this, it is stuck in a trip that has lasted for over 3 hours and says zero miles. I have made 3 trips for work during that time. What is wrong? HELP?",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2023-01-18",
+"text": "You have to write almost everything manually, like the mileage in fuel top up. Should have been automatically added since you are recording your trip.",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-08-30",
+"text": "not bad. used it a bit, and upgraded to pro for extended trips",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-08-09",
+"text": "Edit: after using it for a while I am not sure I understand the account principles. Very confusing. ... It's an overkill for me but I like the app",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-06-17",
+"text": "It does not function when phone is offline and or in airplane mode.",
+"thumbs": 0,
+"ver": null,
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-05-28",
+"text": "Why is the date so faded? If it's important enough to put on here and the date certainly is, make it legible. A lot of excess information, much of it faded. I want to know where, when and how much.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-05-17",
+"text": "Why does the total duration and the drive duration tick away at same time? When I stop driving to take a break the drive duration doesn't stop.",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-04-24",
+"text": "Not used as yet",
+"thumbs": 0,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-04-22",
+"text": "So far, so good. When refueling, adding the price per gallon and total cost should be default. Instead, app asks for either total cost or price per gallon. Some manual math is needed which seems a bit counterintuitive. The app should calculate gallons purchased automatically. This has to be done manually. Auto start seems to be working well with my pixel 5a with Bluetooth to my Kenwood head unit. GPS may be a tad off though. Lots of settings, a bit overwhelming. I have the pro version.",
+"thumbs": 8,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-04-03",
+"text": "I'm used to the one trip, and if it thinks what I think it's might do after 10 trips I might have to start paying for it I might have to unload it, I don't want to have to pay for something if I don't really think it's going to help me.",
+"thumbs": 1,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-01-16",
+"text": "After a deeper dig using this app, some inconvenient functions to improve: Manual trip entry is complicated. Does not autocalculate between trip points. Unable to offset odometer when inserting adhoc trips. No easy way to recalibrate current odo reading. Scheduled start modes is not fool proof, makes it easy to miss trips. Auto trips runs good, but if you miss a few trips, then you're in for a very complex and unfriendly manual entry process..",
+"thumbs": 19,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2022-01-03",
+"text": "No help descriptions in app, for example it doesn't explain how to set the reimbursement figure for Hmrc tax return on fuel costs. I'm still waiting for any kind of response from admins how to set reimbursement costs, I noticed the facebook page has customer queries but not one admin response. Very disappointing considering the work they have put into the app itself.",
+"thumbs": 6,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-12-21",
+"text": "Start on vehicle movement has to be improved sometime it never capture the speed even after 60 or 70 crossed",
+"thumbs": 7,
+"ver": "3.22.8",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-10-23",
+"text": "Cannot use offline the trip always not appear, the trip show when online only, please make offline app easy to use the app is great..",
+"thumbs": 0,
+"ver": "3.22.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-10-19",
+"text": "just downloaded n hope it good 👍",
+"thumbs": 0,
+"ver": "3.22.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-08-24",
+"text": "Good, but we can't change language manually",
+"thumbs": 0,
+"ver": "3.22.3",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-07-11",
+"text": "Somewhat ok. Need calculate all vehicle expenses etc.",
+"thumbs": 0,
+"ver": "3.21.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-06-05",
+"text": "Had a suggestion , for user those who unable to purchase motolog app premium option. For those please provide atleast expenses sync option, trip distance.etc will encourage more users to use motolog app as there favourite.so please provide such features to those user",
+"thumbs": 0,
+"ver": "3.21.5",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-06-04",
+"text": "TLDR: It is a good app when it works, but it is not great. This is better than most mileage apps. Unfortunately, they all suck, but this one at least works. A lot of them don't, or they have such severe bugs that it doesn't matter. I resisted actually using this one for a long time, though, because the interface is anything but intuitive. The interface of Motolog is not as good as some others. For example, you want to finish a trip manually, even if you have autostart (read further). It took me a long time to figure out how to do this. If you go into the trip and click on finish, it takes you back out, and you have to bring up the menu, select trips, select the trip, edit, and so on. Too many steps! Fortunately, you can pull down the window shade and see Finish there (most of the time). You still have to go into it and edit it because it is not any more accurate than any other mileage app when it auto records mileage. The funny part is that it gives you the opportunity to track up to hundredths of a mile. I don't know anyone who does that, but it is always wrong anyhow. I don't know why it bothers. However, by far the most annoying thing is that autostart doesn't always work, often autostarts for no reason, and too often does not work well. I have literally driven 2 miles and have to manually put in the mileage. Worse, if it starts recording 1.75 miles into a 2 mile trip, you might as well just delete it and enter it manually because it will not allow you to have different start and stop locations. It will keep resetting the other when you change one. I have not been able to figure out a way to reset times, either, unless I manually put the entry in. On the other extreme, I can sit here in my chair and rock, and it will start recording a trip. I've not had any other app do that. In fact, I was reminded to write this review because I set my phone on my desk, and 30 seconds later it decides I am traveling. There have been times when I literally walked across the street to another building, and it wants to record my travel the whole time. I don't understand why it does this when a real trip sometimes won't start recording for literally miles. The irony is that it is more likely to autostart when you click on Pause! Pause it, get into someone else's car, and sure enough, ding! It starts anyhow. BTW, just when you thought you got past the clunkiness, when (if you use autostart, when not if), you can long press on a trip and choose delete. The delete *icon* is on the top, but the confirmation *text* is on the bottom. Oh, and chances are your hand holding the phone is blocking the unexpected text in the unexpected location. It took me forever to figure out why I could not delete trips. Exporting data is about as clunky as the rest of the interface, but the export works well. I need to export by month, and it is pretty easy to do so once I figured out how. I should mention as well that the categories are easy to set up and get going, and you can select times for them to take effect. However, you cannot choose \"workdays\" to set up a schedule. I had to set up one for Monday, Tuesday, Wednesday, Thursday and Friday each. Fortunately, you only have to do this once! So, yeah, it works most of the time, but there could be some improvements.",
+"thumbs": 42,
+"ver": "3.21.5",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-04-10",
+"text": "need odometer to write at the time of refueling",
+"thumbs": 1,
+"ver": "3.21.4",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-03-20",
+"text": "so far. I would rate it higher but I've only had it for a week",
+"thumbs": 0,
+"ver": "3.20.20",
+"reply": true,
+"reply_text": "Hello Lovely STAR :)\nThank you for taking time to write a review. I wonder if you would consider raising the rating if you haven't found anything that you dislike yet. And adjust again in case it is necessary. If you will have any questions about the app you can contact me directly at motolog@gswier"
+},
+{
+"score": 3,
+"at": "2021-03-04",
+"text": "It is decent. I got this to compare to the tracker I have in my car. Downside is that because it runs constantly in the background, it has been draining my phone battery. Unfortunately I didn't catch the premium renewal in time, so I have a year of this. It would be nice if this doesn't need constant access to run and ran more like Android Auto. I use both this and Android Auto+pandora. Android Auto+pandora together don't even compare to what this uses. Not even close. This is always at top.",
+"thumbs": 45,
+"ver": "3.20.20",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2021-02-16",
+"text": "Just download app, went out and then came back in to a white screen.....already paid for premium subscription, can't get back in to cancel since it is not working. Buyer beware!",
+"thumbs": 9,
+"ver": "3.20.19",
+"reply": true,
+"reply_text": "Hello Patricia,\nCan you share more information about the issue you encountered? Please drop me an email at motolog@gswierczynski.pl and I will be happy to help. You can manage all your subscriptions through Google Play Store app. Please let me know what do you mean by \"came back in to a white screen"
+},
+{
+"score": 3,
+"at": "2021-02-15",
+"text": "There's language menu",
+"thumbs": 0,
+"ver": "3.20.19",
+"reply": true,
+"reply_text": "Hello,\nThank you for your feedback. Do you mean that you would like to be able to change the language of the app? Please let me know on motolog@gswierczynski.pl or through the Help section of the app. Kind regards,\nGreg"
+},
+{
+"score": 3,
+"at": "2020-11-27",
+"text": "Difficult to use and complicated",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Abdou, Thank you for your feedback. Is there any specific area in the app that seemed over complicated for you? I strive to improve the app so more details would be awesome. What updates or changes you would like to see in Motolog, in order to give us a 5 star rating? You can write to me motol"
+},
+{
+"score": 3,
+"at": "2020-11-20",
+"text": "Good app, I use it for my motorbike Edit: my trips are no longer been auto logged. I use the auto vehicle movement option. It Was working before and now I've got a paid version, suddenly the auto trip logging no longer works!I've set ratings to 3 star. If issue is corrected, I'll change it back to 5 stars",
+"thumbs": 7,
+"ver": "3.20.10",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2020-11-06",
+"text": "I liked it and then i had to pay so i opted out",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hi, thank you for your feedback. Hopefully you will reconsider. Unfortunately I cannot provide Pro features for free as service provider charge their share. Alghouth from what users told me the price is extremely favourable compared to other solutions. Let me know on motolog@gswierczynski.pl if you "
+},
+{
+"score": 3,
+"at": "2020-09-18",
+"text": "Need a PHd to operate it. Its not user friendly. Has vague explanation information when you click on the area to explain a function. Ill keep messing with it to see if i can figure it out i guess, but to me its not worth an upgrade.",
+"thumbs": 2,
+"ver": "3.20.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2020-08-06",
+"text": "A good app. However, it contains some glitches. Scheduled maintenance is hard to manage and exported csv is not importable.",
+"thumbs": 1,
+"ver": "3.20.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2020-08-03",
+"text": "Great",
+"thumbs": 0,
+"ver": "3.20.7",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2020-07-02",
+"text": "Its not clear to me how this app can be used to generate data to be used with an accounting system. I need an expense report that breaks down the expenses by category (eg business/personal) prorated by total trip distance of category to total distance over a certain period. In other words I'm self employed not an employee seeking reimbursement. The trip log is just back up in case I get audited. Any ideas?",
+"thumbs": 29,
+"ver": "3.20.7",
+"reply": true,
+"reply_text": "Hello Douglas, Thank you for your valuable feedback. Unfortunately at the moment a report like this is not available, but this is exactly the feedback that I can use to improve the app. Thanks. Please drop me an email at: motolog@gswierczynski.pl if you would like to elaborate more on the subject. K"
+},
+{
+"score": 3,
+"at": "2020-06-03",
+"text": "Download is required to get cost analysis? Download complete. It has too much info. Graphics is better elsewhere. Reviews are optimistic. I really wish the pricing was on google play. You deserve money and I appreciate download to Excel. The lack of pricing , upfront, is a huge turn-off.",
+"thumbs": 24,
+"ver": "3.20.6",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2020-04-22",
+"text": "Ok but it's not proper work normal version",
+"thumbs": 0,
+"ver": "3.20.3",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2020-03-18",
+"text": "Great concept. Drives automatically start logging when the phone connects to the car bluetooth!👌 One problem with the app I've found is that it's too complicated sometimes. For example, the refuel log.",
+"thumbs": 2,
+"ver": "3.19.1",
+"reply": true,
+"reply_text": "Hello Ruben,\n\nCan you contact me on: motolog@gswierczynski.pl or though the Help and Support in the app. I will be happy to look into your suggestions. I wonder if you would consider updating your review to a positive one?\n\nKind regards,\nGreg"
+},
+{
+"score": 3,
+"at": "2020-03-05",
+"text": "Looked decent but, I wanted something a little more basic.",
+"thumbs": 0,
+"ver": null,
+"reply": true,
+"reply_text": "Hello Eric,\n\nI appreciate that Motolog is feature packed, but it can be used as a simple tracker also.\n\nIs there anything that you disliked about the app or maybe something that I could improve to get a positive rating from you?\n\nKind regards,\nGreg"
+},
+{
+"score": 3,
+"at": "2020-02-22",
+"text": "It's good. I just don't like the fact that every time I open the app it asked me if I liked the app and I say yes and then I open it up and asked me if I liked the app",
+"thumbs": 3,
+"ver": "3.19.1",
+"reply": true,
+"reply_text": "Hello Patricia,\n\nI am sorry for the inconvenience.\n\nThe prompt should appear twice at the most.\nI recently introduced additional button \"Don't ask again\" on this card.\nI wonder if you would be willing to consider updating your rating to a positive one (unfortunately even 4 start lower the overall ra"
+},
+{
+"score": 3,
+"at": "2019-11-16",
+"text": "It's not free it's a trial offer",
+"thumbs": 3,
+"ver": "3.16.3",
+"reply": true,
+"reply_text": "Hello Jake,\n\nthank you for your feedback.\n\nMajority of the features in the app are free.\nUnfortunately some of the features cannot be provided without a subscription (unless you contribute to the project in some way).\n\nDo you overall like the app?\nDrop me an email at motolog@gswierczynski.pl so we c"
+},
+{
+"score": 3,
+"at": "2019-10-20",
+"text": "Nice app with many options. Great automatical trip tracking based on BT connections. But the limit of 10 trips per month for free is very restrictive. If I had 10 trips a month I would not need an app. It doesn't make sense to state this app is for free unless you want to deceive users.",
+"thumbs": 10,
+"ver": "3.15.4",
+"reply": true,
+"reply_text": "Hi Tomas,\n\nThank you for your feedback and the praise.\n\nMajority of the features in the app is free. and I think you will agree that the pricing is favorable.\nNevertheless I will review store listing (it has not been updated for quite a while).\n\nCan you give me more information at motolog@gswierczyn"
+},
+{
+"score": 3,
+"at": "2019-07-29",
+"text": "Finally figure out how to use maps and put a note in however I'm not seeing to wear after the fact if I didn't change the vehicle in all on me to do so and take the mileage with it",
+"thumbs": 0,
+"ver": "3.10.4",
+"reply": true,
+"reply_text": "Hi Rebecca,\n\nThank you for taking time to write the review our gps mileage tracking app.\n\nAny chance you can rephrase it or let me know directly on motolog@gswierczynski.pl (or through Support and Feedback option in the app) what we can improve to get 5★ rating?\n\nAlso make sure to check out the newe"
+},
+{
+"score": 3,
+"at": "2016-09-24",
+"text": "Even though it has basic features, developer should introduce new features to keep it in competition with latest tools. After paying for the full version,  I definitely expect some more and not just basic set of features.",
+"thumbs": 0,
+"ver": "1.6.2",
+"reply": true,
+"reply_text": "Hello Rahul,\n\nThank you for your review back in 2016.\n\nMotoLog is actively developed. There was some major UI updates as well as big features introduced over past 2 years.\n\nPlease let us know what you think - possibly update your review with any thoughts you might have.\n\nKind regards,\nGreg."
+},
+{
+"score": 3,
+"at": "2016-02-28",
+"text": "Very simple and user friendly. But whenever the 'chart' is selected the app hangs or gets closed.",
+"thumbs": 1,
+"ver": "1.6.2",
+"reply": true,
+"reply_text": "Hello Selva,\n\nThank you for your review of our fuel economy calculating app back in 2016.\n\nThere were some major UI updates as well as big features introduced over past 2 years. The issue you mentioned was fixed.\n\nWe are wondering if you would like to update your review?\nDo you think MotoLog is wort"
+},
+{
+"score": 3,
+"at": "2014-03-11",
+"text": "Nice app, But it would be great if we were able to export the data as csv.",
+"thumbs": 0,
+"ver": "1.6.2",
+"reply": false,
+"reply_text": null
+},
+{
+"score": 3,
+"at": "2013-11-19",
+"text": "its nice but everytime i click on chart it closes.. why is that? 3 stars til i know whats wrong",
+"thumbs": 0,
+"ver": "1.6.2",
+"reply": true,
+"reply_text": "Hello Koys Apuhin,\n\nThank you for the review back in 2013.\n\nMotoLog change a lot since then. In addition to fuel economy calculator it currently includes vehicle route tracker, fuel expenses and reminders.\n\nWe are wondering if you would like to check out new version and possible update your review?\n"
+},
+{
+"score": 3,
+"at": "2013-06-27",
+"text": "Interface could look better but overall serves the purpose.",
+"thumbs": 0,
+"ver": "1.6.2",
+"reply": true,
+"reply_text": "Hello Carmen,\n\nThank you for the review back in 2013.\n\nMotoLog change a lot since then. In addition to fuel economy calculator it currently includes vehicle route tracker, fuel expenses and reminders.\n\nWe are wondering if you would like to check out new version and possibly update your review?\nWe wo"
+}
+]
