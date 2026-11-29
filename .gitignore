@@ -21,3 +21,4 @@ android/out/
 # 남의 앱 참고 영상(저작권) — 로컬에만
 docs/mockups/ref60/
 docs/qa/**/db*/
+docs/qa/**/*.mp4
