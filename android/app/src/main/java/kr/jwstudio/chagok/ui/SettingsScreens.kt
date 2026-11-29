@@ -29,6 +29,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -115,6 +118,7 @@ fun SettingsScreen(vm: AppViewModel) {
     var health by remember { mutableStateOf(readHealth(ctx)) }
     LifecycleResumeEffect(Unit) { health = readHealth(ctx); onPauseOrDispose { } }
     var confirmReset by remember { mutableStateOf(false) }
+    var devOpen by rememberSaveable { mutableStateOf(false) }
     val active by vm.activeTrip.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())) {
@@ -156,12 +160,16 @@ fun SettingsScreen(vm: AppViewModel) {
                 badge = if (health.problems > 0) health.problems.toString() else null) { vm.go(Route.Health) }
         }
 
-        SectionTitle("개발용")
-        Panel {
-            NavRow(Icons.Rounded.Dns, "서버 주소", session.serverUrl) { vm.go(Route.Server) }
+        // 개발용(서버 주소)은 숨김: 버전 줄을 길게 누르면 열린다. 이미 개발 서버를 쓰는 회사 모드면 보인다.
+        if (devOpen || (session.isServer && session.serverUrl.contains("10.0.2.2"))) {
+            SectionTitle("개발용")
+            Panel {
+                NavRow(Icons.Rounded.Dns, "서버 주소", session.serverUrl) { vm.go(Route.Server) }
+            }
         }
 
-        SectionTitle("정보")
+        // '정보' 제목을 길게 누르면 개발용 항목이 열린다
+        Box(Modifier.pointerLongPress { devOpen = !devOpen }) { SectionTitle("정보") }
         Panel {
             NavRow(Icons.Rounded.Description, "오픈소스 라이선스", "${stringResource(R.string.app_name)} ${BuildConfig.VERSION_NAME}") { vm.go(Route.Licenses) }
         }
@@ -366,7 +374,14 @@ fun NoticesScreen(vm: AppViewModel) {
 @Composable
 private fun HealthRow(ok: Boolean, warnOnly: Boolean = false, title: String, okText: String, badText: String, action: String?, onAction: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.Top) {
-        Box(Modifier.padding(top = 6.dp)) { StatusDot(if (ok) 0 else if (warnOnly) 1 else 2) }
+        Box(Modifier.padding(top = 2.dp)) {
+            Icon(
+                if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline,
+                contentDescription = if (ok) "정상" else if (warnOnly) "확인 권장" else "문제",
+                tint = if (ok) MaterialTheme.colorScheme.onSurface else if (warnOnly) Palette.Orange else MaterialTheme.colorScheme.error,
+                modifier = Modifier.size(22.dp),
+            )
+        }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
@@ -398,7 +413,8 @@ fun HealthScreen(vm: AppViewModel) {
     val notif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { h = readHealth(ctx) }
 
     SubPage("앱 상태 점검", vm) {
-        Text("기록이 빠지지 않으려면 아래가 모두 초록이어야 합니다.", style = MaterialTheme.typography.bodyLarge,
+        Text(if (h.problems == 0) "기록에 필요한 설정이 모두 켜져 있어요." else "기록이 빠지지 않으려면 아래 항목에 모두 체크(✓)가 떠야 해요. 느낌표가 있는 항목을 눌러 켜 주세요.",
+            style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
         Panel {
             HealthRow(h.fine, title = "정확한 위치 권한", okText = "허용됨 (앱 사용 중에만)",

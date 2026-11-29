@@ -159,6 +159,9 @@ interface TripDao {
 
     @Query("DELETE FROM trips")
     suspend fun clear()
+
+    @Query("DELETE FROM trips WHERE id = :id")
+    suspend fun delete(id: String)
 }
 
 @Dao

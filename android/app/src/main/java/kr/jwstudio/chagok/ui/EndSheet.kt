@@ -246,11 +246,7 @@ fun EndTripSheet(vm: AppViewModel, t: TripEntity, onClosed: () -> Unit) {
                             MorphButton("저장", { save(purpose ?: Purpose.UNSET) })
                         }
                     }
-                    TextButton(onClick = { vm.launch { vm.repo.dismissReview(t.id) }; saved = true; close() },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text("나중에 할게요", style = MaterialTheme.typography.labelLarge, color = c.sub)
-                    }
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(8.dp))
                 } else {
                     // 요약: 업무비율은 이번 달(이 운행 포함)
                     val p = purpose ?: Purpose.UNSET

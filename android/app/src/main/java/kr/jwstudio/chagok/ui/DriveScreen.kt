@@ -548,7 +548,7 @@ private fun RecordScreen(vm: AppViewModel, t: TripEntity, vehicle: VehicleEntity
             }
             // 진행 표시선: 10 km마다 한 바퀴 채워지는 주황 선(실제 경로 모양 아님)
             val prog by animateFloatAsState(((km % 10.0) / 10.0).toFloat(), tween(if (still) 0 else 700, easing = BrandEase), label = "trail")
-            Canvas(Modifier.fillMaxWidth().height(250.dp).padding(top = 40.dp)) {
+            Canvas(Modifier.fillMaxWidth().height(200.dp).padding(top = 28.dp)) {
                 val w = size.width; val h = size.height
                 val path = Path().apply {
                     moveTo(w * 0.03f, h * 0.81f)
@@ -567,7 +567,23 @@ private fun RecordScreen(vm: AppViewModel, t: TripEntity, vehicle: VehicleEntity
                 drawCircle(Palette.Night, 9.dp.toPx(), head)
                 drawCircle(col, 6.dp.toPx(), head)
             }
-            Text("선이 끝까지 차면 10 km", style = MaterialTheme.typography.bodySmall, color = Palette.HeroMuted, modifier = Modifier.padding(top = 4.dp))
+            // 운행기록부에 그대로 들어가는 값: 출발 시각·출발 계기판 → 지금 계기판(예상)
+            val odoStart = t.odoStartKm ?: vehicle?.odometerKm
+            Column(
+                Modifier.fillMaxWidth().padding(top = 12.dp).clip(RoundedCornerShape(18.dp))
+                    .background(Color.White.copy(alpha = 0.05f)).padding(horizontal = 18.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                @Composable fun line(label: String, value: String, strong: Boolean = false) = Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(label, style = MaterialTheme.typography.bodyMedium, color = Palette.HeroMuted, modifier = Modifier.weight(1f))
+                    Text(value, style = MaterialTheme.typography.titleMedium.merge(Tnum), color = if (strong) Color.White else Color(0xFFC9C4BA))
+                }
+                line("출발", fmtTime(t.startedAt))
+                if (odoStart != null) {
+                    line("출발 계기판", "${fmtKmPlain(odoStart)} km")
+                    line("지금 계기판 (예상)", "${fmtKmPlain(odoStart + km)} km", strong = true)
+                }
+            }
             Spacer(Modifier.weight(1f))
 
             val stacked = density.fontScale > 1.15f
@@ -750,3 +766,4 @@ fun routeLine(t: TripEntity): String {
 
 /** 입력칸용: 천 단위 구분 없이 소수 1자리 */
 fun fmtPlain(v: Double): String = String.format(java.util.Locale.US, "%.1f", v)
+private fun fmtKmPlain(v: Double): String = java.text.DecimalFormat("#,##0.0").format(kotlin.math.floor(v * 10 + 1e-6) / 10)

@@ -219,6 +219,24 @@ class Repository(
         db.trips().upsert(t.copy(reviewed = true))
     }
 
+    /**
+     * 운행 삭제(혼자 쓰기 또는 아직 서버에 안 보낸 운행만). 경로 점도 같이 지운다.
+     * 이 운행이 계기판을 마지막으로 올린 운행이면 차량 계기판을 출발 값으로 되돌린다.
+     */
+    suspend fun deleteTrip(id: String): Boolean {
+        val t = db.trips().get(id) ?: return false
+        if (t.endedAt == null) return false
+        if (prefs.current.isServer && t.synced) return false
+        val v = db.vehicles().get(t.vehicleId)
+        val end = t.odoEndKm; val start = t.odoStartKm
+        if (v != null && end != null && start != null && kotlin.math.abs(v.odometerKm - end) < 0.05) {
+            db.vehicles().setOdometer(v.id, start)
+        }
+        db.points().deleteFor(id)
+        db.trips().delete(id)
+        return true
+    }
+
     fun enqueueSync() {
         if (!prefs.current.isServer) return
         val req = OneTimeWorkRequestBuilder<SyncWorker>()

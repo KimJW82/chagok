@@ -49,6 +49,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -520,6 +521,25 @@ fun TripDetailScreen(vm: AppViewModel, id: String) {
                 SectionTitle("계기판")
                 Box(Modifier.padding(horizontal = 20.dp)) { OdoConfirm(odoStart, { odoStart = it }, odoEnd, { odoEnd = it }, t.distanceM) }
                 Spacer(Modifier.height(16.dp))
+                if (!session.isServer || !t.synced) {
+                    var askDelete by remember { mutableStateOf(false) }
+                    TextButton(onClick = { askDelete = true }, modifier = Modifier.padding(horizontal = 8.dp).heightIn(min = 48.dp)) {
+                        Text("이 운행 삭제", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelLarge)
+                    }
+                    if (askDelete) androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { askDelete = false },
+                        title = { Text("이 운행을 삭제할까요?") },
+                        text = { Text("${fmtTime(t.startedAt)} ${Places.route(t.startAddr, t.endAddr) ?: ""} · ${fmtKm(t.distanceM)}km\n지운 운행은 되돌릴 수 없습니다.") },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                askDelete = false
+                                vm.launch { if (vm.repo.deleteTrip(t.id)) { vm.back(); vm.say("운행을 삭제했어요") } }
+                            }) { Text("삭제", color = MaterialTheme.colorScheme.error) }
+                        },
+                        dismissButton = { TextButton(onClick = { askDelete = false }) { Text("취소") } },
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
             }
         }
         if (t.endedAt != null) {
