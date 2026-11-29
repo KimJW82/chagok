@@ -4,7 +4,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** 터널·지하차도처럼 GPS가 끊긴 구간 보정 */
+/**
+ * 터널·지하차도처럼 GPS가 끊긴 구간.
+ * 실측(2026-11-29 주행 3건, 끊김 14곳): 곧은 터널은 직선 ≈ 도로 → 직선을 그대로 더하고 구간만 센다.
+ * 굽은 지하도로 보정은 운행 종료 후 도로 경로 길이로 따로 한다.
+ */
 class TunnelGapTest {
     private val mPerDegLat = 111_195.0
 
@@ -29,26 +33,12 @@ class TunnelGapTest {
         assertEquals(0.0, a.gapExtraM, 1.0)
     }
 
-    @Test fun 굽은_터널은_속도x시간으로_늘려_준다() {
-        // 실제 도로 2000m, 직선 1800m, 25m/s → 80초
-        val a = drive(chord = 1800.0, gapSec = 80.0)
-        assertEquals(750.0 + 2000.0 + 750.0, a.totalM.toDouble(), 10.0)
-        assertEquals(200.0, a.gapExtraM, 10.0)
-    }
-
-    @Test fun 터널_안_정체는_직선의_1_2배까지만() {
-        // 직선 2000m인데 5분 걸림(정체) → 25m/s×300초=7500m로 잡으면 안 됨
+    @Test fun 터널_안_정체로_오래_끊겨도_부풀리지_않는다() {
         val a = drive(chord = 2000.0, gapSec = 300.0)
-        assertTrue("got ${a.totalM}", a.totalM <= 750 + 2400 + 750 + 5)
+        assertEquals(750.0 + 2000.0 + 750.0, a.totalM.toDouble(), 5.0)
     }
 
-    @Test fun 나올_때_느리면_느린_속도로_추정() {
-        // 진입 25m/s, 출구 10m/s(신호 대기) → 10×80=800 < 직선 1500 → 직선 유지
-        val a = drive(chord = 1500.0, gapSec = 80.0, vOut = 10f)
-        assertEquals(0.0, a.gapExtraM, 1.0)
-    }
-
-    @Test fun 속도를_모르면_직선만() {
+    @Test fun 속도를_몰라도_직선으로_이어_붙인다() {
         val a = drive(chord = 1800.0, gapSec = 80.0, vIn = null, vOut = null)
         assertEquals(0.0, a.gapExtraM, 1.0)
         assertEquals(750.0 + 1800.0 + 750.0, a.totalM.toDouble(), 5.0)

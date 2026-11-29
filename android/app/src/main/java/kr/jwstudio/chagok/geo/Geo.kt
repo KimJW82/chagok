@@ -49,7 +49,7 @@ class DistanceAccumulator(
     private val minStepM: Double = 8.0,
     private val gapSec: Double = 15.0,
     private val gapMinM: Double = 150.0,
-    private val gapMaxRatio: Double = 1.2,
+
 ) {
     enum class Verdict { FIRST, MOVED, STILL, BAD_ACCURACY, BAD_SPEED, BAD_TIME }
 
@@ -114,22 +114,15 @@ class DistanceAccumulator(
         private set
 
     /**
-     * 터널처럼 위치가 [gapSec]초 넘게 안 들어오다가 [gapMinM]m 이상 떨어진 곳에서 다시 잡히면,
-     * 직선 거리 d 대신 '끊기기 직전·다시 잡힌 직후 속도 중 느린 쪽 × 끊긴 시간'으로 추정한다.
-     * 터널 안 정체로 과대 추정되지 않게 직선의 [gapMaxRatio]배를 넘지 않고, 직선보다 짧게도 잡지 않는다.
-     * 속도를 모르면 직선 거리만 쓴다(기존 동작).
+     * 터널처럼 위치가 [gapSec]초 넘게 안 들어오다가 [gapMinM]m 이상 떨어진 곳에서 다시 잡힌 구간을 센다.
+     * 거리는 직선 그대로 더한다. 실측(11/29, 터널 14곳): 대부분 직선 ≈ 실제 도로(오차 0.2%)였고,
+     * '속도×시간' 추정은 곧은 터널에서 오히려 최대 10% 부풀렸다. 굽은 지하도로(서부간선 지하도로: 직선 7.95km,
+     * 도로 10.36km)는 운행 종료 후 도로 경로 길이로 따로 보정한다(경로 API 결정 후).
      */
     private fun gapCorrected(a: GeoPoint, last: GeoPoint, p: GeoPoint, d: Double): Double {
         val gap = (p.timeMs - last.timeMs) / 1000.0
-        if (gap < gapSec || d < gapMinM) return d
-        gapCount++
-        val vBefore = last.speedMps?.takeIf { it > 2f } ?: return d
-        val vAfter = p.speedMps?.takeIf { it > 2f } ?: return d
-        val span = (p.timeMs - a.timeMs) / 1000.0
-        val est = min(vBefore, vAfter) * span
-        val corrected = est.coerceIn(d, d * gapMaxRatio)
-        gapExtraM += corrected - d
-        return corrected
+        if (gap >= gapSec && d >= gapMinM) gapCount++
+        return d
     }
 
     companion object {
