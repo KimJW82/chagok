@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>차곡 아이콘 v3 — 직관형</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+body{margin:0;background:#EEECE7;font-family:Pretendard,sans-serif;color:#1F1E1B;padding:36px 44px;width:1480px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em} .lead{color:#77736B;margin:0 0 24px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#F7F6F2;border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(40,30,20,.1),0 14px 28px -18px rgba(40,30,20,.3)}
+.card h2{font-size:19px;margin:0 0 4px} .card h2 small{font-size:11px;background:#1F1E1B;color:#fff;border-radius:20px;padding:3px 8px;margin-left:6px;vertical-align:3px}
+.card p{color:#77736B;font-size:13.5px;line-height:1.5;margin:0 0 16px;min-height:40px}
+.row{display:flex;gap:16px;align-items:flex-end}
+.row figure{margin:0;text-align:center;font-size:11px;color:#77736B}.row svg{display:block;margin:0 auto 6px}
+.home{margin-top:18px;border-radius:18px;height:150px;position:relative;overflow:hidden;
+ background:linear-gradient(160deg,#9DB4C9,#5F7F99 60%,#3E5A70)}
+.home .apps{position:absolute;left:18px;right:18px;top:22px;display:flex;justify-content:space-between}
+.home .apps div{text-align:center;color:#fff;font-size:11px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.home .apps svg,.home .apps i{display:block;margin:0 auto 6px}
+.home .apps i{width:58px;height:58px;border-radius:18px;background:#fff;opacity:.85}
+</style></head><body>
+<h1>차곡 아이콘 v3 — 보자마자 "차 운행 기록"으로 읽히게</h1>
+<p class="lead">v2(쌓인 판)는 뜻이 한 번 더 생각해야 읽혔습니다. 이번엔 <b>자동차 · 경로 · 장부</b> 중 두 가지를 직접 보여 줍니다. 색은 A4 그대로(차콜·뼈색·주황). 아래 줄은 실제 홈 화면 크기 비교.</p>
+<div class="grid">
+ <div class="card"><h2>D. 운행일지 수첩<small>추천</small></h2><p>장부(수첩) 위에 주황 운행 경로와 도착 점. "운행 기록장"이 한눈에 보이고, 작게 줄여도 수첩·주황선이 남습니다.</p><div class="row" id="D"></div><div class="home"><div class="apps" id="hD"></div></div></div>
+ <div class="card"><h2>E. 위치 핀 + 체크</h2><p>지도 핀 안에 체크 표시. "다녀온 곳이 기록됐다"는 뜻. 가장 단순하고 작게도 잘 보이지만, 지도 앱과 헷갈릴 수 있습니다.</p><div class="row" id="E"></div><div class="home"><div class="apps" id="hE"></div></div></div>
+ <div class="card"><h2>F. 달리는 차 + 기록 줄</h2><p>옆모습 자동차 뒤로 세 줄이 남습니다. 속도선이면서 장부 줄(차곡차곡). 운전 앱이라는 게 가장 빨리 읽힙니다.</p><div class="row" id="F"></div><div class="home"><div class="apps" id="hF"></div></div></div>
+</div>
+<script>
+const BG=`<defs><radialGradient id="g" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#3A3732"/><stop offset=".6" stop-color="#23211E"/><stop offset="1" stop-color="#171614"/></radialGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF8F3"/><stop offset="1" stop-color="#E4E0D7"/></linearGradient>
+<linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A52"/><stop offset="1" stop-color="#E8692E"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter></defs>`;
+// 108x108 아이콘 좌표계. 안전영역 지름 66(가운데)
+const ART={
+ D:`<g filter="url(#sh)">
+     <rect x="30" y="24" width="50" height="62" rx="7" fill="url(#pg)"/>
+     <rect x="30" y="24" width="9" height="62" rx="4" fill="#CFCBC2"/>
+     <g fill="#8A867D"><circle cx="34.5" cy="34" r="1.6"/><circle cx="34.5" cy="54" r="1.6"/><circle cx="34.5" cy="74" r="1.6"/></g>
+     <path d="M45 70 C52 70 50 50 60 50 S66 40 72 36" fill="none" stroke="url(#og)" stroke-width="5" stroke-linecap="round"/>
+     <circle cx="45" cy="70" r="3.6" fill="#1F1E1B"/>
+     <g transform="translate(72,35)"><circle r="6.5" fill="#FF7A3D"/><circle r="2.6" fill="#fff"/></g>
+   </g>`,
+ E:`<g filter="url(#sh)">
+     <path d="M54 88 C54 88 30 62 30 46 A24 24 0 0 1 78 46 C78 62 54 88 54 88Z" fill="url(#og)"/>
+     <circle cx="54" cy="46" r="15" fill="#FAF8F3"/>
+     <path d="M46.5 46.5 L52 52 L62 40.5" fill="none" stroke="#1F1E1B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <ellipse cx="54" cy="90" rx="12" ry="3" fill="#000" opacity=".35"/>`,
+ F:`<g filter="url(#sh)">
+     <g stroke-linecap="round" stroke-width="5"><line x1="16" y1="50" x2="34" y2="50" stroke="#FAF8F3"/><line x1="12" y1="60" x2="34" y2="60" stroke="#FAF8F3"/><line x1="18" y1="70" x2="34" y2="70" stroke="#FF7A3D"/></g>
+     <path d="M36 70 L36 60 C36 57 38 55 41 54 L50 52 L58 43 C60 41 62 40 65 40 L78 40 C81 40 83 42 84 44 L88 54 C91 55 93 57 93 61 L93 70 Z" fill="url(#pg)"/>
+     <path d="M54 52 L60 45 C61 44 62 44 64 44 L71 44 L71 52 Z" fill="#2A2824"/><path d="M74 44 L78 44 C79 44 80 45 81 46 L84 52 L74 52 Z" fill="#2A2824"/>
+     <circle cx="48" cy="71" r="7" fill="#1F1E1B"/><circle cx="48" cy="71" r="3" fill="#8A867D"/>
+     <circle cx="81" cy="71" r="7" fill="#1F1E1B"/><circle cx="81" cy="71" r="3" fill="#8A867D"/>
+     <rect x="89" y="58" width="4" height="3" rx="1.5" fill="#FF7A3D"/>
+   </g>`
+};
+function icon(k,size,shape='sq',mono=false){
+  let art=ART[k]; const r=shape==='sq'?24:54;
+  if(mono) art=art.replace(/stroke="url\(#og\)"/g,'stroke="#1F1E1B"').replace(/url\(#(pg|og)\)/g,'#FFFFFF').replace(/#FAF8F3|#FF7A3D|#FF8A52|#CFCBC2/g,'#FFFFFF').replace(/filter="url\(#sh\)"/g,'');
+  const id=k+size+shape+mono;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 108 108">${BG}<clipPath id="c${id}"><rect width="108" height="108" rx="${r}"/></clipPath>
+   <g clip-path="url(#c${id})"><rect width="108" height="108" fill="${mono?'#1F1E1B':'url(#g)'}"/>${art}</g></svg>`;
+}
+for(const k of 'DEF'){
+  document.getElementById(k).innerHTML=`<figure>${icon(k,96)}앱 아이콘</figure><figure>${icon(k,96,'ci')}원형</figure><figure>${icon(k,48)}48px</figure><figure>${icon(k,48,'sq',true)}테마</figure>`;
+  document.getElementById('h'+k).innerHTML=`<div><i></i>카카오톡</div><div><i></i>네이버</div><div>${icon(k,58,'sq')}차곡</div><div><i></i>지도</div>`;
+}
+</script></body></html>
