@@ -355,14 +355,7 @@ fun RollingNumber(
             val leadable = i < intLen - 1
             Box(Modifier.size(cw, ch).clipToBounds(), contentAlignment = Alignment.TopCenter) {
                 // 값 읽기는 레이아웃 단계에서만(offset 람다) → 숫자가 굴러도 다시 구성되지 않음
-                val digitAt: () -> Pair<Int, Float> = {
-                    val base = shown.doubleValue.coerceAtLeast(0.0) * pow10
-                    val p = 10.0.pow(pIndex)
-                    val q = base / p
-                    val d = (floor(q) % 10).toInt()
-                    val f = if (isLast) (q - floor(q)).toFloat() else clamp01((((base % p) / p) - 0.9).toFloat() * 10f)
-                    d to f
-                }
+                val digitAt: () -> Pair<Int, Float> = { rollDigit(shown.doubleValue, pow10, pIndex, isLast) }
                 val lead: () -> Boolean = { leadable && floor(shown.doubleValue.coerceAtLeast(0.0) * pow10 / 10.0.pow(pIndex)) == 0.0 }
                 Box(Modifier.wrapContentWidth(unbounded = true).offset { IntOffset(0, (-digitAt().second * chPx).roundToInt()) }.graphicsLayer { alpha = if (lead()) 0.28f else 1f }) {
                     DigitText({ digitAt().first }, style, color)
@@ -373,6 +366,21 @@ fun RollingNumber(
             }
         }
     }
+}
+
+/**
+ * 계기판 한 칸의 (보이는 숫자, 다음 숫자로 넘어간 정도 0~1).
+ * 윗자리는 아랫자리가 **전부 9**인 마지막 한 칸 구간에서만 굴러간다(실제 계기판 방식).
+ * 예전 식은 아랫자리가 90%만 넘어도 굴러서 198,800 → 298,800 처럼 틀리게 보였다.
+ */
+internal fun rollDigit(shown: Double, pow10: Double, pIndex: Int, isLast: Boolean): Pair<Int, Float> {
+    val base = shown.coerceAtLeast(0.0) * pow10 + 1e-6   // 부동소수 오차(1987999.9999…) 보정
+    val p = 10.0.pow(pIndex)
+    val q = base / p
+    val d = (floor(q) % 10).toInt()
+    val f = if (isLast) clamp01((q - floor(q)).toFloat())
+        else clamp01(((base % p) - (p - 1.0)).toFloat())
+    return d to (if (f < 1e-4f) 0f else f)
 }
 
 /** 숫자 한 글자. 글자 자체는 바뀌면 다시 그린다(10가지뿐) */

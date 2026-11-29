@@ -90,7 +90,13 @@ class DistanceAccumulator(
         lastAccepted = p
         val a = anchor ?: run { anchor = p; return Verdict.FIRST }
         val d = Geo.haversineM(a, p)
-        val step = max(minStepM, min(p.accuracyM.toDouble(), 25.0) * 0.5)
+        // 정확도가 나쁘고(15m 초과) 폰이 속도를 못 재거나 1m/s 미만이면 '정지 중 흔들림'으로 본다.
+        // 기준점은 그대로 두므로, 다시 잘 잡히면 그동안 실제로 움직인 거리는 직선으로 이어 붙는다.
+        val sp = p.speedMps
+        if (p.accuracyM > 15f && (sp == null || sp < 1f)) return Verdict.STILL
+        // 정확도 반경 전체를 흔들림으로 본다(실내·정차 중 정확도 20m대 튐이 쌓이던 문제: 폰 정지 5분에 178m).
+        // 주행 중 야외 정확도는 3~8m라 기준 8m가 그대로 적용된다.
+        val step = max(minStepM, min(max(p.accuracyM, a.accuracyM).toDouble(), 35.0))
         return if (d >= step) {
             totalExact += d
             anchor = p

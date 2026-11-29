@@ -72,6 +72,28 @@ class DistanceAccumulatorTest {
         assertEquals(0L, acc.totalM)
     }
 
+    @Test fun indoorDriftWithPoorAccuracyDoesNotAccumulate() {
+        // 실제 폰(책상 위 5분): 정확도 16~25m, 점끼리 ±10~20m 튐 → 예전엔 178m 쌓임
+        val acc = DistanceAccumulator()
+        val rnd = java.util.Random(7)
+        for (s in 0..300 step 5) acc.offer(north(rnd.nextGaussian() * 9.0, s, acc = 16f + rnd.nextFloat() * 9f))
+        assertTrue("got ${acc.totalM}", acc.totalM <= 40L)
+    }
+
+    @Test fun drivingWithGoodAccuracyStillCounts() {
+        // 시속 36km(10m/s) 2분, 정확도 5m → 약 1200m
+        val acc = DistanceAccumulator()
+        for (s in 0..120) acc.offer(north(s * 10.0, s, acc = 5f))
+        assertTrue("got ${acc.totalM}", acc.totalM in 1180L..1200L)
+    }
+
+    @Test fun poorAccuracyButMovingStillCounts() {
+        // 도심 빌딩 사이: 정확도 20m지만 GPS 속도 10m/s → 거리는 쌓여야 함
+        val acc = DistanceAccumulator()
+        for (s in 0..60) acc.offer(GeoPoint(37.0 + s * 10.0 / 111_195.0, 127.0, s * 1000L, 20f, 10f))
+        assertTrue("got ${acc.totalM}", acc.totalM in 560L..600L)
+    }
+
     @Test fun slowCreepEventuallyCounts() {
         val acc = DistanceAccumulator()
         // 1 m/s로 60초 = 60 m (한 번에 8m 이상 쌓일 때마다 반영)
