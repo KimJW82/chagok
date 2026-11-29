@@ -47,6 +47,9 @@ class DistanceAccumulator(
     private val maxAccuracyM: Float = 50f,
     private val maxSpeedMps: Double = 70.0,
     private val minStepM: Double = 8.0,
+    private val gapSec: Double = 15.0,
+    private val gapMinM: Double = 150.0,
+    private val gapMaxRatio: Double = 1.2,
 ) {
     enum class Verdict { FIRST, MOVED, STILL, BAD_ACCURACY, BAD_SPEED, BAD_TIME }
 
@@ -98,10 +101,35 @@ class DistanceAccumulator(
         // 주행 중 야외 정확도는 3~8m라 기준 8m가 그대로 적용된다.
         val step = max(minStepM, min(max(p.accuracyM, a.accuracyM).toDouble(), 35.0))
         return if (d >= step) {
-            totalExact += d
+            totalExact += gapCorrected(a, last, p, d)
             anchor = p
             Verdict.MOVED
         } else Verdict.STILL
+    }
+
+    /** GPS 끊김(터널·지하차도) 보정으로 더한 거리(미터)와 구간 수. 화면 표시·검증용 */
+    var gapExtraM = 0.0
+        private set
+    var gapCount = 0
+        private set
+
+    /**
+     * 터널처럼 위치가 [gapSec]초 넘게 안 들어오다가 [gapMinM]m 이상 떨어진 곳에서 다시 잡히면,
+     * 직선 거리 d 대신 '끊기기 직전·다시 잡힌 직후 속도 중 느린 쪽 × 끊긴 시간'으로 추정한다.
+     * 터널 안 정체로 과대 추정되지 않게 직선의 [gapMaxRatio]배를 넘지 않고, 직선보다 짧게도 잡지 않는다.
+     * 속도를 모르면 직선 거리만 쓴다(기존 동작).
+     */
+    private fun gapCorrected(a: GeoPoint, last: GeoPoint, p: GeoPoint, d: Double): Double {
+        val gap = (p.timeMs - last.timeMs) / 1000.0
+        if (gap < gapSec || d < gapMinM) return d
+        gapCount++
+        val vBefore = last.speedMps?.takeIf { it > 2f } ?: return d
+        val vAfter = p.speedMps?.takeIf { it > 2f } ?: return d
+        val span = (p.timeMs - a.timeMs) / 1000.0
+        val est = min(vBefore, vAfter) * span
+        val corrected = est.coerceIn(d, d * gapMaxRatio)
+        gapExtraM += corrected - d
+        return corrected
     }
 
     companion object {
