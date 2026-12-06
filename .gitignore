@@ -22,3 +22,6 @@ android/out/
 docs/mockups/ref60/
 docs/qa/**/db*/
 docs/qa/**/*.mp4
+
+# 연구 원본(개인정보 포함) — 공개 저장소에서 제외
+docs/research/
